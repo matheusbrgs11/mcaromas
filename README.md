@@ -7,10 +7,10 @@ Protótipo navegável de redesign do e-commerce da [Maria Clara Aromas](https://
 Não precisa instalar nada. Na pasta do projeto:
 
 ```bash
-python3 -m http.server 5173
+python3 serve.py
 ```
 
-Depois abra http://localhost:5173. Também funciona em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel).
+Depois abra http://localhost:5173. O `serve.py` desliga o cache, para o navegador nunca mostrar uma versão antiga. Também dá para abrir o `index.html` direto, com dois cliques. Também funciona em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel).
 
 ## Estrutura
 

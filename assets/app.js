@@ -124,6 +124,7 @@ let basePath = null;           // página "de fundo" atual (sem contar sobreposi
 let fromPop = false;
 let keepScroll = false;
 let returnDepth = null;
+let hashDepth = 0;            // profundidade quando o plano B (só hash) está ativo
 const scrollMemo = {};
 
 function go(hash, { replace = false, keep = false } = {}) {
@@ -134,16 +135,26 @@ function go(hash, { replace = false, keep = false } = {}) {
   scrollMemo[basePath] = scrollY;
   // lembra de onde a pessoa veio antes de sacola/checkout, para o Voltar pós-compra
   if (hash.startsWith('#/checkout') && !replace) returnDepth = document.body.dataset.layer ? Math.max(0, d - 1) : d;
-  if (replace) history.replaceState({ d }, '', hash);
-  else history.pushState({ d: d + 1 }, '', hash);
+  try {
+    if (replace) history.replaceState({ d }, '', hash);
+    else history.pushState({ d: d + 1 }, '', hash);
+  } catch {
+    // Plano B: alguns navegadores bloqueiam pushState (ex.: arquivo aberto via file://).
+    // Navega trocando só o hash; o evento hashchange chama route().
+    if (!replace) hashDepth++;
+    if (replace) location.replace(hash); else location.hash = hash;
+    return;
+  }
   route();
   keepScroll = false;
 }
 function back() {
   if ((history.state?.d || 0) > 0) history.back();
+  else if (hashDepth > 0) { hashDepth--; history.back(); }
   else go('#/', { replace: true });
 }
 window.addEventListener('popstate', () => { fromPop = true; route(); fromPop = false; });
+window.addEventListener('hashchange', () => route());   // links digitados, plano B e navegadores antigos
 
 const OVERLAYS = [
   [/^\/sacola$/, () => openLayer('cart')],
@@ -950,7 +961,7 @@ $('#notesBtn').onclick = () => {
 };
 
 /* início */
-history.replaceState({ d: 0 }, '', location.hash || '#/');
+try { history.replaceState({ d: 0 }, '', location.hash || '#/'); } catch { /* plano B: segue só com hash */ }
 renderCart();
 route();
 })();
