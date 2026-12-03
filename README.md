@@ -1,5 +1,9 @@
 # MC Aromas — prévia do novo site da Maria Clara Aromas
 
+**Ver o site no ar: [mcaromas.vercel.app](https://mcaromas.vercel.app)**
+
+Publicado na Vercel: cada envio para a branch `main` atualiza o site automaticamente.
+
 Protótipo navegável de redesign do e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/), com o objetivo de posicionar a marca mais perto das casas de perfumaria para casa de alto padrão (Diptyque, Byredo, Trudon, Jo Malone) sem romper com a identidade atual: logo com girassol, Playfair Display em itálico, o coral (agora mais terroso) e o verde do logotipo.
 
 ## Como abrir
