@@ -540,3 +540,8 @@ label.lb{display:block;font-size:11px;letter-spacing:.18em;text-transform:upperc
 @media (max-width:520px){
   .badge{font-size:9px;letter-spacing:.12em;top:10px;left:10px;padding:5px 7px;max-width:calc(100% - 56px)}
 }
+
+/* Fundo do "Avise-me": só recebe cliques com a janela aberta
+   (antes, o fundo invisível ficava por cima da página e bloqueava todos os cliques) */
+.modal-bg{position:absolute;inset:0;background:rgba(20,17,15,.4);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal:not(.on),.modal:not(.on) *{pointer-events:none!important}
