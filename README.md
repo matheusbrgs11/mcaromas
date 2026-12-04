@@ -22,6 +22,7 @@ Depois abra http://localhost:5173. O `serve.py` desliga o cache, para o navegado
 index.html          página inicial + casca das páginas internas
 assets/styles.css   design tokens, componentes e responsivo
 assets/app.js       dados do catálogo, roteador e todas as interações
+assets/portal.js    a porta do jardim (abertura animada)
 ```
 
 ## Navegação
@@ -42,6 +43,17 @@ SPA sem dependências, com rotas por hash e `history.pushState`. Toda página in
 | `#/info/:slug` | Entregas, trocas, contato, corporativo, privacidade |
 
 A sacola, os favoritos e os pedidos de teste ficam no `localStorage` do navegador.
+
+## A porta do jardim (abertura)
+
+A marca se apresenta como um jardim encantado, então o site começa diante de um muro de pedra com hera, girassóis e lavanda, ao entardecer, com uma porta rústica de madeira em arco. A luz dourada escapa pela fresta, pela soleira e pela fechadura, e vagalumes passeiam pela cena.
+
+Ao clicar em **Abrir a porta**, tocar na porta, rolar a página ou apertar Enter, as folhas destravam e se abrem para dentro, a luz invade a cena com raios, poeira dourada e pétalas, e a câmera atravessa o vão até a página principal.
+
+- Tudo é desenhado por código em `assets/portal.js`: veios e nós da madeira, ferragens, pedras e musgo (canvas e CSS 3D, sem imagens).
+- Aparece uma vez por sessão, só na página inicial. Links diretos (`#/casa`, `#/produto/...`) entram sem a porta.
+- **Pular** (ou Esc) fecha na hora. Quem configurou o aparelho para reduzir animações entra direto.
+- Para ver de novo: link "Entrar de novo pela porta do jardim" no rodapé, ou abra `/?porta`.
 
 ## Interações (inspiradas no 21st.dev, reescritas em JS puro)
 
