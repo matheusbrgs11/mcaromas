@@ -839,8 +839,7 @@ function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('o
     ? n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="blur-word">${w}</span>` : w).join('')
     : `<${n.tagName.toLowerCase()}>${walk(n)}</${n.tagName.toLowerCase()}>`).join('');
   h.innerHTML = walk(h);
-  const reveal = () => $$('.blur-word', h).forEach((w, i) => setTimeout(() => w.classList.add('in'), 250 + i * 120));
-  window.MCPortal ? MCPortal.onDone(reveal) : reveal();
+  $$('.blur-word', h).forEach((w, i) => setTimeout(() => w.classList.add('in'), 250 + i * 120));
 })();
 
 // Scroll Media Expansion
