@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encontre seu aroma · Maria Clara Aromas</title>
+<link rel="icon" href="/novo/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6F4433}a:hover{color:#3B2A22}
+.p{font-family:'Open Sans',sans-serif;color:#3B2A22;font-size:18px;line-height:1.55}
+.serif{font-family:'Libre Baskerville',Georgia,serif}.script{font-family:'Allura',cursive;font-weight:400;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;font-weight:600;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;box-sizing:border-box;transition:transform .3s ease,box-shadow .3s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(111,68,51,.18)}
+.opt{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}.opt:hover{transform:translateY(-6px)}.opt img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.opt:hover img{transform:scale(1.06)}
+.step{animation:rise .6s cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;width:100%;max-width:1120px}.arch{height:300px}
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;max-width:1120px;width:100%}
+@media (max-width:760px){.p{font-size:17px}.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.arch{height:150px}.qt{font-size:27px!important}.res{grid-template-columns:minmax(0,1fr);gap:24px}.resimg{height:260px!important}.pad{padding:16px 18px 32px!important}.stack{flex-direction:column!important;align-items:stretch!important}.btn{width:100%}.hide-m{display:none!important}}
+</style>
+<style>@media (max-width:760px){.btn{white-space:nowrap;font-size:16px;padding:0 20px}.stack>*{flex-basis:auto!important}footer .g4>:last-child{grid-column:1/-1}.btn.cbtn{font-size:15px;padding:0 8px;min-height:48px!important}}</style>
+<style>html:not(.dc-ready) body{opacity:0}html.dc-ready body{opacity:1;transition:opacity .35s ease}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc">
+
+<div class="p" style="width:100%;min-height:100vh;background:{{bg}};transition:background .8s ease;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:12px">
+<button onClick="{{back}}" aria-label="Voltar" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,253,248,.7);cursor:pointer;color:#3B2A22;display:flex;align-items:center;justify-content:center;visibility:{{backVis}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<img src="/novo/img/logo.webp" alt="Maria Clara Aromas" style="height:56px">
+<a href="/novo/" aria-label="Fechar o quiz" style="width:48px;height:48px;border-radius:50%;background:rgba(255,253,248,.7);color:#3B2A22;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</div>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<div class="step pad" style="flex-grow:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:24px 24px 64px">
+<div style="display:flex;gap:12px;align-items:flex-end;margin-bottom:12px" aria-hidden="true"><span class="" style="width:96px;height:136px;border-radius:999px 999px 14px 14px;overflow:hidden;display:block"><img src="/novo/img/amb-girassois-bandeja.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="" style="width:96px;height:150px;border-radius:999px 999px 14px 14px;overflow:hidden;display:block"><img src="/novo/img/amb-elegance-bandeja.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="" style="width:96px;height:136px;border-radius:999px 999px 14px 14px;overflow:hidden;display:block"><img src="/novo/img/amb-cheiro-maria-bandeja.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="hide-m" style="width:96px;height:150px;border-radius:999px 999px 14px 14px;overflow:hidden;display:block"><img src="/novo/img/amb-lavabo-lavanda.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span class="hide-m" style="width:96px;height:136px;border-radius:999px 999px 14px 14px;overflow:hidden;display:block"><img src="/novo/img/amb-alecrim-jardim.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span></div>
+<h1 class="serif qt" style="margin:0;font-size:42px;line-height:1.22;font-weight:400;max-width:760px">Vamos encontrar o seu aroma? Conte o que você quer sentir e a gente indica o aroma, o formato e o cantinho certo.</h1>
+<p style="margin:0;color:#4A382F">Quatro perguntas, menos de um minuto e nenhum cadastro.</p>
+<button onClick="{{start}}" class="btn" style="background:#6F4433;color:#FBF6EC;min-width:260px">Começar</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isQ}}" hint-placeholder-val="{{ false }}">
+<div class="step pad" style="flex-grow:1;display:flex;flex-direction:column;align-items:center;gap:28px;padding:8px 40px 56px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="display:flex;gap:8px" aria-hidden="true"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width:44px;height:5px;border-radius:3px;background:{{d.c}};transition:background .5s"></span></sc-for></div>
+<div style="font-size:15px;color:#4A382F">{{qNum}} de 4</div>
+</div>
+<h1 class="serif qt" style="margin:0;font-size:40px;line-height:1.2;font-weight:400;text-align:center;max-width:820px">{{q.title}}</h1>
+<div class="opts" style="--n:{{q.n}}">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" class="opt" style="background:transparent;border:0;padding:0;cursor:pointer;font-family:inherit;color:#3B2A22;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center">
+<span class="arch" style="display:block;border-radius:999px 999px 22px 22px;overflow:hidden;background:{{o.bg}};box-shadow:{{o.ring}};position:relative">
+<sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{o.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{o.picked}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:#6F4433;color:#FBF6EC;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span></sc-if>
+</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span class="serif" style="font-size:19px;line-height:1.3">{{o.label}}</span><span style="font-size:15px;color:#4A382F">{{o.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<a href="https://wa.me/" style="font-size:16px;color:#4A382F">Prefere conversar? Fale com a curadoria pelo WhatsApp</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isResult}}" hint-placeholder-val="{{ false }}">
+<div class="step pad" style="flex-grow:1;display:flex;justify-content:center;align-items:center;padding:8px 40px 56px">
+<div class="res">
+<div class="resimg" style="height:600px;border-radius:999px 999px 20px 20px;overflow:hidden"><img src="{{r.img}}" alt="Linha {{r.name}}" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="font-size:17px;color:#4A382F">O seu aroma é</div>
+<h1 class="serif" style="margin:-10px 0 0;font-size:54px;line-height:1.1;font-weight:400">{{r.name}}</h1>
+<p style="margin:0;font-size:19px">{{r.text}}</p>
+<p style="margin:0;font-size:16px;color:#4A382F">Sensações: {{tagLine}}</p>
+<div style="background:#FFFDF8;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:17px;font-weight:700">Para o seu cantinho: {{roomName}}</div>
+<sc-for list="{{combo}}" as="c" hint-placeholder-count="2"><div style="display:flex;gap:14px;align-items:center"><img src="{{c.img}}" alt="" style="width:60px;height:60px;object-fit:contain;background:#FFF;border-radius:14px;mix-blend-mode:multiply"><span style="flex-grow:1;font-weight:600;font-size:16px;line-height:1.35">{{c.name}}<span style="display:block;font-weight:400;font-size:14px;color:#4A382F">{{c.why}}</span></span><span style="font-weight:700;white-space:nowrap">{{c.price}}</span></div></sc-for>
+<div class="stack" style="display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #EADFC8;padding-top:12px"><span>Os 2 juntos: <strong style="font-size:21px">{{comboTotal}}</strong></span><a href="/novo/sacola.html" class="btn" style="background:#6F4433;color:#FBF6EC">Levar meu cantinho</a></div>
+</div>
+<div class="stack" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:16px"><a href="/novo/produto.html">Prefere sentir antes? Conheça o Kit Experiências</a><button onClick="{{restart}}" style="border:0;background:transparent;color:#4A382F;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:16px;min-height:44px">Refazer o quiz</button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBride}}" hint-placeholder-val="{{ false }}">
+<div class="step pad" style="flex-grow:1;display:flex;justify-content:center;align-items:center;padding:8px 40px 56px">
+<div class="res">
+<div class="resimg" style="height:560px;border-radius:999px 999px 20px 20px;overflow:hidden"><img src="/novo/img/ig-rosas-mao.webp" alt="Rosas cor de pêssego" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<h1 class="serif" style="margin:0;font-size:44px;line-height:1.15;font-weight:400">Casamento merece um atendimento só seu</h1>
+<p style="margin:0;font-size:19px">Convites de madrinha, lembranças e a casa perfumada para o grande dia são montados com a nossa curadoria, peça por peça.</p>
+<div class="stack" style="display:flex;gap:12px;flex-wrap:wrap"><a href="/novo/noivas.html" class="btn" style="background:#6F4433;color:#FBF6EC">Ver o que fazemos para noivas</a><a href="https://wa.me/" class="btn" style="background:#4E6B45;color:#FBF6EC">Falar com a curadoria</a></div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step: 0, a: [null, null, null, null], flash: null }; }
+  renderVals() {
+    const B = '/novo/img/'; const s = this.state;
+    const Q = [
+      { title: 'Para quem é esse aroma?', o: [
+        { label: 'Para mim', sub: 'um carinho para a minha casa', img: B+'amb-sabonete-lavanda.webp' },
+        { label: 'Um presente', sub: 'para encantar alguém', img: B+'ig-box-pessego.webp' },
+        { label: 'Meu casamento', sub: 'madrinhas, lembranças, o grande dia', img: B+'ig-rosas-mao.webp' },
+        { label: 'Minha empresa', sub: 'clínica, consultório, escritório', img: B+'amb-elegance-bandeja.webp' } ] },
+      { title: 'Em qual cantinho ele vai morar?', o: [
+        { label: 'Sala de estar', sub: 'onde a família se encontra', img: B+'amb-girassois-bandeja.webp' },
+        { label: 'Lavabo', sub: 'a primeira impressão da visita', img: B+'amb-lavabo-lavanda.webp' },
+        { label: 'Quarto', sub: 'descanso e autocuidado', img: B+'amb-sabonete-lavanda.webp' },
+        { label: 'Recepção', sub: 'quem chega, se sente bem-vindo', img: B+'amb-elegance-bandeja.webp' } ] },
+      { title: 'Que sensação você quer sentir ao chegar?', o: [
+        { label: 'Acolhimento e luz', sub: 'abraço quentinho', bg: '#F6DE8D' },
+        { label: 'Elegância', sub: 'sofisticação suave', bg: '#FACDA1' },
+        { label: 'Delicadeza', sub: 'jardim florido', bg: '#F3D6D3' },
+        { label: 'Calma', sub: 'pausa e silêncio', bg: '#D9CBE8' },
+        { label: 'Frescor', sub: 'limpeza e leveza', bg: '#CFDDBE' } ] },
+      { title: 'Qual lembrança te abraça?', o: [
+        { label: 'Um dia de sol', sub: 'luz entrando pela janela', bg: '#F6DE8D' },
+        { label: 'O jardim de casa', sub: 'rosas e flores vivas', bg: '#F3D6D3' },
+        { label: 'Casa de vó', sub: 'terra molhada, aconchego', bg: '#D9CBE8' },
+        { label: 'Roupa limpa no varal', sub: 'frescor e cuidado', bg: '#CFDDBE' },
+        { label: 'Um jantar especial', sub: 'velas e boa conversa', bg: '#FACDA1' } ] }
+    ];
+    const bgs = ['#FBF6EC', '#FBF6EC', '#F7EEDB', '#F9EDE6', '#F2F0E3'];
+    const AR = [
+      { name: 'Girassóis', img: B+'amb-girassois-bandeja.webp', tags: ['Luminosidade', 'Boas energias', 'Acolhimento'], text: 'Um aroma quente, com fundo amadeirado, vanilla e um leve toque floral. Transmite luz e aquela sensação imediata de aconchego. Fácil de agradar e cheio de presença.', p: { d: ['Difusor de Ambiente Girassóis', 139.9, 'p-difusor-girassois.webp'], s: ['Home Spray Girassóis', 84.9, 'p-spray-girassois.webp'], sb: ['Sabonete Líquido Girassóis', 89.9, 'p-sabonete-girassois.webp'], a: ['Água Perfumada Girassóis', 69.8, 'p-agua-girassois.webp'] } },
+      { name: 'Elegance', img: B+'amb-elegance-bandeja.webp', tags: ['Elegância', 'Leveza', 'Ambiente bem cuidado'], text: 'Florais com um frutado doce, numa sofisticação suave. Marca presença sem exageros e deixa um rastro sutil, porém memorável. É um aroma que mostra cuidado com os detalhes.', p: { d: ['Difusor de Ambiente Elegance', 139.9, 'p-difusor-elegance.webp'], s: ['Home Spray Elegance', 84.9, 'p-spray-elegance.webp'], sb: ['Sabonete Líquido Elegance', 89.9, 'p-sabonete-elegance.webp'] } },
+      { name: 'Cheiro de Maria', img: B+'amb-cheiro-maria-bandeja.webp', tags: ['Jardim florido', 'Delicadeza', 'Afeto'], text: 'Nasceu da memória de chegar à casa da Maria Helena e sentir o jardim sempre cuidado, cheio de rosas. Floral, feminino e delicado, com a beleza simples das flores.', p: { d: ['Difusor de Ambiente Cheiro de Maria', 139.9, 'p-difusor-cheiro-maria.webp'], sb: ['Sabonete Líquido Cheiro de Maria', 89.9, 'p-sabonete-cheiro-maria.webp'], v: ['Vela Perfumada Cheiro de Maria', 69.8, 'p-vela-cheiro-maria.webp'] } },
+      { name: 'Lavanda', img: B+'amb-lavabo-lavanda.webp', tags: ['Calma', 'Pausa', 'Casa de vó'], text: 'Herbal com um toque floral suave e, no fundo, uma sensação delicada de terra molhada. Pensada para quando o corpo pede pausa e a mente precisa descansar.', p: { d: ['Difusor de Ambiente Lavanda', 139.9, 'p-difusor-lavanda.webp'], s: ['Home Spray Lavanda', 84.9, 'p-spray-lavanda.webp'], sb: ['Sabonete Líquido Lavanda', 89.9, 'p-sabonete-lavanda.webp'] } },
+      { name: 'Alecrim e Chá Branco', img: B+'amb-alecrim-jardim.webp', tags: ['Frescor', 'Limpeza', 'Equilíbrio'], text: 'O herbal do alecrim com o floral do chá branco. Uma sensação de limpeza, frescor e calma que deixa o espaço mais leve, organizado e acolhedor.', p: { d: ['Difusor de Ambiente Alecrim e Chá Branco', 139.9, 'p-difusor-alecrim.webp'], s: ['Home Spray Alecrim e Chá Branco', 84.9, 'p-spray-alecrim.webp'] } }
+    ];
+    const rooms = ['Sala de estar', 'Lavabo', 'Quarto', 'Recepção'];
+    const pref = [['d', 's', 'v', 'sb'], ['sb', 'd', 's', 'v'], ['a', 's', 'v', 'd'], ['d', 's', 'sb', 'v']];
+    const why = { d: 'perfume contínuo, dia e noite', s: 'um borrifo quando a visita chega', sb: 'o aroma nas mãos de quem passa', a: 'para lençóis, toalhas e cortinas', v: 'luz baixa e perfume intenso' };
+    const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const step = s.step;
+    const isQ = step >= 1 && step <= 4;
+    const bride = s.a[0] === 2 && step === 5;
+    const go = () => this.setState({ step: this.state.step + 1, flash: null });
+    let q = { title: '', n: 4 }, opts = [];
+    if (isQ) {
+      const Qi = Q[step - 1]; q = { title: Qi.title, n: Qi.o.length };
+      opts = Qi.o.map((o, i) => { const picked = s.a[step - 1] === i || s.flash === i; return { ...o, hasImg: !!o.img, bg: o.bg || '#EADFC8', picked, ring: picked ? '0 0 0 3px #6F4433' : 'none',
+        pick: () => { const a = s.a.slice(); a[step - 1] = i; this.setState({ a, flash: i }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ step: (step === 1 && i === 2) ? 5 : step + 1, flash: null }), 380); } }; });
+    }
+    const ar = AR[s.a[2] == null ? 0 : s.a[2]];
+    const room = s.a[1] == null ? 0 : s.a[1];
+    const keys = pref[room].filter(k => ar.p[k]).slice(0, 2);
+    const combo = keys.map(k => ({ name: ar.p[k][0], price: brl(ar.p[k][1]), img: B + ar.p[k][2], why: why[k] }));
+    const total = keys.reduce((t, k) => t + ar.p[k][1], 0);
+    return {
+      bg: step === 5 && !bride ? '#F6EBD3' : (bride ? '#F9EDE6' : bgs[Math.min(step, 4)]),
+      isIntro: step === 0, isQ, isResult: step === 5 && !bride, isBride: bride,
+      qNum: step, q, opts, dots: [1, 2, 3, 4].map(n => ({ c: n <= step ? '#6F4433' : '#E2D3B5' })),
+      backVis: step > 0 ? 'visible' : 'hidden',
+      back: () => this.setState({ step: (step === 5 && bride) ? 1 : Math.max(0, step - 1), flash: null }),
+      start: go, restart: () => this.setState({ step: 1, a: [null, null, null, null], flash: null }),
+      r: ar, tagLine: ar.tags.join(', ').toLowerCase(), roomName: rooms[room].toLowerCase(), combo, comboTotal: brl(total)
+    };
+  }
+}
+</script>
+<script src="/novo/dc-runtime.js"></script>
+<script src="/novo/menu.js"></script>
+</body>
+</html>
