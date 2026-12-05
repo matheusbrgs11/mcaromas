@@ -4,311 +4,142 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maria Clara Aromas — Perfumaria para Casa</title>
-<meta name="description" content="Prévia de redesign — Maria Clara Aromas. Perfumaria para casa feita artesanalmente, com notas francesas.">
+<meta name="referrer" content="no-referrer">
+<title>Maria Clara Aromas — Experiências sensoriais que conectam emoção e memória</title>
+<meta name="description" content="Prévia do novo site da Maria Clara Aromas: fragrâncias autorais para casa, criadas pela perfumista Maria Clara, com 30% de concentração de essência e notas francesas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=10">
 </head>
 <body>
 
-<div class="announce" aria-live="polite">
-  <span class="on">Embalagem presente e cartão escrito à mão em todos os pedidos</span>
-  <span>Edição de Natal · peça até 18 de dezembro para receber antes da ceia</span>
-  <span>Enviamos para todo o Brasil a partir de Ituiutaba, Minas Gerais</span>
+<div class="topbar" aria-live="polite">
+  <span class="on">Frete grátis acima de R$ 300 · valor ilustrativo</span>
+  <span>Em até 6x sem juros no cartão</span>
+  <span>Embalagem presente e cartão com a sua mensagem</span>
+  <span>Enviamos para todo o Brasil a partir de Ituiutaba, MG</span>
 </div>
 
 <header id="hdr">
-  <div class="wrap nav">
-    <div class="nav-l">
-      <a class="icon-btn burger" href="#/menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></a>
-      <a class="lk" href="#/aromas">Aromas</a>
-      <a class="lk" href="#/casa">Casa</a>
-      <a class="lk" href="#/presentes">Presentes</a>
-      <a class="lk" href="#/atelie">Ateliê</a>
+  <div class="wrap hdr-top">
+    <div class="hdr-l">
+      <a class="icon-btn only-m" href="#/menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></a>
+      <a class="searchbox only-d" href="#/busca"><span>O que você está procurando?</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
     </div>
     <a class="logo" href="#/" aria-label="Maria Clara Aromas — início"><img src="https://static.wixstatic.com/media/ff415c_6c328ff953b742878171e155b9295ea7~mv2.png/v1/fit/w_420,h_220/logo.png" alt="Maria Clara Aromas"></a>
-    <div class="nav-r">
-      <a class="lk" href="#/circulo">Círculo</a>
-      <a class="icon-btn" href="#/busca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
-      <a class="icon-btn" href="#/favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></a>
-      <a class="icon-btn" href="#/conta" aria-label="Conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3"/></svg></a>
-      <a class="icon-btn" href="#/sacola" aria-label="Sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="bag-count" id="bagCount">0</span></a>
+    <div class="hdr-r">
+      <a class="hdr-link only-d" href="#/assinatura"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>Assinatura</a>
+      <a class="hdr-link only-d" href="#/conta"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5 12 11l8-3.5M12 11v9"/></svg>Meus pedidos</a>
+      <a class="icon-btn only-m" href="#/busca" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
+      <a class="icon-btn only-d" href="#/conta" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.3 7.5-5.3s6.1 1.7 7.5 5.3"/></svg></a>
+      <a class="icon-btn" href="#/favoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="count-dot" id="wishCount">0</span></a>
+      <a class="icon-btn" href="#/sacola" aria-label="Carrinho"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="count-dot" id="bagCount">0</span></a>
     </div>
   </div>
+  <nav class="catnav" aria-label="Categorias">
+    <div class="wrap catnav-in">
+      <a class="icon-btn only-d" href="#/menu" aria-label="Todas as categorias"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></a>
+      <a href="#/produto/kit-experiencias">Kit Experiências Sensoriais</a>
+      <a href="#/box-flower">Box Flower</a>
+      <a href="#/loja?c=Difusor">Difusores</a>
+      <a href="#/loja?c=Spray">Home Spray</a>
+      <a href="#/loja?c=Agua">Água Perfumada</a>
+      <a href="#/loja?c=Vela">Velas</a>
+      <a href="#/presentes">Kits e presentes</a>
+      <a href="#/lembrancinhas">Lembrancinhas</a>
+      <a href="#/loja?s=mais">Mais vendidos</a>
+      <a class="quiz-link" href="#/quiz">Descubra seu perfume</a>
+    </div>
+  </nav>
 </header>
 
-<!-- ===================== INÍCIO ===================== -->
-<main id="home">
+<main id="view"></main>
 
-<section class="hero" id="hero">
-  <div class="hero-sticky">
-    <div class="pin" data-n="1" style="top:auto;bottom:90px;left:18px;right:auto"><strong>Hero com expansão no scroll</strong>Baseado no "Scroll media expansion hero" do 21st.dev. A foto de ambiente nasce numa moldura em arco, como a vitrine de um ateliê, e ocupa a tela ao rolar. O título usa "Blur Reveal". A faixa no topo troca o cupom de 15% por cortesias.</div>
-    <div class="hero-head" id="heroHead">
-      <span class="eyebrow">Perfumaria para casa · Minas Gerais</span>
-      <h1 id="heroTitle">A casa guarda <em>o que a gente sente</em></h1>
-    </div>
-    <div class="hero-media" id="heroMedia">
-      <img src="https://static.wixstatic.com/media/ff415c_63b070bbc48843aeac65da974cc562e2~mv2.jpg/v1/fill/w_2400,h_1500,al_c,q_85/hero.jpg" alt="Difusor e sabonete Maria Clara sobre bancada de mármore">
-    </div>
-    <div class="hero-copy" id="heroCopy">
-      <span class="eyebrow">Feita artesanalmente, com notas francesas</span>
-      <p>Seis assinaturas olfativas<br>para cada canto da sua casa.</p>
-      <div class="ctas">
-        <a class="btn light" href="#/aromas">Descobrir os aromas <span class="arr">→</span></a>
-        <a class="btn light" href="#/produto/box">Edição de Natal</a>
-      </div>
-    </div>
-    <div class="scroll-hint" id="scrollHint">Role<i></i></div>
-  </div>
-</section>
-
-<section class="sweep" aria-label="Nossas assinaturas">
-  <div class="pin" data-n="2"><strong>Texto em itálico que varre com o scroll</strong>Baseado no "Italic Sweep Scroll Text". Os aromas aparecem como assinaturas da casa, não como itens de catálogo. A inclinação acompanha a velocidade da rolagem.</div>
-  <div class="sweep-row" id="sw1"></div>
-  <div class="sweep-row r2" id="sw2"></div>
-</section>
-
-<section class="sec limited" id="edicao">
-  <div class="pin" data-n="3"><strong>Escassez real e prazo</strong>Tiragem numerada, barra de unidades restantes e contagem regressiva para o último dia de envio do Natal. Usar só com números verdadeiros, porque escassez inventada destrói a confiança. O preço deste box é ilustrativo.</div>
-  <div class="wrap limited-grid">
-    <a class="limited-img rv" id="limImg" href="#/produto/box">
-      <img src="https://static.wixstatic.com/media/ff415c_f4c78a9ff5a44d6989ffcc1af1d5d89a~mv2.jpg/v1/fill/w_1100,h_1375,al_c,q_85/box.jpg" alt="Box Flower cor café com rosas vermelhas">
-      <span class="num">Nº 083 / 120</span>
-    </a>
+<section class="newsletter">
+  <div class="wrap nl-in">
     <div>
-      <span class="eyebrow rv"><span class="shimmer">Edição limitada · Natal 2026</span></span>
-      <h2 class="rv d1">Box Flower <em>Café</em></h2>
-      <p class="lead rv d2">Rosas preservadas, a vela Cheiro de Maria e um cartão escrito à mão, numa caixa cor de café feita para ser guardada. Cento e vinte unidades, numeradas uma a uma, e não haverá reedição.</p>
-      <ul class="inc rv d2">
-        <li><span>Vela Perfumada Cheiro de Maria</span><span>170 g</span></li>
-        <li><span>Rosas preservadas</span><span>arranjo à mão</span></li>
-        <li><span>Cartão com sua mensagem</span><span>caligrafia</span></li>
-      </ul>
-      <div class="stock rv d3">
-        <div class="stock-top"><span>Restam <b>37</b> de 120</span><span>Tiragem única</span></div>
-        <div class="stock-bar"><i id="stockBar"></i></div>
-      </div>
-      <div class="countdown rv d3">
-        <span class="cd-label">Último dia para receber antes do Natal</span>
-        <div class="cd"><b data-cd="d">00</b><small>dias</small></div>
-        <div class="cd"><b data-cd="h">00</b><small>horas</small></div>
-        <div class="cd"><b data-cd="m">00</b><small>min</small></div>
-        <div class="cd"><b data-cd="s">00</b><small>seg</small></div>
-      </div>
-      <div class="price-row rv d3">
-        <span class="price">R$ 289,00</span>
-        <button class="btn" data-add="box">Reservar o meu <span class="arr">→</span></button>
-        <a href="#/produto/box" class="eyebrow" style="color:#C9BFB2;border-bottom:1px solid #6b625a;padding-bottom:3px">Ver detalhes</a>
-      </div>
+      <span class="eyebrow">Cartas perfumadas</span>
+      <h2 class="ttl"><i class="sc">R</i>eceba nossas novidades</h2>
+      <p>Lançamentos, bastidores do ateliê e histórias por trás de cada aroma. Sem excesso, só o que vale a pena sentir.</p>
     </div>
+    <form data-form="news" class="nl-form"><input type="email" placeholder="Seu melhor e-mail" required aria-label="E-mail"><button class="btn fill" type="submit">Quero receber</button></form>
   </div>
 </section>
-
-<section class="sec" id="aromas">
-  <div class="pin" data-n="4"><strong>Acordeão de imagens interativo</strong>Baseado no "Interactive Image Accordion". Cada aroma ganha estado de espírito, momento de uso e notas olfativas, como a Jo Malone faz com "Comforting & Relaxing". As notas aqui são provisórias e precisam ser confirmadas com quem formula.</div>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="rv">Seis assinaturas, <em>uma para cada momento</em></h2>
-      <p class="rv d1">Escolha pelo que você quer sentir. Cada aroma existe como difusor, vela, home spray, água perfumada e sabonete, para que a casa inteira fale a mesma língua.</p>
-    </div>
-    <div class="acc" id="acc"></div>
-  </div>
-</section>
-
-<section class="sec" id="loja" style="padding-top:0">
-  <div class="pin" data-n="5"><strong>Vitrine com troca de foto no hover</strong>Baseado no "Product Hover Showcase". A foto de estúdio vira a foto de ambiente, e o "Adicionar" sobe discretamente. Produto esgotado vira lista de espera ("Avise-me"), que mostra procura e captura contatos. Os preços são os atuais, em grafite, sem laranja.</div>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="rv">Os mais <em>desejados</em></h2>
-      <div class="tabs rv d1" id="tabs">
-        <button class="tab on" data-f="all">Todos</button>
-        <button class="tab" data-f="Difusor">Difusores</button>
-        <button class="tab" data-f="Vela">Velas</button>
-        <button class="tab" data-f="Spray">Home spray</button>
-        <button class="tab" data-f="Sabonete">Sabonetes</button>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="more"><a class="btn" href="#/casa">Ver toda a casa <span class="arr">→</span></a></div>
-  </div>
-</section>
-
-<section class="sec ritual" id="ritual">
-  <div class="pin" data-n="6"><strong>O ritual</strong>Imagem fixa enquanto os passos rolam ao lado. Ensinar a usar cria hábito, valoriza o produto e puxa a recompra do refil. Os passos são de cuidado real com velas.</div>
-  <div class="wrap ritual-grid">
-    <div class="ritual-media" id="ritualMedia">
-      <img class="on" src="https://static.wixstatic.com/media/ff415c_adad7e95fad34c2c9e7d423459c524e5~mv2.jpg/v1/fill/w_1100,h_1400,al_c,q_85/r1.jpg" alt="Vela acesa ao entardecer">
-      <img src="https://static.wixstatic.com/media/ff415c_e9c1ea961d7c45fd9c3c017a1a367084~mv2.jpg/v1/fill/w_1100,h_1400,al_c,q_85/r2.jpg" alt="Home spray sobre folhagens">
-      <img src="https://static.wixstatic.com/media/ff415c_a91a0108cc4e4a8d8791c49151e6c3f3~mv2.jpg/v1/fill/w_1100,h_1400,al_c,q_85/r3.jpg" alt="Difusores da linha Girassóis">
-    </div>
-    <div class="steps">
-      <span class="eyebrow rv">O ritual Maria Clara</span>
-      <div class="step on" data-i="0">
-        <span class="n">i.</span>
-        <h3>A primeira chama pede paciência</h3>
-        <p>Na primeira vez, deixe a vela acesa até a cera derreter de borda a borda, de duas a três horas. É isso que garante uma queima uniforme até o fim e todo o perfume liberado.</p>
-      </div>
-      <div class="step" data-i="1">
-        <span class="n">ii.</span>
-        <h3>Varetas viradas, perfume renovado</h3>
-        <p>A cada semana, inverta as varetas do difusor para que as pontas secas mergulhem no óleo. Num ambiente pequeno, use menos varetas; numa sala ampla, todas.</p>
-      </div>
-      <div class="step" data-i="2">
-        <span class="n">iii.</span>
-        <h3>Um aroma por cômodo, uma casa inteira</h3>
-        <p>Girassóis na entrada, Lavanda no quarto, Alecrim e Chá Branco no escritório. Quando acabar, o refil devolve o mesmo frasco à sua estante.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec atelier">
-  <div class="pin" data-n="7"><strong>A história que faltava</strong>Hoje o site não tem página "Sobre". O texto aqui é provisório: troque pela história real, com o nome da fundadora, o ano de início, a cidade e o processo.</div>
-  <div class="wrap atelier-grid">
-    <div class="arch rv"><img src="https://static.wixstatic.com/media/ff415c_61e2da7d80c149c5a18d42d9cc561868~mv2.png/v1/fill/w_900,h_1200,al_c,q_85/atelie.jpg" alt="Difusores sobre bandeja com jarra de porcelana"></div>
-    <div>
-      <span class="eyebrow rv">O ateliê</span>
-      <blockquote class="rv d1">“Queria que a casa tivesse <em>o cheiro de um abraço</em> quando a gente abre a porta.”</blockquote>
-      <p class="rv d2">A Maria Clara Aromas nasceu em Ituiutaba, no interior de Minas, de um gesto simples: perfumar a casa como quem prepara a mesa para alguém querido. Cada fragrância é composta artesanalmente, com notas francesas, e envasada em pequenos lotes.</p>
-      <div class="sign rv d3">Maria Clara</div>
-      <div class="rv d3" style="margin-top:28px"><a class="btn" href="#/atelie">Conhecer o ateliê <span class="arr">→</span></a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="presentes" style="padding-top:0">
-  <div class="pin" data-n="8"><strong>Porta de entrada e presente</strong>O Coffret Descoberta é um produto sugerido (seis miniaturas) para baixar a barreira da primeira compra, como os sets da Diptyque. As cortesias abaixo substituem o desconto como argumento.</div>
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="rv">A arte de <em>presentear</em></h2>
-      <p class="rv d1">Todo pedido sai embrulhado à mão, com fita, lacre e um cartão com a sua mensagem. Você só escolhe o aroma.</p>
-    </div>
-    <div class="gift-grid">
-      <div class="gift-card rv">
-        <img src="https://static.wixstatic.com/media/ff415c_ac5e8a64084948b5978e0e063203105b~mv2.jpg/v1/fill/w_1100,h_1200,al_c,q_85/g1.jpg" alt="Águas perfumadas sobre a grama">
-        <div class="in">
-          <span class="eyebrow">Novo · Para conhecer</span>
-          <h3>Coffret Descoberta</h3>
-          <div class="minis"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p>As seis assinaturas em miniatura, para descobrir qual é o cheiro da sua casa antes de escolher o difusor.</p>
-          <a class="btn light" href="#/produto/coffret">Conhecer · R$ 129,00</a>
-        </div>
-      </div>
-      <div class="gift-card rv d1">
-        <img src="https://static.wixstatic.com/media/ff415c_b3a7a7776df04f289ebeb13c86225f90~mv2.jpg/v1/fill/w_1100,h_1200,al_c,q_85/g2.jpg" alt="Bandeja com vela, difusor e águas perfumadas">
-        <div class="in">
-          <span class="eyebrow">Monte o seu</span>
-          <h3>Caixa presente personalizada</h3>
-          <p>Escolha três peças da mesma assinatura e nós cuidamos do resto: a caixa, o laço e as palavras.</p>
-          <a class="btn light" href="#/presentes">Começar a montar <span class="arr">→</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="perks" data-perks></div>
-  </div>
-</section>
-
-<section class="sec circle">
-  <div class="pin" data-n="9"><strong>Exclusividade em vez de cupom</strong>A newsletter vira um clube ("Círculo") com acesso antecipado às edições limitadas. Quem entra sente que está dentro, e não que ganhou um desconto.</div>
-  <div class="wrap">
-    <span class="eyebrow rv">Círculo Maria Clara</span>
-    <h2 class="rv d1">Receba as edições limitadas <em class="it">antes de todo mundo</em></h2>
-    <p class="rv d2">Acesso antecipado às tiragens numeradas, convites para lançamentos e o aroma do mês contado por quem o criou.</p>
-    <form class="rv d3" data-form="circulo"><input type="email" placeholder="Seu melhor e-mail" required aria-label="E-mail"><button type="submit">Entrar →</button></form>
-    <small class="rv d3">Sem excesso de e-mails. Só o que vale a pena sentir.</small>
-  </div>
-</section>
-
-<section class="sec" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="rv">Nas casas de <em>quem já sente</em></h2>
-      <a class="btn rv d1" href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">@mariaclaraaromas ↗</a>
-    </div>
-  </div>
-  <div class="insta" id="insta"></div>
-</section>
-
-</main>
-
-<!-- ===================== PÁGINAS INTERNAS (renderizadas pelo app.js) ===================== -->
-<main id="view" hidden></main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h4>Maria Clara Aromas</h4>
-        <p class="addr">Perfumaria para casa, feita artesanalmente em Ituiutaba, Minas Gerais.<br>Atendimento de segunda a sexta, das 9h às 18h.</p>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="https://static.wixstatic.com/media/ff415c_6c328ff953b742878171e155b9295ea7~mv2.png/v1/fit/w_420,h_220/logo.png" alt="Maria Clara Aromas">
+      <p class="foot-quote">“A memória tem perfume.”</p>
+      <div class="social">
+        <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
+        <a href="https://wa.me/55034998669804" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg></a>
       </div>
-      <div><h4>Loja</h4><ul>
-        <li><a href="#/casa?t=Difusor">Difusores</a></li><li><a href="#/casa?t=Vela">Velas</a></li><li><a href="#/casa?t=Spray">Home spray</a></li><li><a href="#/casa?t=Agua">Águas perfumadas</a></li><li><a href="#/casa?t=Sabonete">Sabonetes</a></li></ul></div>
-      <div><h4>Maison</h4><ul>
-        <li><a href="#/atelie">O ateliê</a></li><li><a href="#/aromas">Os aromas</a></li><li><a href="#/info/corporativo">Presentes corporativos</a></li><li><a href="#/circulo">Círculo</a></li></ul></div>
-      <div><h4>Atendimento</h4><ul>
-        <li><a href="#/info/contato">Fale conosco</a></li><li><a href="#/info/entregas">Entregas</a></li><li><a href="#/info/trocas">Trocas e devoluções</a></li><li><a href="#/info/privacidade">Privacidade</a></li><li><a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
     </div>
+    <div><h4>Comprar</h4><ul>
+      <li><a href="#/loja">Todos os produtos</a></li><li><a href="#/fragrancias">Fragrâncias</a></li><li><a href="#/box-flower">Box Flower</a></li>
+      <li><a href="#/presentes">Kits e presentes</a></li><li><a href="#/produto/kit-experiencias">Kit Experiências Sensoriais</a></li><li><a href="#/assinatura">Assinatura sensorial</a></li></ul></div>
+    <div><h4>A marca</h4><ul>
+      <li><a href="#/nossa-historia">Nossa história</a></li><li><a href="#/nossa-historia?s=arte">A arte da perfumaria</a></li><li><a href="#/diario">Diário</a></li>
+      <li><a href="#/lembrancinhas">Lembrancinhas</a></li><li><a href="#/lembrancinhas?s=empresas">Identidade olfativa para empresas</a></li><li><a href="#/quiz">Descubra seu perfume</a></li></ul></div>
+    <div><h4>Atendimento</h4><ul>
+      <li><a href="#/conta">Minha conta e pedidos</a></li><li><a href="#/info/entregas">Entregas</a></li><li><a href="#/info/trocas">Trocas e devoluções</a></li>
+      <li><a href="#/info/contato">Fale conosco</a></li><li><a href="#/info/privacidade">Privacidade</a></li></ul></div>
   </div>
-  <div class="pin" data-n="10" style="top:auto;bottom:120px"><strong>Rodapé com assinatura em movimento</strong>Baseado no "Motion Footer". A marca se despede em letras grandes que sobem ao entrar na tela, como a assinatura de uma maison.</div>
-  <div class="wordmark" id="wordmark"></div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Maria Clara Aromas · Cruzeiro Manipulação · CNPJ 02.940.854/0001-83</span>
+    <span>© 2026 Maria Clara Aromas · Ituiutaba, Minas Gerais</span>
     <span>Pix · cartão em até 6x · boleto</span>
+    <a href="#/notas">Anotações da prévia</a>
   </div>
 </footer>
 
-<!-- Sacola -->
+<a class="wa-float" href="https://wa.me/55034998669804?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20escolher%20meu%20aroma." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <span class="wa-tip">Precisa de ajuda para escolher seu aroma?</span>
+  <svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>
+</a>
+
+<!-- sobreposições -->
 <div class="scrim" id="scrim" data-back></div>
-<aside class="drawer" id="drawer" aria-label="Sacola">
-  <div class="pin" data-n="11" style="top:auto;bottom:230px;left:18px;right:18px;max-width:none"><strong>Sacola que aumenta o ticket</strong>A barra de "frete cortesia" incentiva a pessoa a levar mais uma peça, e os mimos inclusos ficam à vista na hora de pagar. Parcelamento só aparece aqui, nunca na vitrine.</div>
-  <div class="dr-head"><button class="dr-back" data-back><span class="ar">←</span>Voltar</button><h3>Sua sacola</h3></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dr-head"><button class="dr-back" data-back><span>←</span> Voltar</button><h3>Seu carrinho</h3><button class="icon-btn" data-back aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="ship" id="ship"></div>
   <div class="dr-items" id="drItems"></div>
   <div class="dr-foot">
-    <div class="dr-gifts">Incluso no seu pedido:<br><b>✦ Embalagem presente</b> · <b>✦ Cartão escrito à mão</b> · <b>✦ Amostra de cortesia</b></div>
-    <div class="dr-total"><span>Subtotal</span><span id="drTotal">R$ 0,00</span></div>
-    <div class="dr-inst" id="drInst">ou em até 6x sem juros</div>
-    <a class="btn solid" id="checkoutBtn" href="#/checkout">Finalizar compra <span class="arr">→</span></a>
+    <div class="cep-row"><input class="field" id="cepIn" inputmode="numeric" placeholder="Calcule o frete: seu CEP" aria-label="CEP"><button class="btn" id="cepBtn" type="button">Calcular</button></div>
+    <div class="cep-res" id="cepRes"></div>
+    <div class="dr-total"><span>Subtotal</span><b id="drTotal">R$ 0,00</b></div>
+    <small id="drInst">ou em até 6x sem juros</small>
+    <a class="btn fill full" id="checkoutBtn" href="#/checkout">Finalizar compra</a>
+    <button class="btn full" data-back>Continuar comprando</button>
   </div>
 </aside>
-
-<!-- Busca -->
 <div class="panel" id="searchPanel" aria-label="Busca">
   <div class="wrap">
-    <div class="backbar"><button class="back" data-back><span class="ar">←</span>Voltar</button><span class="eyebrow">Buscar</span></div>
-    <input class="search-in" id="searchIn" type="search" placeholder="O que você quer sentir?" aria-label="Buscar produtos">
-    <div class="sugg" id="sugg"></div>
-    <div class="grid" id="searchRes" style="padding-bottom:80px"></div>
+    <div class="panel-head"><button class="dr-back" data-back><span>←</span> Voltar</button><button class="icon-btn" data-back aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <input class="search-in" id="searchIn" placeholder="Busque por produto, fragrância ou sensação" aria-label="Buscar">
+    <div class="chips" id="sugg"></div>
+    <div class="grid" id="searchRes"></div>
   </div>
 </div>
-
-<!-- Menu (celular) -->
 <div class="panel" id="menuPanel" aria-label="Menu">
   <div class="wrap">
-    <div class="backbar"><button class="back" data-back><span class="ar">←</span>Voltar</button><span class="eyebrow">Menu</span></div>
-    <nav class="menu-links">
-      <a href="#/aromas">Aromas</a><a href="#/casa">Casa</a><a href="#/presentes">Presentes</a><a href="#/atelie">Ateliê</a><a href="#/circulo">Círculo</a><a href="#/favoritos">Favoritos</a><a href="#/conta">Minha conta</a>
-    </nav>
+    <div class="panel-head"><button class="dr-back" data-back><span>←</span> Voltar</button><button class="icon-btn" data-back aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="menu-grid" id="menuGrid"></div>
   </div>
 </div>
-
-<!-- Avise-me -->
 <div class="modal" id="modal">
   <div class="modal-bg" data-back></div>
   <div class="modal-box">
-    <button class="back" data-back><span class="ar">←</span>Voltar</button>
-    <span class="eyebrow" style="display:block">Lista de espera</span>
-    <h3 id="modalTitle">Avise-me quando voltar</h3>
-    <p>Este lote esgotou. Deixe seu e-mail e você será a primeira pessoa a saber quando a próxima fornada sair do ateliê.</p>
-    <form data-form="espera"><input type="email" placeholder="Seu e-mail" required aria-label="E-mail"><button class="btn solid" type="submit">Entrar na lista</button></form>
+    <button class="dr-back" data-back><span>←</span> Voltar</button>
+    <span class="eyebrow">Aviso de reposição</span>
+    <h3 id="modalTitle">Avise-me quando chegar</h3>
+    <p>Deixe seu e-mail e avisamos assim que a nova fornada sair do ateliê.</p>
+    <form data-form="espera"><input class="field" type="email" placeholder="Seu e-mail" required aria-label="E-mail"><button class="btn fill" type="submit">Avise-me</button></form>
   </div>
 </div>
-
 <div class="toast" id="toast" role="status"></div>
-<button class="notes-toggle" id="notesBtn"><span>Anotações da prévia</span> <b>11</b></button>
 
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
