@@ -4,6 +4,8 @@
 
 Publicado na Vercel: cada envio para a branch `main` atualiza o site automaticamente.
 
+Outras versões no mesmo endereço: o protótipo em [/novo](https://mcaromas.vercel.app/novo/) e o novo site do Vinícius em [/site](https://mcaromas.vercel.app/site/).
+
 Protótipo navegável do novo e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/), construído a partir dos materiais da própria marca:
 
 - **Briefing UX/UI para novo Tema de E-commerce**: estrutura da home, listagem, página de produto e funcionalidades especiais.
