@@ -4,6 +4,8 @@
 
 Publicado na Vercel: cada envio para a branch `main` atualiza o site.
 
+A Vercel só publica commits de membros do projeto; os do Vinícius entram no ar junto com o próximo commit do Matheus.
+
 Protótipo navegável do novo e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/). Produtos e fotos são reais; sacola, frete, pagamento e pedido são simulados, nada é enviado.
 
 **Versão anterior** (o site com rotas `#/` e o protótipo `/novo`): guardada intacta na branch [`site-matheus`](https://github.com/matheusbrgs11/mcaromas/tree/site-matheus).
