@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Produto · Maria Clara Aromas</title>
+<meta name="description" content="Perfumaria autoral para casa, feita à mão com essência importada da França.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-pag="produto">
+<div id="topo"></div>
+<main id="pdp"></main>
+<div id="rodape"></div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {M,brl,prod,card,linha,adiciona,aviso,revela,CFG,$,$$}=MC;
+const id=new URLSearchParams(location.search).get('p')||'difusor-girassois';
+const p=prod(id)||prod('difusor-girassois'),l=p.l,t=p.t;
+const extra={girassois:['hero-girassois','linha-girassois'],elegance:['caixa-suave'],'cheiro-de-maria':['familia'],lavanda:['sabonete-lavanda'],'alecrim-e-cha-branco':['prateleira'],bamboo:['prateleira']}[l.slug]||[];
+const fotos=[p.img,p.amb,...extra.map(e=>`img/amb/${e}.webp`)];
+const irmaos=M.produtos.filter(x=>x.linha===l.slug);
+const outros=M.produtos.filter(x=>x.tipo===p.tipo&&x.linha!==l.slug).map(x=>x.id);
+const sentirTit={girassois:'Como chegar em casa num fim de tarde de sol',elegance:'Como um ambiente que cuida de cada detalhe','cheiro-de-maria':'Como chegar à casa de quem a gente ama',lavanda:'Como o primeiro suspiro depois de um dia longo','alecrim-e-cha-branco':'Como abrir as janelas numa manhã fresca',bamboo:'Como respirar no meio do verde'}[l.slug];
+document.title=`${p.nome} · Maria Clara Aromas`;
+document.querySelector('meta[name=description]').content=`${p.nome}, ${t.tam}. ${l.curto}`;
+document.head.insertAdjacentHTML('beforeend',`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.nome,"image":fotos,"description":l.curto,"brand":{"@type":"Brand","name":"Maria Clara Aromas"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":p.preco.toFixed(2),"availability":"https://schema.org/InStock"}})}<\/script>`);
+
+$('#pdp').innerHTML=`
+<div class="w"><nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a> / <a href="loja.html?t=${p.tipo}">${t.plural}</a> / ${p.nome}</nav></div>
+<section class="w pdp">
+  <div class="galeria">
+    <div class="principal"><img id="foto" src="${fotos[0]}" alt="${p.nome}"></div>
+    <div class="miniaturas">${fotos.map((f,i)=>`<button data-f="${i}" aria-current="${i===0}" aria-label="Ver foto ${i+1}"><img src="${f}" alt=""></button>`).join('')}</div>
+  </div>
+  <div class="pdp-info">
+    <a href="loja.html?a=${l.slug}" class="small" style="color:var(--tinta2)">Linha ${l.nome}</a>
+    <h1 style="margin-top:-8px">${p.nome}</h1>
+    <div class="nota-aval"><span class="estrelas" aria-hidden="true">★★★★★</span><a href="#avaliacoes" style="color:var(--tinta2)">[4,9] ([N] avaliações)</a></div>
+    <p class="frase">${l.curto}</p>
+    <p class="mute" style="margin-top:-6px">${l.familia}. ${l.notas}</p>
+    <div><div class="preco-g">${brl(p.preco)}</div><p class="small mute" style="margin-top:8px">em até ${CFG.parcelas} sem juros ou no Pix</p></div>
+    <div><span class="rot">Formato: ${t.nome}, ${t.tam}</span>
+      <div class="formatos">${irmaos.map(x=>{const q=prod(x.id);return `<a href="${q.url}" aria-current="${q.id===p.id}"><img src="${q.img}" alt=""><b>${q.t.nome.replace(' de Aromas','')}</b><span class="mute">${brl(q.preco)}</span></a>`}).join('')}</div></div>
+    <div class="compra">
+      <div class="qtdbox" style="height:56px"><button id="menos" aria-label="Diminuir" style="height:56px">−</button><span id="q">1</span><button id="mais" aria-label="Aumentar" style="height:56px">+</button></div>
+      <button class="btn btn-p" id="comprar">Adicionar<span class="so-pc">&nbsp;à sacola</span> · ${brl(p.preco)}</button>
+    </div>
+    <p class="small mute" style="margin-top:-6px">Vai presentear? Na sacola você escolhe a caixa especial e escreve a mensagem do cartão.</p>
+    <div><label class="rot" for="cep">Prazo de entrega</label>
+      <form class="cep" id="fcep"><input class="campo" id="cep" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" autocomplete="postal-code"><button class="btn btn-c btn-m">Calcular</button></form>
+      <p class="cep-res" id="cepres" aria-live="polite"></p></div>
+    <div class="garantias"><div><b>Compra segura</b>seus dados protegidos</div><div><b>Pix na hora</b>ou cartão sem juros</div><div><b>Troca fácil</b>[prazo] dias</div></div>
+    <p class="small">Ficou em dúvida sobre o aroma? <a href="${CFG.zap}" target="_blank" rel="noopener">A curadoria te ajuda pelo WhatsApp</a>.</p>
+  </div>
+</section>
+
+<section class="sec"><div class="w sentir revela">
+  <div class="arco"><img src="${p.amb}" alt="Ambiente com a linha ${l.nome}" loading="lazy"></div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h2>${sentirTit}</h2>
+    <p class="lead">${l.longo}</p>
+    <div class="sens-lista">${l.sens.map(s=>`<span>${s}</span>`).join('')}</div>
+    <p><strong>Onde ele brilha:</strong> ${l.onde.join(', ').toLowerCase()}.</p>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="w duas">
+  <div class="faq revela" style="max-width:none">
+    <details open><summary>Notas olfativas</summary><div>${l.familia}. ${l.notas}</div></details>
+    <details><summary>Sobre o ${t.nome.toLowerCase()}</summary><div>${t.desc}</div></details>
+    <details><summary>Como usar</summary><div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${t.uso.map(u=>`<li>${u}</li>`).join('')}</ul></div></details>
+    <details><summary>Composição e cuidados</summary><div>Essência importada da França, com 30% de concentração. Hipoalergênico. [Composição completa a confirmar com a cliente.]</div></details>
+    <details><summary>Entrega e trocas</summary><div>Enviamos para todo o Brasil. Frete grátis acima de R$ [valor]. [Prazo e regra de troca a confirmar com a cliente.]</div></details>
+  </div>
+  <div class="completa revela" id="completa">
+    <h3>Complete o ritual ${l.nome}</h3>
+    <p class="small mute" style="margin-top:-6px">O mesmo aroma em cada momento da casa.</p>
+    ${irmaos.filter(x=>x.id!==p.id).map(x=>{const q=prod(x.id);return `<label><input type="checkbox" value="${q.id}" checked><img src="${q.img}" alt=""><span style="flex:1;line-height:1.35">${q.nome}<span class="small mute" style="display:block">${q.t.tam}</span></span><b style="white-space:nowrap">${brl(q.preco)}</b></label>`}).join('')}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--linha);padding-top:14px;flex-wrap:wrap"><span><span class="mute" id="ctxt"></span> <strong id="ctot" style="font-size:21px"></strong></span><button class="btn btn-p btn-m" id="cadd">Levar o ritual</button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="avaliacoes" style="padding-top:0"><div class="w">
+  <div class="sec-t revela"><h2>Quem já sentiu</h2><button class="btn btn-c btn-m" onclick="MC.aviso('Avaliação simulada: nada foi enviado')">Contar como foi a minha</button></div>
+  <div class="duas revela" style="grid-template-columns:.6fr 1.4fr">
+    <div class="aval-resumo"><b>[4,9]</b><div><span class="estrelas">★★★★★</span><p class="small mute">[N] avaliações</p></div></div>
+    <div class="depo" style="grid-template-columns:1fr 1fr">
+      <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre como o aroma ficou na casa]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
+      <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre presente, fixação ou embalagem]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="w">
+  <div class="sec-t revela"><h2>${t.plural} em outros aromas</h2><a class="link" href="loja.html?t=${p.tipo}">Ver todos</a></div>
+  <div class="grade revela">${outros.slice(0,4).map(card).join('')}</div>
+</div></section>
+
+<div class="barra-fixa" id="bfixa" aria-hidden="true"><div class="w"><img src="${p.img}" alt=""><div class="bf-n"><b>${p.nome}</b><span class="small mute">${brl(p.preco)}</span></div><button class="btn btn-p" id="bf-add">Adicionar à sacola</button></div></div>`;
+
+// galeria
+$$('.miniaturas button').forEach(b=>b.onclick=()=>{const f=$('#foto');f.style.opacity=0;setTimeout(()=>{f.src=fotos[b.dataset.f];f.style.opacity=1},200);$$('.miniaturas button').forEach(x=>x.setAttribute('aria-current',x===b));});
+// quantidade e compra
+let q=1;const qs=$('#q');$('#mais').onclick=()=>qs.textContent=++q;$('#menos').onclick=()=>qs.textContent=q=Math.max(1,q-1);
+$('#comprar').onclick=()=>adiciona(p.id,q);$('#bf-add').onclick=()=>adiciona(p.id,1);
+// CEP simulado
+$('#cep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;};
+$('#fcep').onsubmit=e=>{e.preventDefault();const v=$('#cep').value.replace(/\D/g,'');$('#cepres').innerHTML=v.length<8?'Confira o CEP: são 8 números.':'<strong>PAC:</strong> chega em [X] dias úteis, R$ [valor]. <strong>SEDEX:</strong> chega em [X] dias úteis, R$ [valor]. <span class="mute">(simulação)</span>';};
+// ritual
+const ritual=()=>{const sel=$$('#completa input:checked').map(i=>i.value);const tot=sel.reduce((s,x)=>s+prod(x).preco,0);$('#ctxt').textContent=sel.length?`${sel.length} ${sel.length>1?'itens':'item'}:`:'Escolha ao menos um';$('#ctot').textContent=sel.length?brl(tot):'';$('#cadd').disabled=!sel.length;return sel;};
+$('#completa').onchange=ritual;ritual();
+$('#cadd').onclick=()=>{const sel=ritual();sel.forEach((x,i)=>adiciona(x,1,i===sel.length-1));};
+// barra fixa só depois que o botão principal sai da tela
+const bf=$('#bfixa');new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;bf.classList.toggle('on',on);document.body.classList.toggle('tem-barra',on);bf.setAttribute('aria-hidden',!on);}).observe($('#comprar'));
+revela();
+})();
+</script>
+</body>
+</html>

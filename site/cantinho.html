@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monte seu cantinho · Maria Clara Aromas</title>
+<meta name="description" content="Escolha o ambiente e o aroma e veja como fica antes de levar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>.cena .amb{filter:blur(16px) saturate(1.05);transform:scale(1.15)}</style>
+</head>
+<body data-pag="cantinho">
+<div id="topo"></div>
+<main class="w" style="padding-top:40px">
+  <div style="text-align:center;margin-bottom:40px"><h1 style="font-size:48px">Monte seu cantinho</h1><p class="lead" style="margin-top:12px">Escolha o ambiente e o aroma e veja como fica antes de levar.</p></div>
+  <div class="cant">
+    <div class="cena" id="cena" aria-label="Prévia do cantinho">
+      <img class="amb" id="fundo" src="" alt="">
+      <div class="luz"></div>
+      <div class="prateleira" id="prat"></div>
+      <span class="leg" id="leg"></span>
+    </div>
+    <div>
+      <div class="passo"><b>1. O ambiente</b><div class="ambientes" id="amb"></div></div>
+      <div class="passo"><b>2. O aroma</b><div class="chips" id="aro"></div><p class="small mute" id="aro-d"></p></div>
+      <div class="passo"><b>3. O que entra no cantinho</b><div class="pecas" id="pecas"></div></div>
+      <div class="total-cant"><div class="l"><span id="tq"></span><b id="tt"></b></div><button class="btn btn-mel btn-full" id="levar">Levar meu cantinho</button><a href="https://wa.me/5534998669804" target="_blank" rel="noopener" class="small" style="text-align:center">Quer trocar alguma peça? A curadoria monta com você</a></div>
+    </div>
+  </div>
+</main>
+<div id="rodape"></div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {M,brl,prod,adiciona,$,$$}=MC;
+const AMB=[['lavabo','Lavabo','lavabo-lavanda',['sabonete','difusor','spray']],['sala','Sala','bandeja-girassois',['difusor','spray','vela']],['quarto','Quarto','sabonete-lavanda',['agua','vela','difusor']]];
+const porque={difusor:'perfume contínuo, dia e noite',spray:'um borrifo quando a visita chega',sabonete:'o aroma nas mãos de quem passa',agua:'para lençóis, toalhas e cortinas',vela:'luz baixa e perfume intenso'};
+let a=0,ar='girassois',fora=new Set();
+$('#amb').innerHTML=AMB.map((x,i)=>`<button data-i="${i}"><span class="foto"><img src="img/amb/${x[2]}.webp" alt=""></span>${x[1]}</button>`).join('');
+$('#aro').innerHTML=M.linhas.map(l=>`<button class="chip" data-l="${l.slug}">${l.nome}</button>`).join('');
+const pecas=()=>AMB[a][3].map(t=>`${t}-${ar}`).filter(prod);
+function desenha(){
+  $$('#amb button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===a));
+  $$('#aro .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===ar));
+  const l=M.linhas.find(x=>x.slug===ar);$('#aro-d').textContent=`${l.familia}. ${l.notas}`;
+  const f=`img/amb/${l.amb}.webp`;if(!$('#fundo').src.endsWith(f)){$('#fundo').style.opacity=0;setTimeout(()=>{$('#fundo').src=f;$('#fundo').style.opacity=1},300);}
+  const ids=pecas(),on=ids.filter(id=>!fora.has(id));
+  $('#pecas').innerHTML=ids.map(id=>{const p=prod(id),s=!fora.has(id);return `<div class="peca${s?' on':''}"><img src="${p.img}" alt=""><span class="pt">${p.nome}<span>${porque[p.tipo]}</span></span><b style="white-space:nowrap">${brl(p.preco)}</b><button class="tg" data-id="${id}" aria-pressed="${s}" aria-label="${s?'Tirar':'Colocar'} ${p.nome}">${s?'−':'+'}</button></div>`}).join('');
+  const pr=$('#prat'),atuais=[...pr.children].map(i=>i.dataset.id);
+  if(atuais.join()!==on.join()){[...pr.children].forEach(i=>i.classList.add('sai'));setTimeout(()=>{pr.innerHTML=on.map(id=>`<img class="sai" data-id="${id}" src="${prod(id).img}" alt="${prod(id).nome}">`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>[...pr.children].forEach(i=>i.classList.remove('sai'))));},atuais.length?260:0);}
+  $('#leg').textContent=`${AMB[a][1]} com ${l.nome}`;
+  const tot=on.reduce((s,id)=>s+prod(id).preco,0);
+  $('#tq').textContent=on.length?`Seu cantinho, ${on.length} ${on.length>1?'itens':'item'}`:'Escolha ao menos uma peça';$('#tt').textContent=on.length?brl(tot):'';
+  $('#levar').disabled=!on.length;$('#levar').style.opacity=on.length?1:.5;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.closest('#amb')){a=+b.dataset.i;fora.clear();desenha();}
+  else if(b.closest('#aro')){ar=b.dataset.l;fora.clear();desenha();}
+  else if(b.classList.contains('tg')){const id=b.dataset.id;fora.has(id)?fora.delete(id):fora.add(id);desenha();}
+  else if(b.id==='levar'){const on=pecas().filter(id=>!fora.has(id));on.forEach((id,i)=>adiciona(id,1,i===on.length-1));}});
+desenha();
+})();
+</script>
+</body>
+</html>

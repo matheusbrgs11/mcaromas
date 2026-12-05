@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Encontre seu aroma · Maria Clara Aromas</title>
+<meta name="description" content="Quatro perguntas para encontrar o aroma, o formato e o cantinho certo para a sua casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.qz{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;transition:background .8s ease}
+.qz-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.qz-topo .ic{background:rgba(255,253,248,.75)}
+.qz-topo img{height:52px}
+.passo-q{flex:1;display:flex;flex-direction:column;align-items:center;gap:28px;padding:8px 40px 56px;animation:sobe .6s var(--ease)}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pontos{display:flex;gap:8px}.pontos i{width:44px;height:5px;border-radius:3px;background:#E2D3B5;transition:background .5s}.pontos i.on{background:var(--cafe)}
+.opts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;width:100%;max-width:1120px}
+.opt{background:none;border:0;padding:0;cursor:pointer;color:var(--tinta);display:flex;flex-direction:column;gap:12px;text-align:center;transition:transform .4s var(--ease)}
+.opt:hover{transform:translateY(-6px)}
+.opt .arco{height:300px;position:relative;transition:box-shadow .3s}
+.opt img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.opt:hover img{transform:scale(1.06)}
+.opt.on .arco{box-shadow:0 0 0 3px var(--cafe)}
+.opt .ok{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--cafe);color:var(--creme);display:none;align-items:center;justify-content:center}
+.opt.on .ok{display:flex}
+.opt b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.3;display:block}
+.opt span.s{font-size:15px;color:var(--tinta2)}
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;max-width:1120px;width:100%}
+.res .arco{height:600px}.res .arco img{width:100%;height:100%;object-fit:cover}
+.combo{background:var(--papel);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.combo .it{display:flex;gap:14px;align-items:center}
+.combo img{width:56px;height:70px;object-fit:cover;border-radius:12px;background:var(--areia)}
+@media (max-width:860px){
+  .passo-q{padding:8px 18px 32px;gap:22px}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .opt .arco{height:150px}.opt b{font-size:17px}.opt span.s{font-size:14px}
+  .qz h1{font-size:27px!important}
+  .res{grid-template-columns:1fr;gap:24px}.res .arco{height:280px}
+  .res h1{font-size:40px!important}
+  .qz .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="qz" id="qz">
+  <div class="qz-topo">
+    <button class="ic" id="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <a href="index.html" aria-label="Início"><img src="img/amb/logo.webp" alt="Maria Clara Aromas"></a>
+    <a class="ic" href="index.html" aria-label="Fechar o quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </div>
+  <div id="tela" style="flex:1;display:flex"></div>
+</div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {M,brl,prod,adiciona,CFG,$}=MC;
+const A='img/amb/';
+const Q=[
+ {t:'Para quem é esse aroma?',o:[['Para mim','um carinho para a minha casa','sabonete-lavanda'],['Um presente','para encantar alguém','ig-box-pessego'],['Meu casamento','madrinhas, lembranças, o grande dia','rosas-mao'],['Minha empresa','clínica, consultório, escritório','atelie']]},
+ {t:'Em qual cantinho ele vai morar?',o:[['Sala de estar','onde a família se encontra','bandeja-girassois'],['Lavabo','a primeira impressão da visita','lavabo-lavanda'],['Quarto','descanso e autocuidado','sabonete-lavanda'],['Recepção','quem chega se sente bem-vindo','prateleira']]},
+ {t:'Que sensação você quer sentir ao chegar?',o:[['Acolhimento e luz','abraço quentinho','#F2D27E','girassois'],['Elegância','sofisticação suave','#F4C9A8','elegance'],['Delicadeza','jardim florido','#F1D1CE','cheiro-de-maria'],['Calma','pausa e silêncio','#DCD2EA','lavanda'],['Frescor','limpeza e leveza','#D5E0C6','alecrim-e-cha-branco'],['Natureza','verde e equilíbrio','#C9D8B8','bamboo']]},
+ {t:'Qual lembrança te abraça?',o:[['Um dia de sol','luz entrando pela janela','#F2D27E','girassois'],['O jardim de casa','rosas e flores vivas','#F1D1CE','cheiro-de-maria'],['Casa de vó','terra molhada, aconchego','#DCD2EA','lavanda'],['Roupa limpa no varal','frescor e cuidado','#D5E0C6','alecrim-e-cha-branco'],['Um jantar especial','velas e boa conversa','#F4C9A8','elegance'],['Uma caminhada no verde','folhas, ar puro','#C9D8B8','bamboo']]}
+];
+const fundos=['#FBF6EC','#FBF6EC','#F7EEDB','#F9EDE6','#F2F0E3'];
+const salas=['sala de estar','lavabo','quarto','recepção'];
+const pref=[['difusor','spray','vela','sabonete'],['sabonete','difusor','spray','vela'],['agua','spray','vela','difusor'],['difusor','spray','sabonete','vela']];
+const porque={difusor:'perfume contínuo, dia e noite',spray:'um borrifo quando a visita chega',sabonete:'o aroma nas mãos de quem passa',agua:'para lençóis, toalhas e cortinas',vela:'luz baixa e perfume intenso'};
+const fotoAroma={girassois:'hero-girassois',elegance:'amb-elegance-bandeja','cheiro-de-maria':'bandeja-cheiro-maria',lavanda:'lavabo-lavanda','alecrim-e-cha-branco':'jardim-alecrim',bamboo:'linha-verde'};
+let passo=0,resp=[null,null,null,null],timer;
+const ok='<span class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>';
+function desenha(){
+  const noiva=passo===5&&resp[0]===2;
+  $('#qz').style.background=passo===5?(noiva?'#F9EDE6':'#F6EBD3'):fundos[Math.min(passo,4)];
+  $('#voltar').style.visibility=passo>0?'visible':'hidden';
+  const tela=$('#tela');
+  if(passo===0){tela.innerHTML=`<div class="passo-q" style="justify-content:center;text-align:center;padding-bottom:72px">
+    <div style="display:flex;gap:12px;align-items:flex-end" aria-hidden="true">${['bandeja-girassois','amb-elegance-bandeja','bandeja-cheiro-maria','lavabo-lavanda','jardim-alecrim'].map((f,i)=>`<span class="arco${i>2?' so-pc':''}" style="width:96px;height:${i%2?150:136}px"><img src="${A+f}.webp" alt="" style="width:100%;height:100%;object-fit:cover"></span>`).join('')}</div>
+    <h1 style="font-size:42px;line-height:1.22;max-width:760px">Vamos encontrar o seu aroma? Conte o que você quer sentir e a gente indica o aroma, o formato e o cantinho certo.</h1>
+    <p class="mute">Quatro perguntas, menos de um minuto e nenhum cadastro.</p>
+    <button class="btn btn-p" id="comecar" style="min-width:260px">Começar</button></div>`;
+    $('#comecar').onclick=()=>{passo=1;desenha();};return;}
+  if(passo<=4){const q=Q[passo-1];
+    tela.innerHTML=`<div class="passo-q"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="pontos" aria-hidden="true">${[1,2,3,4].map(n=>`<i class="${n<=passo?'on':''}"></i>`).join('')}</div><span class="small mute">${passo} de 4</span></div>
+    <h1 style="font-size:40px;text-align:center;max-width:820px">${q.t}</h1>
+    <div class="opts" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button class="opt${resp[passo-1]===i?' on':''}" data-i="${i}"><span class="arco" style="background:${o[2].startsWith('#')?o[2]:'var(--linho)'}">${o[2].startsWith('#')?'':`<img src="${A+o[2]}.webp" alt="">`}${ok}</span><span><b>${o[0]}</b><span class="s">${o[1]}</span></span></button>`).join('')}</div>
+    <a href="${CFG.zap}" target="_blank" rel="noopener" class="small" style="color:var(--tinta2)">Prefere conversar? Fale com a curadoria pelo WhatsApp</a></div>`;
+    tela.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;resp[passo-1]=i;tela.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));clearTimeout(timer);
+      timer=setTimeout(()=>{passo=(passo===1&&i===2)?5:passo+1;desenha();scrollTo(0,0);},380);});
+    return;}
+  if(noiva){tela.innerHTML=`<div class="passo-q" style="justify-content:center"><div class="res"><div class="arco" style="height:560px"><img src="${A}rosas-mao.webp" alt="Rosas cor de pêssego"></div>
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start"><h1 style="font-size:44px">Casamento merece um atendimento só seu</h1><p class="lead">Convites de madrinha, lembranças e a casa perfumada para o grande dia são montados com a nossa curadoria, peça por peça.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;width:100%"><a class="btn btn-p" href="noivas.html">Ver o que fazemos para noivas</a><a class="btn btn-verde" href="${CFG.zap}" target="_blank" rel="noopener">Falar com a curadoria</a></div></div></div></div>`;return;}
+  // resultado: a sensação (pergunta 3) define o aroma; a lembrança (pergunta 4) traz um segundo aroma que também combina
+  const ar=Q[2].o[resp[2]??0][3], seg=Q[3].o[resp[3]??0][3];
+  const l=M.linhas.find(x=>x.slug===ar), l2=M.linhas.find(x=>x.slug===seg);
+  const sala=resp[1]??0;
+  const ids=pref[sala].map(t=>`${t}-${ar}`).filter(id=>prod(id)).slice(0,2);
+  const tot=ids.reduce((s,id)=>s+prod(id).preco,0);
+  tela.innerHTML=`<div class="passo-q" style="justify-content:center"><div class="res">
+    <div class="arco"><img src="${A+fotoAroma[ar]}.webp" alt="Linha ${l.nome}"></div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="mute">O seu aroma é</span>
+      <h1 style="font-size:54px;margin-top:-10px">${l.nome}</h1>
+      <p style="font-size:19px">${l.longo}</p>
+      <p class="mute">${l.traco}</p>
+      <div class="combo"><b>Para o seu cantinho: ${salas[sala]}</b>
+        ${ids.map(id=>{const p=prod(id);return `<div class="it"><img src="${p.img}" alt=""><span style="flex:1;line-height:1.35;font-weight:600">${p.nome}<span class="small mute" style="display:block;font-weight:400">${porque[p.tipo]}</span></span><b style="white-space:nowrap">${brl(p.preco)}</b></div>`}).join('')}
+        <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--linha);padding-top:12px;flex-wrap:wrap"><span>Os ${ids.length} juntos: <strong style="font-size:21px">${brl(tot)}</strong></span><button class="btn btn-p" id="levar">Levar meu cantinho</button></div>
+      </div>
+      ${seg!==ar?`<p>Pela lembrança que você escolheu, o <a href="loja.html?a=${l2.slug}">${l2.nome}</a> também tem tudo a ver com você.</p>`:''}
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="produto.html?p=${ids[0]}">Ver os detalhes do aroma</a><button class="link" id="refazer" style="color:var(--tinta2)">Refazer o quiz</button></div>
+    </div></div></div>`;
+  $('#levar').onclick=()=>ids.forEach((id,i)=>adiciona(id,1,i===ids.length-1));
+  $('#refazer').onclick=()=>{resp=[null,null,null,null];passo=1;desenha();};
+}
+$('#voltar').onclick=()=>{passo=(passo===5&&resp[0]===2)?1:Math.max(0,passo-1);desenha();};
+desenha();
+})();
+</script>
+</body>
+</html>

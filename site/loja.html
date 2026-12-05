@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aromas e produtos · Maria Clara Aromas</title>
+<meta name="description" content="Difusores, home sprays, sabonetes líquidos, águas perfumadas e velas em seis aromas autorais.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-pag="loja">
+<div id="topo"></div>
+<main class="w" style="padding-top:40px">
+  <h1 id="tit" style="font-size:48px">Todos os aromas</h1>
+  <p class="lead" id="sub" style="margin:12px 0 32px;max-width:640px">Seis aromas autorais, cada um em vários formatos. Escolha pelo que você quer sentir ou pelo formato que combina com o seu cantinho.</p>
+  <div class="filtros">
+    <div class="chips" role="group" aria-label="Filtrar por aroma" id="fa"></div>
+    <div class="chips" role="group" aria-label="Filtrar por formato" id="ft"></div>
+  </div>
+  <p class="small mute" id="conta" aria-live="polite" style="margin-bottom:18px"></p>
+  <div class="grade" id="grade"></div>
+</main>
+<div id="rodape"></div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {M,card,$,$$}=MC;
+const u=new URLSearchParams(location.search);let fa=u.get('a')||'',ft=u.get('t')||'';
+$('#fa').innerHTML=`<button class="chip" data-a="">Todos os aromas</button>`+M.linhas.map(l=>`<button class="chip" data-a="${l.slug}">${l.nome}</button>`).join('');
+$('#ft').innerHTML=`<button class="chip" data-t="">Todos os formatos</button>`+Object.entries(M.tipos).map(([k,t])=>`<button class="chip" data-t="${k}">${t.plural}</button>`).join('');
+const g=$('#grade');g.innerHTML=M.produtos.map(p=>card(p.id)).join('');
+function aplica(){
+  $$('#fa .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===fa));$$('#ft .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ft));
+  let n=0;$$('.card',g).forEach(c=>{const on=(!fa||c.dataset.linha===fa)&&(!ft||c.dataset.tipo===ft);c.classList.toggle('some',!on);n+=on;});
+  const l=M.linhas.find(x=>x.slug===fa),t=M.tipos[ft];
+  $('#tit').textContent=l&&t?`${t.plural} ${l.nome}`:l?l.nome:t?t.plural:'Todos os aromas';
+  $('#sub').textContent=l?l.curto:t?t.desc:'Seis aromas autorais, cada um em vários formatos. Escolha pelo que você quer sentir ou pelo formato que combina com o seu cantinho.';
+  $('#conta').textContent=n?`${n} ${n===1?'produto':'produtos'}`:'Esse aroma ainda não existe nesse formato. Veja os outros formatos dele ou fale com a curadoria.';
+  history.replaceState(null,'',`loja.html${fa||ft?'?':''}${[fa&&'a='+fa,ft&&'t='+ft].filter(Boolean).join('&')}`);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if('a' in b.dataset)fa=b.dataset.a;else ft=b.dataset.t;aplica();});
+aplica();
+})();
+</script>
+</body>
+</html>
