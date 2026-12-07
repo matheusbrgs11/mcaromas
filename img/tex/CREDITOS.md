@@ -36,3 +36,4 @@ Para ir ao ar de verdade, o ideal é foto/vídeo próprio (renda da avó, toalha
 | `porta-retrato.webp` e `porta-retrato-jan.png` | Pexels, foto 2011173 (moldura antiga dourada, recortada da parede) | Licença Pexels |
 | `img/amb/noiva-veu.webp`, `noiva-veu-cel.webp` | Pexels, foto 9197344 (noiva com véu e buquê) | Licença Pexels. Exemplo até a cliente mandar uma foto de casamento dela |
 | `papel-artesanal.webp`, `papel-aquarela.webp`, `papel-amassado.webp` | Pexels, fotos 5993559, 20899958 e 4835009 (só a textura, em cinza neutro) | Licença Pexels |
+| `img/livros/guarda-marmorizada.webp` (avesso da capa do livro) | Wikimedia Commons, "Marbled endpaper, between 1720 and 1770, from Quintilian ed. Burmann, Leiden 1720" | Domínio público |

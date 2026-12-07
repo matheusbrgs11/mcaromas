@@ -1325,3 +1325,19 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 /* 07/12: títulos dos cards do jardim com duas linhas iguais; os textos começam na mesma altura */
 .jd-peca b{min-height:2.3em;display:flex;align-items:center;justify-content:center;line-height:1.15;text-wrap:balance}
 @media (max-width:860px){.jd-peca b{min-height:0}}
+
+/* ===== 07/12 · abertura do livro como um livro de verdade: avesso da capa = guarda marmorizada; folha de rosto à direita ===== */
+.paginas.abrindo .pag-e{visibility:hidden}
+.folha-capa{z-index:5}
+.folha-rosto{z-index:6}
+.folha .guarda{background:url(../img/livros/guarda-marmorizada.webp) center/cover #6B3A33;
+  box-shadow:inset 0 0 0 10px #5A2418,inset 0 0 0 11px rgba(233,203,134,.55),inset -14px 0 18px -10px rgba(0,0,0,.45)}
+.rosto-fixo{z-index:4}
+.pag.rosto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.rosto-marca{font-family:var(--manuscrita);font-size:34px;color:#7A4A36}
+.rosto-bib{font-family:var(--serif);font-variant:small-caps;letter-spacing:.2em;font-size:17px;color:#6F4433}
+.rosto-fio{width:56px;height:1px;background:#C8A35C;margin:6px 0}
+.rosto-cap{font-family:var(--serif);font-variant:small-caps;letter-spacing:.16em;font-size:16px;color:#8A6A4A}
+.rosto-tit{font-family:var(--display);font-size:34px;color:#2F2A22;max-width:320px;line-height:1.15}
+.folha-capa .verso::after,.folha-rosto .verso::after{display:none}
+.paginas.abrindo .folha .pag-e{visibility:visible}
