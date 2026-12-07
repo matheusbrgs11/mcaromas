@@ -4,131 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Maria Clara Aromas · Perfumaria autoral para casa</title>
-<meta name="description" content="Difusores, home sprays, sabonetes, águas perfumadas e velas feitos à mão, com 30% de concentração de essência importada da França. Sinta-se em casa.">
+<meta name="description" content="Difusores, home sprays, sabonetes, águas perfumadas e velas feitos à mão, com 25% de concentração de essência importada da França. Sinta-se em casa.">
 <meta property="og:title" content="Maria Clara Aromas · Sinta-se em casa">
 <meta property="og:description" content="Perfumaria autoral para casa, feita à mão com essência importada da França.">
 <meta property="og:image" content="img/amb/hero-girassois.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" as="image" href="img/amb/hero-girassois.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Maria Clara Aromas","url":"https://mcaromas.vercel.app/","logo":"https://mcaromas.vercel.app/img/amb/logo.webp","slogan":"Cuidar também é perfumar.","sameAs":["https://www.instagram.com/mariaclara.aromas/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Maria Clara Aromas","url":"https://mcaromas.vercel.app/","logo":"https://mcaromas.vercel.app/img/amb/logo.webp","slogan":"Cuidar também é perfumar.","sameAs":["https://www.instagram.com/mariaclaraaromas/"]}</script>
 </head>
 <body data-pag="inicio">
 <div id="topo"></div>
 <main>
 
-<!-- 1. Hero: uma frase, uma foto em luz de fim de tarde, um caminho claro -->
-<section class="hero"><div class="w">
-  <div>
-    <h1>Sinta-se em casa.</h1>
-    <p class="lead">Perfumes para a casa feitos à mão, com essência importada da França. Para cada cantinho guardar uma lembrança boa.</p>
-    <div class="hero-acoes"><a class="btn btn-p" href="quiz.html">Encontre seu aroma</a><a class="btn btn-c" href="#aromas">Ver os aromas</a></div>
-    <div class="provas">
-      <div><b>30%</b><span>de essência na fórmula</span></div>
-      <div><b>França</b><span>origem das essências</span></div>
-      <div><b>À mão</b><span>em pequenos lotes</span></div>
-    </div>
+<!-- 1. Hero em vídeo, de borda a borda e da altura da tela (só o cabeçalho e o hero na primeira dobra, como a Tania Bulhões).
+     Vídeos de exemplo (Pexels, licença gratuita; 1920px no computador e 1080×1350 no celular) até a cliente mandar os dela: img/video/. Cada cena: texto pequeno, título e um link. -->
+<section class="hero2" aria-label="Destaques" aria-roledescription="carrossel">
+  <div class="h-cena on">
+    <video muted playsinline preload="none" poster="img/video/hero-1.webp" data-poster-cel="img/video/hero-1-cel.webp" data-src="img/video/hero-1.mp4" data-src-cel="img/video/hero-1-cel.mp4" aria-hidden="true"></video>
+    <div class="hero2-txt"><span class="sobre">Perfumaria autoral para casa</span><h1>Sinta-se em casa.</h1><a class="link-claro" href="quiz.html">Descubra o seu aroma</a></div>
   </div>
-  <div class="hero-foto arco"><img src="img/amb/hero-girassois.webp" alt="Difusores e sabonetes Girassóis na luz dourada do fim de tarde" fetchpriority="high"></div>
+  <div class="h-cena">
+    <video muted playsinline preload="none" poster="img/video/hero-2.webp" data-poster-cel="img/video/hero-2-cel.webp" data-src="img/video/hero-2.mp4" data-src-cel="img/video/hero-2-cel.mp4" aria-hidden="true"></video>
+    <div class="hero2-txt"><span class="sobre">Fragrâncias autorais, essências francesas</span><p class="tit">Tem cheiros que abraçam antes mesmo de tocar.</p><a class="link-claro" href="#aromas">Escolha pelo que você quer sentir</a></div>
+  </div>
+  <div class="h-cena">
+    <video muted playsinline preload="none" poster="img/video/hero-3.webp" data-poster-cel="img/video/hero-3-cel.webp" data-src="img/video/hero-3.mp4" data-src-cel="img/video/hero-3-cel.mp4" aria-hidden="true"></video>
+    <div class="hero2-txt"><span class="sobre">A arte de presentear</span><p class="tit">Somos feitos de memórias que permanecem no ar.</p><a class="link-claro" href="presente.html">Encontre o presente ideal</a></div>
+  </div>
+  <div class="pontos"><button aria-label="Cena 1"></button><button aria-label="Cena 2"></button><button aria-label="Cena 3"></button></div>
+</section>
+
+<!-- 2. Benefícios com ênfase, no verde chique -->
+<section class="beneficios2" aria-label="Por que comprar aqui"><div class="w">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><p><b>Entrega para todo o Brasil</b><span>Frete grátis acima de R$ [valor]</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><p><b>Em até [X]x sem juros</b><span>ou Pix aprovado na hora</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg><p><b>Pronto para presentear</b><span>na nossa caixa, com carta escrita à mão</span></p></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg><p><b>Curadoria de verdade</b><span>a gente escolhe com você pelo WhatsApp</span></p></div>
 </div></section>
 
-<!-- 2. Escolher pelo que quer sentir: os arcos filtram a vitrine logo abaixo -->
+<!-- 4. Escolher pelo que quer sentir: os arcos filtram a vitrine logo abaixo -->
 <section class="sec" id="aromas" data-gs="dir"><div class="w">
-  <div class="sec-t revela"><div><h2>Escolha pelo que você quer sentir</h2><p>Toque num aroma para ver todos os formatos dele.</p></div><a class="link" href="loja.html">Ver todos os produtos</a></div>
+  <div class="sec-t revela"><div><h2>Escolha pelo que você quer sentir</h2><p>Cada aroma guarda uma sensação. Toque no seu e veja todos os formatos dele.</p></div><a class="btn btn-mel" href="quiz.html">Descubra o seu aroma</a></div>
   <div class="aromas revela" id="arcos"></div>
-  <h3 style="margin:48px 0 22px" id="vitrine-t">Os mais amados da casa</h3>
+  <div class="sec-t" style="margin:52px 0 22px"><h3 id="vitrine-t">Os nossos queridinhos</h3><a class="link" href="loja.html">Ver todos os produtos</a></div>
   <div class="grade" id="vitrine"></div>
 </div></section>
 
-<!-- 3. Benefícios (diminuem o atrito) -->
-<section class="w revela"><div class="beneficios">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><p><b>Entrega para todo o Brasil</b><span>Frete grátis acima de R$ [valor]</span></p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><p><b>Em até [X]x sem juros</b><span>ou Pix aprovado na hora</span></p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/></svg><p><b>Pronto para presentear</b><span>caixa especial e cartão à mão</span></p></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg><p><b>Curadoria de verdade</b><span>a gente te ajuda pelo WhatsApp</span></p></div>
+<!-- 5. A arte de presentear (07/12: mais abaixo; envelope de linho bordado, jardim encantado, selo com a logo). O envelope se abre e a carta sobe (referência: Tania Bulhões; pedido da cliente: "a cartinha seria um sonho") -->
+<section class="sec presentear"><div class="w revela">
+  <div class="envelope" id="envelope" aria-hidden="true">
+    <div class="env-fundo"></div>
+    <div class="carta2"><img src="img/tex/girassol-carta.webp" alt=""></div>
+    <div class="carta"><p class="manus" data-escreve="ciclo" data-ini="3.9">Um presente para todos os momentos.</p><span class="manus assina" data-escreve="ciclo" data-ini="6.4">com carinho, Maria Clara</span></div>
+    <div class="env-frente"><span class="env-bordado"></span></div>
+    <div class="env-aba"><img class="lacre selo-logo" src="img/tex/selo-logo.webp" alt=""></div>
+  </div>
+  <div class="presentear-txt">
+    <h2>Sua história <em>em forma de presente</em></h2>
+    <p class="lead">A gente acredita que os presentes mais bonitos têm um pedacinho de quem dá e de quem recebe. Na Maria Clara Aromas, criamos cada presente com tempo e cuidado, pra que você possa dizer, do seu jeito, o que sente por alguém.</p>
+    <a class="btn btn-verde" href="presente.html">Escolha o seu presente perfeito</a>
+  </div>
 </div></section>
 
-<!-- 4. Quiz -->
-<section class="sec" data-gs="esq"><div class="w convite revela">
+<!-- 5. Noivas e madrinhas, seção própria (o maior ticket). Tudo real: foto de grama ao entardecer (Pexels), o lenço de linho com
+     bico de renda (Cleveland Museum of Art, domínio público) e a toalhinha de crochê como moldura. Ref. da cliente: lenço sobre a grama. -->
+<section class="noivas-sec ns-home" aria-labelledby="noivas-t">
+  <picture><source media="(max-width:860px)" srcset="img/amb/noiva-veu-cel.webp"><img class="ns-fundo" src="img/amb/noiva-veu.webp" alt="" loading="lazy"></picture>
+  <div class="w">
+    <div class="ns-lenco revela">
+      <span class="manus" data-escreve>para o grande dia</span>
+      <h2 id="noivas-t">Noivas e madrinhas</h2>
+      <p>Convites de madrinha, lembranças para os convidados e o perfume do casamento. Cada peça é pensada com vocês, do primeiro “oi” à entrega.</p>
+      <div class="ns-acoes"><a class="btn btn-verde" href="noivas.html#detalhes">Ver convites e lembranças</a><a class="link" href="noivas.html#conversa">Conversar sobre o casamento</a></div>
+    </div>
+    <div class="ns-quadros revela" aria-label="Casamentos e presentes de madrinha">
+      <figure class="ns-quadro"><span class="ns-foto"><img src="img/amb/rosas-mao.webp" alt="Rosas cor de pêssego nas mãos, para o grande dia" loading="lazy"></span><img class="ns-moldura" src="img/tex/porta-retrato.webp" alt=""></figure>
+      <figure class="ns-quadro"><span class="ns-foto"><img src="img/amb/box-perolas.webp" alt="Box Flower branca com pérolas, a preferida das noivas" loading="lazy"></span><img class="ns-moldura" src="img/tex/porta-retrato.webp" alt=""></figure>
+      <figure class="ns-quadro"><span class="ns-foto"><img src="img/amb/cupula.webp" alt="Rosa sob a cúpula de vidro, lembrança de casamento" loading="lazy"></span><img class="ns-moldura" src="img/tex/porta-retrato.webp" alt=""></figure>
+      <figure class="ns-quadro"><span class="ns-foto"><img src="img/amb/kit-branco.webp" alt="Kit de madrinha na caixa branca da marca" loading="lazy"></span><img class="ns-moldura" src="img/tex/porta-retrato.webp" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<!-- respiro entre as duas seções com foto: um girassol de verdade atravessa rolando conforme a página desce (como a bola de Natal da Tania Bulhões) -->
+<div class="respiro" aria-hidden="true"><img class="rola" src="img/tex/girassol-cabeca.webp" alt=""></div>
+
+<!-- 6. Do nosso jardim para a sua casa: o campo de girassóis (foto real) e, colhidos dele, três jeitos de levar a marca para casa -->
+<section class="jardim" aria-labelledby="jardim-t">
+  <div class="jd-campo"><img src="img/amb/jardim-girassois.webp" alt="" loading="lazy">
+    <div class="jd-cab revela"><span class="manus jd-manus" data-escreve>colhido com carinho</span><h2 id="jardim-t">Do nosso jardim para a sua casa</h2><p>Flores, aromas e presentes feitos à mão, para quem você ama ou para você.</p></div>
+  </div>
+  <div class="w"><div class="jd-pecas">
+    <a class="jd-peca revela" href="cantinho.html">
+      <span class="jd-foto jd-arco"><img src="img/amb/bandeja-girassois.webp" alt="" loading="lazy"></span>
+      <em class="jd-sobre">para a sua casa</em><b>Crie seu lugar favorito</b><span>Escolha o perfume daquele cantinho da casa onde você mais gosta de ficar.</span><i>Montar meu cantinho</i>
+    </a>
+    <a class="jd-peca revela" href="box-flower.html">
+      <span class="jd-foto jd-arco"><img src="img/amb/box-rosas.webp" alt="" loading="lazy"></span>
+      <em class="jd-sobre">flores que ficam</em><b>Amor à primeira vista</b><span>É só abrir a caixa pra entender. As flores aparecem todas de uma vez, e a surpresa faz parte do presente.</span><i>Conhecer a Box Flower</i>
+    </a>
+    <a class="jd-peca revela" href="presente.html">
+      <span class="jd-foto jd-arco"><img src="img/amb/caixa-livro.webp" alt="" loading="lazy"></span>
+      <em class="jd-sobre">para quem você ama</em><b>A arte de presentear</b><span>Escolha os detalhes que têm a ver com quem vai receber. A gente te ajuda a montar o presente do seu jeito.</span><i>Encontrar o presente</i>
+    </a>
+  </div></div>
+</section>
+
+<!-- 7. Quiz em destaque (pedido da cliente: "algo muito especial"): faixa de fim de tarde, arcos de tamanhos diferentes,
+     e a pergunta mais bonita do quiz já respondível aqui; clicar leva ao quiz com essa resposta guardada -->
+<section class="quiz-sec" aria-labelledby="quiz-t"><span class="babado babado-cima" aria-hidden="true"></span><span class="babado babado-baixo" aria-hidden="true"></span><div class="w convite revela">
   <div class="arcos" aria-hidden="true">
-    <div class="arco"><img src="img/amb/bandeja-cheiro-maria.webp" alt="" loading="lazy"></div>
+    <div class="arco"><img src="img/amb/jardim-alecrim.webp" alt="" loading="lazy"></div>
     <div class="arco"><img src="img/amb/linha-girassois.webp" alt="" loading="lazy"></div>
-    <div class="arco"><img src="img/amb/lavabo-lavanda.webp" alt="" loading="lazy"></div>
+    <div class="arco"><img src="img/amb/linha-verde.webp" alt="" loading="lazy"></div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
-    <h2>Não sabe por onde começar?</h2>
-    <p class="lead">Em quatro perguntas a gente encontra o aroma que é a sua cara, o formato certo e o cantinho onde ele vai morar.</p>
-    <a class="btn btn-mel" href="quiz.html">Fazer o quiz</a>
-    <span class="small mute">Menos de um minuto, sem cadastro.</span>
-  </div>
-</div></section>
-
-<!-- 5. Monte seu cantinho -->
-<section class="sec" style="padding-top:0"><div class="w revela">
-  <div class="bloco bloco-linho">
-    <div class="img"><img src="img/amb/bandeja-girassois.webp" alt="Difusor e sabonete Girassóis numa bandeja de lavabo" loading="lazy"></div>
-    <div class="txt">
-      <h2>Monte seu cantinho</h2>
-      <p class="lead">Escolha o ambiente e o aroma e veja como fica antes de levar. Difusor para o perfume contínuo, home spray para quando a visita chega, sabonete para as mãos de quem passa.</p>
-      <a class="btn btn-p" href="cantinho.html">Montar meu cantinho</a>
-    </div>
+  <div class="qz-txt">
+    <span class="manus" data-escreve>um aroma só seu</span>
+    <h2 id="quiz-t">Não sabe por onde começar?</h2>
+    <p class="lead">Em quatro perguntas a gente descobre o aroma que é a sua cara, o formato certo e o cantinho da casa onde ele vai morar.</p>
+    <p class="qz-q">Comece por aqui: <b>qual lembrança te abraça?</b></p>
+    <div class="qz-chips"><a class="qz-chip" href="quiz.html?lembranca=0"><i style="background:#F2D27E"></i>Um dia de sol</a><a class="qz-chip" href="quiz.html?lembranca=1"><i style="background:#F1D1CE"></i>O jardim de casa</a><a class="qz-chip" href="quiz.html?lembranca=2"><i style="background:#DCD2EA"></i>Casa de vó</a><a class="qz-chip" href="quiz.html?lembranca=3"><i style="background:#D5E0C6"></i>Roupa limpa no varal</a><a class="qz-chip" href="quiz.html?lembranca=4"><i style="background:#F4C9A8"></i>Um jantar especial</a><a class="qz-chip" href="quiz.html?lembranca=5"><i style="background:#C9D8B8"></i>Uma caminhada no verde</a></div>
+    <a class="link" href="quiz.html">Ou comece do início</a>
   </div>
 </div></section>
 
-<!-- 6. Box Flower -->
-<section class="sec" style="padding-top:0"><div class="w revela">
-  <div class="bloco bloco-noite">
-    <div class="txt">
-      <h2>Box Flower</h2>
-      <p class="lead">Flores encantam, mas passam. Aqui, elas ficam. Flores com toque real numa caixa com a nossa ornamentação, acompanhadas de um home spray para perfumar as flores sempre que quiser.</p>
-      <p class="mute">A partir de R$ [preço]</p>
-      <a class="btn btn-claro" href="loja.html">Conhecer a Box Flower</a>
-    </div>
-    <div class="img"><img src="img/amb/box-rosas.webp" alt="Box Flower com rosas vermelhas" loading="lazy"></div>
-  </div>
-</div></section>
 
-<!-- 7. Noivas -->
-<section class="sec" style="padding-top:0"><div class="w revela">
-  <div class="bloco bloco-linho">
-    <div class="img"><img src="img/amb/cupulas.webp" alt="Rosas em cúpulas de vidro para lembrança de casamento" loading="lazy"></div>
-    <div class="txt">
-      <h2>Para noivas e madrinhas</h2>
-      <p class="lead">Convites de madrinha, lembranças para os convidados e o perfume do grande dia, montados peça por peça com a nossa curadoria.</p>
-      <a class="btn btn-p" href="noivas.html">Ver o que fazemos para noivas</a>
-    </div>
-  </div>
-</div></section>
-
-<!-- 8. O girassol (o símbolo explicado com as palavras da marca) e a história -->
-<section class="sec" id="historia" data-gs="dir"><div class="w historia revela">
+<!-- 8. O girassol, com o logo da marca -->
+<section class="sec linho-sec" id="historia"><div class="w historia revela">
   <div class="arco"><img src="img/amb/vela-girassol.webp" alt="Vela acesa refletindo a luz sobre um girassol" loading="lazy"></div>
-  <div style="display:flex;flex-direction:column;gap:20px">
+  <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+    <img class="hist-logo" src="img/amb/logo.webp" alt="Maria Clara Aromas" width="141" height="88" loading="lazy">
     <h2>Por que um girassol</h2>
     <blockquote>“Mesmo em dias nublados, quando a luz não está visível, os girassóis se voltam uns para os outros em busca de energia.”</blockquote>
-    <p class="lead">É assim que a gente pensa cada aroma: para levar luz, acolhimento e conexão para dentro de casa. As fragrâncias são 100% autorais, criadas pela perfumista fundadora da marca, com 30% de concentração de essência, quando o mercado trabalha com cerca de 18%.</p>
-    <span class="assin">Cuidar também é perfumar.</span>
+    <p class="lead">É assim que a gente pensa cada aroma: para levar luz, acolhimento e conexão para dentro de casa. As fragrâncias são 100% autorais, criadas pela nossa perfumista fundadora com essências francesas e 25% de concentração, quando o mercado costuma usar cerca de 18%. Por isso o perfume fica mais tempo no ar.</p>
+    <span class="assin" data-escreve>Cuidar também é perfumar.</span>
     <div class="numeros">
-      <div><b>30%</b><span>de concentração de essência</span></div>
+      <div><b>25%</b><span>de concentração de essência</span></div>
       <div><b>100%</b><span>fragrâncias autorais</span></div>
       <div><b>França</b><span>origem de todas as essências</span></div>
     </div>
   </div>
-</div></section>
+</div>
+<!-- a biblioteca, aqui mesmo no início: livros antigos de verdade; cinco deles contam a história da marca -->
+<div class="w bib-home revela" id="biblioteca">
+  <span class="manus" data-escreve>a nossa história</span>
+  <h3>A biblioteca da Maria Clara</h3>
+  <p>Cinco capítulos de como tudo começou, do girassol ao que a gente acredita. Escolha um livro e abra.</p>
+  <div class="estante-real" data-estante></div>
+  <p class="er-dica">Os livros com título se abrem ao toque.</p>
+</div>
+</section>
 
-<!-- 9. Depoimentos (lacunas até chegarem os reais) -->
-<section class="sec" style="padding-top:0"><div class="w">
-  <div class="sec-t revela"><h2>Tem cheiros que abraçam antes mesmo de tocar</h2></div>
-  <div class="depo revela">
-    <figure><span class="estrelas" aria-label="5 de 5">★★★★★</span><blockquote>[Depoimento real de cliente sobre o Difusor Girassóis]</blockquote><figcaption>[Nome da cliente], comprou o Difusor Girassóis</figcaption></figure>
-    <figure><span class="estrelas" aria-label="5 de 5">★★★★★</span><blockquote>[Depoimento real de cliente sobre o Cheiro de Maria]</blockquote><figcaption>[Nome da cliente], comprou o Sabonete Cheiro de Maria</figcaption></figure>
-    <figure><span class="estrelas" aria-label="5 de 5">★★★★★</span><blockquote>[Depoimento real de cliente sobre a Box Flower]</blockquote><figcaption>[Nome da cliente], presenteou com a Box Flower</figcaption></figure>
+<!-- 9. Físico e online -->
+<section class="sec lf-sec"><div class="w loja-fisica revela">
+  <div class="lf-txt">
+    <h2>Na nossa loja <em>ou na sua casa</em></h2>
+    <p class="lead">Venha sentir os aromas de perto no nosso espaço, ou receba em casa com a mesma curadoria: a gente te ajuda a escolher pelo WhatsApp, embala e escreve o cartão à mão.</p>
+    <dl>
+      <div><dt>Endereço</dt><dd>[Endereço da loja a confirmar]</dd></div>
+      <div><dt>Horário</dt><dd>[Dias e horário a confirmar]</dd></div>
+    </dl>
+    <div class="hero-acoes"><a class="btn btn-mel" href="#">Como chegar</a><a class="btn btn-c" href="https://wa.me/5534998669804" target="_blank" rel="noopener">Falar com a curadoria</a></div>
+  </div>
+  <div class="lf-fotos">
+    <div class="arco"><img src="img/amb/atelie.webp" alt="O espaço da Maria Clara Aromas com os produtos expostos" loading="lazy"></div>
+    <div class="lf-mini"><img src="img/amb/prateleira.webp" alt="" loading="lazy"></div>
   </div>
 </div></section>
 
-<!-- 10. Perguntas frequentes -->
-<section class="sec" id="perguntas" style="padding-top:0" data-gs="esq"><div class="w">
+<!-- 10. Instagram -->
+<section class="sec insta"><div class="w">
+  <div class="sec-t revela"><div><h2>Um pouco da nossa casa no Instagram</h2><p>Bastidores, lançamentos e cantinhos de quem já recebeu. <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">@mariaclaraaromas</a></p></div><a class="btn btn-c" href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+  <div class="reels revela">
+    <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/amb/sentindo.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/amb/ig-box-pessego.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/amb/presentes.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/amb/fundadora-boxes.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/amb/velas.webp" alt="" loading="lazy"></a>
+  </div>
+</div></section>
+
+<!-- 11. Perguntas frequentes -->
+<section class="sec" id="perguntas" style="padding-top:0"><div class="w faq-carta">
+  <div>
   <div class="sec-t revela"><h2>Perguntas frequentes</h2></div>
   <div class="faq revela">
     <details><summary>Quanto tempo dura o difusor?</summary><div>[Duração média a confirmar com a cliente]. Para render mais, deixe o difusor longe de janelas, portas e ventiladores, e gire as varetas uma vez por semana.</div></details>
@@ -138,17 +198,21 @@
     <details><summary>Vocês embalam para presente?</summary><div>Sim. Na sacola, marque "É para presente?" e escreva a mensagem do cartão: a gente escreve à mão.</div></details>
     <details><summary>Qual o prazo de troca?</summary><div>[Prazo e regra de troca a confirmar com a cliente.]</div></details>
   </div>
-</div></section>
-
-<!-- 11. Newsletter -->
-<section class="w revela"><div class="news">
-  <div><h2 style="font-size:30px">Receba lançamentos e histórias da Maria Clara</h2><p class="mute" style="margin-top:8px">Uma carta por mês, sem excesso.</p></div>
-  <form class="linha-form" onsubmit="event.preventDefault();MC.aviso('Pronto! (simulação: nada foi enviado)');this.reset()"><label class="sr" for="em">Seu e-mail</label><input class="campo" id="em" type="email" required placeholder="nome@email.com"><button class="btn btn-p">Quero receber</button></form>
+  </div>
+  <!-- 12. Newsletter como uma carta de verdade, com o lacre da casa -->
+  <div class="news-carta revela">
+    <img class="lacre-n" src="img/tex/lacre.webp" alt="">
+    <span class="manus" data-escreve>de nós para você</span>
+    <h2>Receba lançamentos e histórias da Maria Clara</h2>
+    <p>Novidades dos aromas, cantinhos de quem já recebeu e datas especiais. Sem excesso, prometemos.</p>
+    <form class="linha-form" onsubmit="event.preventDefault();MC.aviso('Pronto! (simulação: nada foi enviado)');this.reset()"><label class="sr" for="em">Seu e-mail</label><input class="campo" id="em" type="email" required placeholder="nome@email.com"><button class="btn btn-verde">Quero receber</button></form>
+  </div>
 </div></section>
 </main>
 <div id="rodape"></div>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/biblioteca.js"></script>
 <script>
 (function(){
 const {M,card,$}=MC;
@@ -161,7 +225,7 @@ vit.innerHTML=amados.map(card).join('');
 arcos.addEventListener('click',e=>{const b=e.target.closest('.aroma');if(!b)return;
   const on=b.getAttribute('aria-pressed')==='true';
   arcos.querySelectorAll('.aroma').forEach(x=>x.setAttribute('aria-pressed','false'));
-  if(on){tit.textContent='Os mais amados da casa';mostra(amados);return;}
+  if(on){tit.textContent='Os nossos queridinhos';mostra(amados);return;}
   b.setAttribute('aria-pressed','true');const l=M.linhas.find(x=>x.slug===b.dataset.l);
   tit.textContent=`${l.nome}: ${l.notas.charAt(0).toLowerCase()+l.notas.slice(1)}`;
   mostra(M.produtos.filter(p=>p.linha===l.slug).map(p=>p.id));});

@@ -6,7 +6,7 @@
 <title>Produto · Maria Clara Aromas</title>
 <meta name="description" content="Perfumaria autoral para casa, feita à mão com essência importada da França.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-pag="produto">
@@ -58,6 +58,16 @@ $('#pdp').innerHTML=`
   </div>
 </section>
 
+<section class="depo-faixa" id="avaliacoes"><div class="w">
+  <div class="sec-t revela"><div><h2>Quem já sentiu</h2><div class="aval-resumo" style="margin-top:12px"><b>[4,9]</b><div><span class="estrelas">★★★★★</span><p class="small mute">[N] avaliações de quem comprou</p></div></div></div><button class="btn btn-c btn-m" onclick="MC.aviso('Avaliação simulada: nada foi enviado')">Contar como foi a minha</button></div>
+  <div class="depo revela">
+    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre como o aroma ficou na casa]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
+    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre presente, fixação ou embalagem]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
+    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre quanto tempo o aroma dura]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
+  </div>
+</div></section>
+
+
 <section class="sec"><div class="w sentir revela">
   <div class="arco"><img src="${p.amb}" alt="Ambiente com a linha ${l.nome}" loading="lazy"></div>
   <div style="display:flex;flex-direction:column;gap:20px">
@@ -73,7 +83,7 @@ $('#pdp').innerHTML=`
     <details open><summary>Notas olfativas</summary><div>${l.familia}. ${l.notas}</div></details>
     <details><summary>Sobre o ${t.nome.toLowerCase()}</summary><div>${t.desc}</div></details>
     <details><summary>Como usar</summary><div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${t.uso.map(u=>`<li>${u}</li>`).join('')}</ul></div></details>
-    <details><summary>Composição e cuidados</summary><div>Essência importada da França, com 30% de concentração. Hipoalergênico. [Composição completa a confirmar com a cliente.]</div></details>
+    <details><summary>Composição e cuidados</summary><div>Essência importada da França, com 25% de concentração. Hipoalergênico. [Composição completa a confirmar com a cliente.]</div></details>
     <details><summary>Entrega e trocas</summary><div>Enviamos para todo o Brasil. Frete grátis acima de R$ [valor]. [Prazo e regra de troca a confirmar com a cliente.]</div></details>
   </div>
   <div class="completa revela" id="completa">
@@ -81,17 +91,6 @@ $('#pdp').innerHTML=`
     <p class="small mute" style="margin-top:-6px">O mesmo aroma em cada momento da casa.</p>
     ${irmaos.filter(x=>x.id!==p.id).map(x=>{const q=prod(x.id);return `<label><input type="checkbox" value="${q.id}" checked><img src="${q.img}" alt=""><span style="flex:1;line-height:1.35">${q.nome}<span class="small mute" style="display:block">${q.t.tam}</span></span><b style="white-space:nowrap">${brl(q.preco)}</b></label>`}).join('')}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--linha);padding-top:14px;flex-wrap:wrap"><span><span class="mute" id="ctxt"></span> <strong id="ctot" style="font-size:21px"></strong></span><button class="btn btn-p btn-m" id="cadd">Levar o ritual</button></div>
-  </div>
-</div></section>
-
-<section class="sec" id="avaliacoes" style="padding-top:0"><div class="w">
-  <div class="sec-t revela"><h2>Quem já sentiu</h2><button class="btn btn-c btn-m" onclick="MC.aviso('Avaliação simulada: nada foi enviado')">Contar como foi a minha</button></div>
-  <div class="duas revela" style="grid-template-columns:.6fr 1.4fr">
-    <div class="aval-resumo"><b>[4,9]</b><div><span class="estrelas">★★★★★</span><p class="small mute">[N] avaliações</p></div></div>
-    <div class="depo" style="grid-template-columns:1fr 1fr">
-      <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre como o aroma ficou na casa]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
-      <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre presente, fixação ou embalagem]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
-    </div>
   </div>
 </div></section>
 

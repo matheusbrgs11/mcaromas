@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Encontre o presente ideal · Maria Clara Aromas</title>
+<meta name="description" content="Três perguntas para encontrar o presente certo: a ocasião, o momento que você quer dar e quanto quer investir. Todo presente vai com carta escrita à mão.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Encontre o presente ideal (pedido da cliente 06/12, referência: quiz de presentes da L'Occitane).
+   O fundo é a luz do fim de tarde: a cada passo ela fica mais dourada, até o pôr do sol no resultado
+   ("eu gostei dessa ideia, tipo degradê, que dá uma ideia de golden hour"). As camadas trocam por opacidade. */
+.gf{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.luz{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:-1;pointer-events:none}
+.luz.on{opacity:1}
+.luz0{background:linear-gradient(180deg,#FBF6EC 0%,#FBF1DF 60%,#F9E7C9 100%)}
+.luz1{background:linear-gradient(180deg,#FBF3E3 0%,#F9E2C2 55%,#F6D4A6 100%)}
+.luz2{background:linear-gradient(180deg,#FAEBD2 0%,#F6D4A6 50%,#F2BF7E 100%)}
+.luz3{background:linear-gradient(180deg,#F8E2BD 0%,#F3C78A 45%,#EDA860 100%)}
+.luz4{background:linear-gradient(180deg,#F6D9A8 0%,#F0B672 40%,#E59152 78%,#D9784A 100%)}
+.gf-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.gf-topo .ic{background:rgba(255,253,248,.7)}
+.gf-topo img{height:52px}
+.gf-passo{flex:1;display:flex;flex-direction:column;align-items:center;gap:26px;padding:8px 40px 56px;animation:surge .45s ease both}
+.gf-passo h1{font-size:42px;text-align:center;max-width:820px}
+.gf-passo .preg{color:var(--tinta2);margin-bottom:-12px}
+.pontos{display:flex;gap:8px}.pontos i{width:44px;height:5px;border-radius:3px;background:rgba(111,68,51,.18);transition:background .5s}.pontos i.on{background:var(--cafe)}
+.gf-opts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px;width:100%;max-width:1160px}
+.gf-opt{background:none;border:0;padding:0;cursor:pointer;color:var(--tinta);display:flex;flex-direction:column;gap:12px;text-align:center;transition:transform .45s var(--ease)}
+.gf-opt:hover{transform:translateY(-6px)}
+.gf-opt .arco{height:280px;position:relative;box-shadow:0 0 0 0 var(--cafe);transition:box-shadow .3s}
+.gf-opt.grande .arco{height:400px}
+.gf-opt img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gf-opt:hover img{transform:scale(1.06)}
+.gf-opt.on .arco{box-shadow:0 0 0 3px var(--creme),0 0 0 5px var(--cafe)}
+.gf-opt b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.3;display:block}
+.gf-opt span.s{font-size:15px;color:var(--tinta2)}
+/* valor: uma frase grande, setas dos lados, como na L'Occitane */
+.valor{display:flex;align-items:center;gap:28px;margin:30px 0 10px}
+.valor button.seta{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(59,42,34,.35);background:rgba(255,253,248,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--tinta);transition:background .3s}
+.valor button.seta:hover{background:rgba(255,253,248,.7)}
+.valor-txt{min-width:min(560px,60vw);text-align:center}
+.valor-txt b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.15}
+.valor-txt span{display:block;font-size:22px;margin-top:10px}
+.valor-pts{display:flex;gap:10px}
+.valor-pts button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(59,42,34,.22);cursor:pointer;position:relative}
+.valor-pts button::after{content:"";position:absolute;inset:-16px}
+.valor-pts button[aria-current=true]{background:var(--cafe)}
+/* resultado: banner e sugestões que vão direto para a sacola */
+.banner-r{position:relative;width:100%;max-width:1160px;height:300px;border-radius:var(--r-painel);overflow:hidden;display:flex;align-items:flex-end}
+.banner-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.banner-r::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,33,27,0) 30%,rgba(46,33,27,.6))}
+.banner-r div{position:relative;z-index:2;color:#FFF8EA;padding:32px 40px}
+.banner-r h1{font-size:44px;text-align:left}
+.banner-r p{margin-top:6px;font-size:18px;opacity:.92}
+.sugestoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;max-width:1160px}
+.sug{background:rgba(255,251,242,.92);border-radius:var(--r-painel);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 40px -28px rgba(59,42,34,.5)}
+.sug .mesa-p{background:var(--areia);border-radius:999px 999px 18px 18px;height:220px;display:flex;align-items:flex-end;justify-content:center;padding:0 10px 10px;overflow:hidden}
+.sug .mesa-p img{height:88%;width:auto;min-width:0;flex:0 1 auto;margin:0 -7%;filter:drop-shadow(0 10px 10px rgba(46,33,27,.25))}
+.sug h3{font-size:22px}
+.sug ul{list-style:none;margin:0;padding:0;font-size:15px;color:var(--tinta2);display:flex;flex-direction:column;gap:2px}
+.sug .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--linha);padding-top:12px;margin-top:auto}
+.sug .tot b{font-size:22px}
+.carta-nota{display:flex;gap:16px;align-items:center;max-width:760px;text-align:left}
+.carta-nota .manus{font-size:34px;color:var(--cafe-esc);white-space:nowrap}
+.vazio-gf{background:rgba(255,251,242,.92);border-radius:var(--r-painel);padding:32px;max-width:680px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+@media (max-width:1100px){.gf-opts{grid-template-columns:repeat(3,minmax(0,1fr))}.sugestoes{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .gf-passo{padding:8px 18px 32px;gap:22px}
+  .gf-passo h1{font-size:28px}
+  .gf-opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gf-opt .arco,.gf-opt.grande .arco{height:170px}.gf-opt b{font-size:17px}.gf-opt span.s{font-size:14px}
+  .gf-opts.tres{grid-template-columns:1fr}.gf-opts.tres .gf-opt .arco{height:200px}
+  .valor{gap:10px}.valor button.seta{width:48px;height:48px;flex-shrink:0}
+  .valor-txt{min-width:0}.valor-txt b{font-size:30px}.valor-txt span{font-size:18px}
+  .banner-r{height:220px}.banner-r div{padding:22px}.banner-r h1{font-size:30px}.banner-r p{font-size:16px}
+  .sugestoes{grid-template-columns:1fr}
+  .carta-nota{flex-direction:column;text-align:center;gap:4px}
+  .gf .btn{width:100%}
+}
+/* 07/12: entrada do quiz com fotos maiores, impressas em papel (como num álbum), no lugar dos arcos */
+.gf-fotos{display:flex;gap:22px;align-items:center;justify-content:center;margin-bottom:8px}
+.gf-foto{display:block;width:190px;aspect-ratio:4/5;padding:9px 9px 26px;background:#FBF6EC url(assets/../img/tex/papel-carta.webp) center/cover;border-radius:2px;
+  box-shadow:0 2px 3px rgba(59,42,34,.18),0 24px 30px -18px rgba(59,42,34,.5)}
+.gf-foto img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.08)}
+.gf-foto:nth-child(1){transform:rotate(-4deg) translateY(10px)}.gf-foto:nth-child(2){transform:rotate(2deg)}.gf-foto:nth-child(3){transform:rotate(-1deg) translateY(-12px);width:220px}
+.gf-foto:nth-child(4){transform:rotate(3deg)}.gf-foto:nth-child(5){transform:rotate(-2.5deg) translateY(10px)}
+@media (max-width:860px){.gf-fotos{gap:10px}.gf-foto{width:104px;padding:6px 6px 16px}.gf-foto:nth-child(3){width:124px}}
+</style>
+</head>
+<body data-pag="presente">
+<div class="luz luz0 on"></div><div class="luz luz1"></div><div class="luz luz2"></div><div class="luz luz3"></div><div class="luz luz4"></div>
+<div class="gf" id="gf">
+  <div class="gf-topo">
+    <button class="ic" id="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <a href="index.html" aria-label="Início"><img src="img/amb/logo.webp" alt="Maria Clara Aromas"></a>
+    <a class="ic" href="index.html" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  </div>
+  <main id="tela" style="flex:1;display:flex"></main>
+</div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {M,brl,prod,adiciona,CFG,S,$,$$}=MC;
+const A='img/amb/';
+// 1. ocasião (com o aroma que mais combina com ela, para desempatar)  2. momento (os formatos)  3. valor
+const OC=[['Aniversário','para celebrar quem você ama','presentes',['girassois','cheiro-de-maria']],
+          ['Casa nova','para o primeiro cheiro do lar','prateleira',['girassois','bamboo']],
+          ['Para agradecer','um obrigado que fica no ar','kit-presente',['elegance','alecrim-e-cha-branco']],
+          ['Madrinhas e noivas','para o grande dia','cupulas',['elegance','cheiro-de-maria']],
+          ['Datas especiais','Natal, Dia das Mães, Dia dos Namorados','caixa-livro',['cheiro-de-maria','girassois']],
+          ['Um mimo para mim','porque cuidar também é perfumar','sentindo',['lavanda','girassois']]];
+const MO=[['Um ritual de autocuidado','banho, mãos, roupa de cama cheirosa','lavabo-lavanda',['sabonete','agua','vela']],
+          ['Um ambiente acolhedor','perfume na casa o dia inteiro','linha-girassois',['difusor','vela','spray']],
+          ['Um presente elegante','para impressionar com delicadeza','box-rosas',['difusor','spray','sabonete','agua']]];
+const VA=[['Um mimo','até R$ 100',0,100],['Um presente especial','de R$ 100 a R$ 200',100,200],['Um presente para lembrar','de R$ 200 a R$ 350',200,350],['Um presente inesquecível','acima de R$ 350',350,9999]];
+const nomeKit={autocuidado:'Ritual',acolhedor:'Casa',elegante:'Presente'};
+let passo=0,r=[null,null,1],timer;
+const ok='<span class="ok" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--cafe);color:var(--creme);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>';
+const luz=n=>$$('.luz').forEach((l,i)=>l.classList.toggle('on',i===n));
+const pontos=()=>`<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><div class="pontos" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=passo?'on':''}"></i>`).join('')}</div><span class="small mute">${passo} de 3</span></div>`;
+
+// monta as sugestões: combinações de formatos do mesmo aroma que cabem no valor escolhido
+function kits(){
+  const [ini,fim]=VA[r[2]].slice(2),tipos=MO[r[1]][3],pref=OC[r[0]][3];
+  const out=[];
+  for(const l of M.linhas){
+    const ps=tipos.map(t=>`${t}-${l.slug}`).filter(id=>prod(id));
+    const n=ps.length;
+    for(let m=1;m<(1<<n);m++){const ids=ps.filter((_,i)=>m&(1<<i));const tot=ids.reduce((s,id)=>s+prod(id).preco,0);
+      if(tot>=ini&&tot<fim)out.push({l,ids,tot});}
+  }
+  // acima de R$ 350: o kit completo do aroma (todos os formatos)
+  if(fim>9000){for(const l of M.linhas){const ids=M.produtos.filter(p=>p.linha===l.slug).map(p=>p.id);const tot=ids.reduce((s,id)=>s+prod(id).preco,0);if(tot>=ini)out.push({l,ids,tot});}}
+  out.sort((a,b)=>(pref.indexOf(b.l.slug)>-1)-(pref.indexOf(a.l.slug)>-1)||(pref.indexOf(a.l.slug)-pref.indexOf(b.l.slug))||b.ids.length-a.ids.length||b.tot-a.tot);
+  const vistos=new Set(),res=[];
+  for(const k of out){if(vistos.has(k.l.slug))continue;vistos.add(k.l.slug);res.push(k);if(res.length===3)break;}
+  return res;
+}
+
+function desenha(){
+  luz(Math.min(passo,4));
+  $('#voltar').style.visibility=passo>0?'visible':'hidden';
+  const tela=$('#tela');
+  if(passo===0){tela.innerHTML=`<div class="gf-passo" style="justify-content:center;text-align:center;padding-bottom:72px">
+    <div class="gf-fotos" aria-hidden="true">${['kit-presente','box-rosas','caixa-livro','presentes','cupulas'].map((f,i)=>`<span class="gf-foto${i===0||i===4?' so-pc':''}"><img src="${A+f}.webp" alt=""></span>`).join('')}</div>
+    <h1>Encontre o presente ideal</h1>
+    <p class="lead" style="max-width:620px">Conte a ocasião, o momento que você quer dar de presente e quanto quer investir. A gente sugere, embala na caixa da Maria Clara e escreve a carta à mão.</p>
+    <button class="btn btn-verde" id="comecar" style="min-width:260px">Começar</button>
+    <span class="small mute">Três perguntas, sem cadastro.</span></div>`;
+    $('#comecar').onclick=()=>{passo=1;desenha();};return;}
+  if(passo===1||passo===2){const L=passo===1?OC:MO;
+    tela.innerHTML=`<div class="gf-passo">${pontos()}
+      <h1>${passo===1?'Qual é a ocasião?':'Que momento você quer dar de presente?'}</h1>
+      <div class="gf-opts${L.length===3?' tres':''}" style="--n:${L.length}">${L.map((o,i)=>`<button class="gf-opt${L.length===3?' grande':''}${r[passo-1]===i?' on':''}" data-i="${i}"><span class="arco"><img src="${A+o[2]}.webp" alt="">${r[passo-1]===i?ok:''}</span><span><b>${o[0]}</b><span class="s">${o[1]}</span></span></button>`).join('')}</div>
+      <a href="${CFG.zap}" target="_blank" rel="noopener" class="small" style="color:var(--tinta2)">Prefere conversar? A curadoria ajuda pelo WhatsApp</a></div>`;
+    $$('.gf-opt',tela).forEach(b=>b.onclick=()=>{r[passo-1]=+b.dataset.i;$$('.gf-opt',tela).forEach(x=>x.classList.toggle('on',x===b));b.querySelector('.arco').insertAdjacentHTML('beforeend',ok);
+      clearTimeout(timer);setTimeout(()=>{const a=document.querySelector('.gf-passo');if(a)a.classList.add('sai');},210);timer=setTimeout(()=>{passo++;desenha();scrollTo(0,0);},420);});
+    return;}
+  if(passo===3){
+    tela.innerHTML=`<div class="gf-passo" style="justify-content:center">${pontos()}
+      <h1>Quanto você quer investir?</h1>
+      <div class="valor" role="group" aria-label="Faixa de valor">
+        <button class="seta" id="vm" aria-label="Valor anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="valor-txt" aria-live="polite"><b id="vt"></b><span id="vs"></span></div>
+        <button class="seta" id="vp" aria-label="Próximo valor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="valor-pts">${VA.map((v,i)=>`<button data-v="${i}" aria-label="${v[0]}, ${v[1]}"></button>`).join('')}</div>
+      <button class="btn btn-verde" id="ver" style="min-width:260px;margin-top:12px">Ver presentes</button></div>`;
+    const mostra=()=>{$('#vt').textContent=VA[r[2]][0];$('#vs').textContent=VA[r[2]][1];$$('.valor-pts button').forEach((b,i)=>b.setAttribute('aria-current',i===r[2]));
+      // a luz esquenta junto com o valor
+      luz(r[2]>=2?4:3);};
+    $('#vm').onclick=()=>{r[2]=(r[2]+VA.length-1)%VA.length;mostra();};
+    $('#vp').onclick=()=>{r[2]=(r[2]+1)%VA.length;mostra();};
+    $$('.valor-pts button').forEach(b=>b.onclick=()=>{r[2]=+b.dataset.v;mostra();});
+    $('#ver').onclick=()=>{passo=4;desenha();scrollTo(0,0);};
+    mostra();return;}
+  // resultado
+  const oc=OC[r[0]],mo=MO[r[1]],ks=kits();
+  tela.innerHTML=`<div class="gf-passo">
+    <div class="banner-r"><img src="${A+oc[2]}.webp" alt=""><div><h1>Presentes para ${oc[0].toLowerCase()==='um mimo para mim'?'você mesma':oc[0].toLowerCase()}</h1><p>${mo[0]}, ${VA[r[2]][1].replace('de ','entre ').replace(' a ',' e ')}</p></div></div>
+    ${ks.length?`<div class="sugestoes">${ks.map((k,i)=>`<article class="sug">
+      <div class="mesa-p">${k.ids.slice(0,4).map(id=>`<img src="${prod(id).img}" alt="">`).join('')}</div>
+      <h3>${k.ids.length>1?`${['Ritual','Casa','Presente'][r[1]]} ${k.l.nome}`:prod(k.ids[0]).nome}</h3>
+      <p class="small mute">${k.l.sensa}. ${k.l.notas}</p>
+      ${k.ids.length>1?`<ul>${k.ids.map(id=>`<li>${prod(id).nome}</li>`).join('')}</ul>`:''}
+      <div class="tot"><span class="mute">${k.ids.length>1?`Os ${k.ids.length} juntos`:'Valor'}</span><b>${brl(k.tot)}</b></div>
+      <button class="btn btn-p btn-full" data-kit="${i}">Levar este presente</button></article>`).join('')}</div>`
+    :`<div class="vazio-gf"><h3>Para esse valor, a curadoria monta com você</h3><p class="mute">Box Flower, kits especiais e cúpulas de flores são montados sob encomenda.</p><a class="btn btn-verde" href="${CFG.zap}" target="_blank" rel="noopener">Falar com a curadoria</a></div>`}
+    <div class="carta-nota"><span class="manus">com uma carta</span><p>Ao levar, a sacola já marca "É para presente": é só escrever a mensagem e a gente passa para o cartão, à mão.</p></div>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center"><a class="btn btn-c" href="loja.html">Ver outras inspirações</a><button class="link" id="refazer" style="color:var(--tinta2)">Escolher de novo</button></div>
+  </div>`;
+  $$('[data-kit]').forEach(b=>b.onclick=()=>{const k=ks[+b.dataset.kit];const s=S.get();s.presente=true;S.set(s);k.ids.forEach((id,i)=>adiciona(id,1,i===k.ids.length-1));});
+  $('#refazer').onclick=()=>{r=[null,null,1];passo=1;desenha();scrollTo(0,0);};
+}
+$('#voltar').onclick=()=>{passo=Math.max(0,passo-1);desenha();};
+desenha();
+})();
+</script>
+</body>
+</html>
