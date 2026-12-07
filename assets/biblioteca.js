@@ -51,14 +51,23 @@ function abre(i,dir){const P=$('#paginas'),virando=dir&&ab.classList.contains('o
   if(!dir&&!matchMedia('(max-width:860px),(prefers-reduced-motion:reduce)').matches)capa(P,l);
   setTimeout(()=>$('#fecha-l').focus(),200);}
 /* abrir o livro: a capa de couro, com o título a ouro, gira pela lombada e revela as páginas */
-function capa(P,l){const pd=P.querySelector('.pag-d');
-  const f=document.createElement('div');f.className='folha folha-f folha-capa';f.setAttribute('aria-hidden','true');
-  /* a folha tem o tamanho exato da página: ao cair, o verso fica certinho sobre a página esquerda. A capa de couro sobra um pouco (como num livro). */
-  Object.assign(f.style,{left:pd.offsetLeft+'px',top:pd.offsetTop+'px',width:pd.offsetWidth+'px',height:pd.offsetHeight+'px'});
-  const verso=P.querySelector('.pag-e').cloneNode(true);verso.classList.add('lado','verso');
-  f.innerHTML=`<div class="lado frente capa-couro"><span class="capa-cap">Capítulo ${l.n}</span><span class="capa-tit">${l.t}</span><span class="capa-marca">Maria Clara Aromas</span></div>`;f.appendChild(verso);
-  P.classList.add('abrindo');P.appendChild(f);
-  setTimeout(()=>{void f.offsetWidth;f.classList.add('vai');},350);setTimeout(()=>P.classList.remove('abrindo'),760);setTimeout(()=>f.remove(),1400);}
+function capa(P,l){const pd=P.querySelector('.pag-d'),pe=P.querySelector('.pag-e');
+  /* como num livro de verdade (pedido do Vinícius 07/12):
+     1) a capa de couro gira pela lombada; o avesso dela é a guarda de papel marmorizado, que assenta à esquerda;
+     2) à direita fica a folha de rosto; 3) a folha de rosto vira e o verso dela é a página do capítulo. */
+  const caixa=el=>({left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+  const rosto=document.createElement('div');rosto.className='folha-fixa rosto-fixo';rosto.setAttribute('aria-hidden','true');Object.assign(rosto.style,caixa(pd));
+  const rostoHTML=`<div class="pag lado rosto"><span class="rosto-marca">Maria Clara Aromas</span><span class="rosto-bib">A biblioteca</span><span class="rosto-fio"></span><span class="rosto-cap">Capítulo ${l.n}</span><span class="rosto-tit">${l.t}</span></div>`;
+  rosto.innerHTML=rostoHTML;
+  const f=document.createElement('div');f.className='folha folha-f folha-capa';f.setAttribute('aria-hidden','true');Object.assign(f.style,caixa(pd));
+  f.innerHTML=`<div class="lado frente capa-couro"><span class="capa-cap">Capítulo ${l.n}</span><span class="capa-tit">${l.t}</span><span class="capa-marca">Maria Clara Aromas</span></div><div class="lado verso guarda"></div>`;
+  P.classList.add('abrindo');P.append(rosto,f);
+  setTimeout(()=>{void f.offsetWidth;f.classList.add('vai');},350);
+  setTimeout(()=>{ /* vira a folha de rosto */
+    const g=document.createElement('div');g.className='folha folha-f folha-rosto';g.setAttribute('aria-hidden','true');Object.assign(g.style,caixa(pd));
+    const v=pe.cloneNode(true);v.classList.add('lado','verso');g.innerHTML=rostoHTML.replace('class="pag lado rosto"','class="pag lado frente rosto"');g.appendChild(v);
+    P.appendChild(g);rosto.remove();void g.offsetWidth;g.classList.add('vai');
+    setTimeout(()=>{P.classList.remove('abrindo');f.remove();g.remove();},1000);},1500);}
 /* virar a página como num livro de verdade: a folha gira pela dobra do meio.
    Para a frente: a página direita antiga vira e mostra no verso a nova página esquerda. Para trás, o contrário.
    No celular (uma página só), a página nova desliza de lado. */
