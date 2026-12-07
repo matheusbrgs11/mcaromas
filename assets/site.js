@@ -2,10 +2,11 @@
    Tudo é simulado: nada é enviado a lugar nenhum. A sacola fica no navegador (localStorage). */
 (function(){
 /* EM TESTE (05/12): luz de fim de tarde no hero (aprovada) e girassol desenhado nas margens.
-   Trocar pela URL, fica guardado: ?luz=dourada|antes  ?girassol=traco|aquarela|nenhum */
+   Trocar pela URL, fica guardado: ?luz=dourada|antes  ?girassol=botanico|traco|aquarela|nenhum
+   06/12: o girassol padrão passou a ser o realista (botanico), a pedido da cliente; a chave mudou para não herdar o traço salvo. */
 (()=>{const q=new URLSearchParams(location.search),h=document.documentElement;
-  for(const [k,pad] of [['luz','dourada'],['girassol','traco']]){
-    const v=q.get(k)||localStorage.getItem('mca2-'+k)||pad;localStorage.setItem('mca2-'+k,v);h.dataset[k]=v;}})();
+  for(const [k,pad] of [['luz','dourada'],['girassol','nenhum']]){
+    const v=q.get(k)||localStorage.getItem('mca5-'+k)||pad;localStorage.setItem('mca5-'+k,v);h.dataset[k]=v;}})();
 const M=window.MCA;
 const CFG={
   freteGratis:300,          // A CONFIRMAR com a cliente (valor provisório para a barra funcionar)
@@ -27,12 +28,11 @@ const IC={
   zap:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>'
 };
 const pag=document.body.dataset.pag||'';
-const nav=[['loja.html','Aromas','loja'],['loja.html?t=difusor','Difusores','dif'],['noivas.html','Noivas e madrinhas','noivas'],['index.html#historia','Nossa história','hist']];
+const nav=[['loja.html','Aromas','loja'],['presente.html','Presentes','presente'],['noivas.html','Noivas e madrinhas','noivas'],['historia.html','Nossa história','hist']];
 
 /* topo */
 const topo=$('#topo');
 if(topo){topo.outerHTML=`
-<div class="faixa"><div class="w"><span>Entrega para todo o Brasil</span><span>Pix com aprovação na hora</span><span>Em até ${CFG.parcelas} sem juros</span></div></div>
 <header class="topo" id="cab"><div class="w">
   <nav class="menu" aria-label="Principal">${nav.map(n=>`<a href="${n[0]}"${pag===n[2]?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav>
   <button class="ic so-cel" id="abre-menu" aria-label="Abrir menu">${IC.menu}</button>
@@ -57,8 +57,8 @@ if(rod){rod.outerHTML=`
   <div class="cols">
     <div><img src="img/amb/logo.webp" alt="Maria Clara Aromas" style="height:72px;width:auto"><p style="margin-top:16px;max-width:340px">Perfumaria autoral para casa. Feita à mão, com essência importada da França.</p></div>
     <div><h4>Aromas</h4><ul>${M.linhas.map(l=>`<li><a href="loja.html?a=${l.slug}">${l.nome}</a></li>`).join('')}</ul></div>
-    <div><h4>Para você</h4><ul><li><a href="quiz.html">Encontre seu aroma</a></li><li><a href="cantinho.html">Monte seu cantinho</a></li><li><a href="noivas.html">Noivas e madrinhas</a></li><li><a href="index.html#perguntas">Perguntas frequentes</a></li></ul></div>
-    <div><h4>Fale com a gente</h4><ul><li><a href="${CFG.zap}" target="_blank" rel="noopener">WhatsApp da curadoria</a></li><li><a href="https://www.instagram.com/mariaclara.aromas/" target="_blank" rel="noopener">Instagram</a></li><li>Atendimento de segunda a sábado [horário]</li></ul></div>
+    <div><h4>Para você</h4><ul><li><a href="quiz.html">Encontre seu aroma</a></li><li><a href="cantinho.html">Monte seu cantinho</a></li><li><a href="presente.html">Encontre o presente ideal</a></li><li><a href="noivas.html">Noivas e madrinhas</a></li><li><a href="historia.html">Nossa história</a></li><li><a href="index.html#perguntas">Perguntas frequentes</a></li></ul></div>
+    <div><h4>Fale com a gente</h4><ul><li><a href="${CFG.zap}" target="_blank" rel="noopener">WhatsApp da curadoria</a></li><li><a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">Instagram</a></li><li>Atendimento de segunda a sábado [horário]</li></ul></div>
   </div>
   <div class="base"><span>© 2026 Maria Clara Aromas. CNPJ [a confirmar]</span><span>Pix e cartão. Compra segura.</span></div>
 </div></footer>
@@ -127,10 +127,18 @@ const revela=()=>$$('.revela:not(.vis)').forEach(el=>io.observe(el));revela();
 (async()=>{
   const modo=document.documentElement.dataset.girassol,alvos=$$('[data-gs]');
   if(modo==='nenhum'||!alvos.length)return;
-  let svg;try{svg=await(await fetch(`img/girassol-${modo==='aquarela'?'aquarela':'traco'}.svg`)).text();}catch(e){return;}
+  /* 06/12: girassol de verdade (foto recortada), pedido de usar só elementos reais */
+  if(modo==='foto'){const fl=alvos.map((sec,i)=>{const d=document.createElement('div');d.className='gs-margem gs-foto gs-'+sec.dataset.gs;d.setAttribute('aria-hidden','true');
+      d.innerHTML=`<img src="img/tex/girassol-${i%2+1}.webp" alt="" loading="lazy">`;sec.classList.add('gs-sec');sec.prepend(d);return d;});
+    const o2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');o2.unobserve(x.target);}}),{rootMargin:'0px 0px -15% 0px'});
+    fl.forEach(f=>o2.observe(f));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    let pf=false;const bal=()=>{pf=false;const h=innerHeight;for(const f of fl){const r=f.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>h)continue;
+      f.style.setProperty('--balanco',(Math.max(-1,Math.min(1,(r.top+r.height*.3-h/2)/(h/2)))*-3).toFixed(2)+'deg');}};
+    addEventListener('scroll',()=>{if(!pf){pf=true;requestAnimationFrame(bal);}},{passive:true});bal();return;}
+  let svg;try{svg=await(await fetch(`img/girassol-${{aquarela:'aquarela',traco:'traco'}[modo]||'botanico'}.svg`)).text();}catch(e){return;}
   const flores=alvos.map(sec=>{const d=document.createElement('div');d.className='gs-margem gs-'+sec.dataset.gs;d.setAttribute('aria-hidden','true');
     d.innerHTML=svg.replace(/<title>.*?<\/title>/,'');sec.classList.add('gs-sec');sec.prepend(d);
-    d.querySelectorAll('.caule,.folha,.petala,.nervura,.miolo').forEach((p,k)=>{p.setAttribute('pathLength','1');p.style.setProperty('--k',k);});return d;});
+    if(modo==='traco')d.querySelectorAll('.caule,.folha,.petala,.nervura,.miolo').forEach((p,k)=>{p.setAttribute('pathLength','1');p.style.setProperty('--k',k);});return d;});
   const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');ob.unobserve(x.target);}}),{rootMargin:'0px 0px -20% 0px'});
   flores.forEach(f=>ob.observe(f));
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -140,6 +148,50 @@ const revela=()=>$$('.revela:not(.vis)').forEach(el=>io.observe(el));revela();
       f.style.setProperty('--gira',(p*-9).toFixed(2)+'deg');f.style.setProperty('--balanco',(p*-1.6).toFixed(2)+'deg');}};
   addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(gira);}},{passive:true});gira();
 })();
+
+/* 06/12: o envelope da "arte de presentear" fica em ciclo, como um gif: fechado, abre, a carta sobe, tempo para ler, desce, fecha.
+   Só anima enquanto está na tela. */
+const env=$('#envelope');
+if(env){const oe=new IntersectionObserver(es=>es.forEach(x=>env.classList.toggle('on',x.isIntersecting)),{rootMargin:'0px 0px -20% 0px'});oe.observe(env);}
+
+/* jardim: o campo anda devagar com a rolagem (paralaxe leve) */
+const jd=$('.jd-campo');
+if(jd&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let pj=false;const mv=()=>{pj=false;const r=jd.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  jd.style.setProperty('--px',((r.top+r.height/2-innerHeight/2)*-.08).toFixed(1)+'px');};addEventListener('scroll',()=>{if(!pj){pj=true;requestAnimationFrame(mv);}},{passive:true});mv();}
+
+/* respiro: o girassol atravessa a faixa rolando, ligado à rolagem */
+const rs=$('.respiro');
+if(rs&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const fl=$('.rola',rs);let pr=false;
+  const anda=()=>{pr=false;const r=rs.getBoundingClientRect(),h=innerHeight;if(r.bottom<-200||r.top>h+200)return;
+    const t=Math.max(0,Math.min(1,(h-r.top)/(h+r.height)));const x=-180+t*(innerWidth+360);
+    fl.style.transform=`translate(${x.toFixed(1)}px,-50%) rotate(${(x/(Math.PI*130)*180).toFixed(1)}deg)`;};
+  addEventListener('scroll',()=>{if(!pr){pr=true;requestAnimationFrame(anda);}},{passive:true});addEventListener('resize',anda);anda();}
+
+/* letra à mão sendo escrita: cada palavra se revela da esquerda para a direita, no ritmo das letras.
+   data-escreve: escreve uma vez ao aparecer. data-escreve="ciclo": acompanha o ciclo do envelope (começa em data-ini segundos). */
+$$('[data-escreve]').forEach(el=>{const ciclo=el.dataset.escreve==='ciclo';let t=ciclo?+(el.dataset.ini||0):0;
+  el.innerHTML=el.textContent.trim().split(/(\s+)/).map(p=>{if(/^\s+$/.test(p))return p;const d=t;const dur=Math.max(.22,p.length*.07);t+=dur+.06;
+    return `<span class="esc-p" style="--d:${d.toFixed(2)}s;--t:${dur.toFixed(2)}s">${p}</span>`;}).join('');
+  el.setAttribute('aria-label',el.textContent);el.classList.add(ciclo?'esc-ciclo':'esc-uma');
+  if(!ciclo){const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){el.classList.add('escrito');o.disconnect();}}),{rootMargin:'0px 0px -12% 0px'});o.observe(el);}});
+
+/* botões que abrem o WhatsApp da curadoria com a mensagem já escrita */
+$$('[data-zap]').forEach(a=>{a.href=CFG.zap+'?text='+encodeURIComponent(a.dataset.zap);a.target='_blank';a.rel='noopener';});
+
+/* hero em vídeo, como a Tania Bulhões: 3 cenas, cada uma com um texto pequeno, o título e um link embaixo.
+   Só o vídeo da cena atual carrega; sem movimento reduzido, ficam as fotos. */
+const hs=$('.hero2');
+if(hs){const cenas=[...hs.querySelectorAll('.h-cena')],pts=[...hs.querySelectorAll('.pontos button')];let at=0,tm;
+  const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=matchMedia('(max-width:860px)').matches;
+  if(cel)cenas.forEach(c=>{const v=c.querySelector('video');if(v&&v.dataset.posterCel)v.poster=v.dataset.posterCel;});
+  const vai=i=>{clearTimeout(tm);cenas.forEach((c,k)=>{c.classList.toggle('on',k===i);c.setAttribute('aria-hidden',k!==i);
+      c.querySelectorAll('a').forEach(a=>a.tabIndex=k===i?0:-1);const v=c.querySelector('video');
+      if(!v)return;if(k===i&&!calmo){if(!v.src)v.src=(cel&&v.dataset.srcCel)||v.dataset.src;v.currentTime=0;v.play().catch(()=>{});}else v.pause();});
+    pts.forEach((b,k)=>b.setAttribute('aria-current',k===i));at=i;
+    if(!calmo)tm=setTimeout(()=>vai((at+1)%cenas.length),10000);};
+  pts.forEach((b,k)=>b.addEventListener('click',()=>vai(k)));
+  document.addEventListener('visibilitychange',()=>{const v=cenas[at].querySelector('video');if(v)document.hidden?v.pause():v.play().catch(()=>{});});
+  vai(0);}
 
 /* card de produto (o mesmo em todo o site) */
 function card(id){const p=prod(id);return `<article class="card" data-linha="${p.linha}" data-tipo="${p.tipo}">
@@ -151,3 +203,11 @@ function card(id){const p=prod(id);return `<article class="card" data-linha="${p
 
 window.MC={M,CFG,brl,linha,prod,card,adiciona,abre,aviso,revela,S,total,conta,$,$$,IC};
 })();
+
+/* 07/12 · babados do quiz acompanham a rolagem (pedido do Vinícius): até 200px para cada lado */
+(()=>{const s=document.querySelector('.quiz-sec');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let pend=false;const f=()=>{pend=false;const r=s.getBoundingClientRect(),vh=innerHeight;
+    if(r.bottom<-200||r.top>vh+200)return;
+    const p=((vh-r.top)/(vh+r.height))*2-1;   /* -1 quando entra por baixo, 1 quando sai por cima */
+    s.style.setProperty('--rola',(Math.max(-1,Math.min(1,p))*200).toFixed(1));};
+  addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(f);}},{passive:true});f();})();

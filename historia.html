@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nossa história · A biblioteca da Maria Clara Aromas</title>
+<meta name="description" content="Cinco livros, cinco capítulos da Maria Clara Aromas: como tudo começou, por que um girassol, a arte da perfumaria, a nossa missão e o que a gente acredita.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* A biblioteca da Maria Clara Aromas (pedido da cliente 06/12: "um estande com cinco livrinhos, a pessoa clica e vê a história da marca").
+   Conceito da estante de lombadas que saem e giram vem do componente "Bookshelf" (21st.dev), refeito aqui em HTML e CSS puros. */
+.bib-cab{text-align:center;max-width:760px;margin:0 auto;padding:56px 0 8px}
+.bib-cab h1{font-size:54px}
+.bib-cab h1 .manus{display:block;font-size:76px;line-height:1;color:var(--cafe);margin-top:6px}
+.bib-cab p{margin-top:18px}
+.bib-cab{padding-bottom:0}
+@media (max-width:860px){.bib-cab{padding-top:28px}.bib-cab h1{font-size:34px}.bib-cab h1 .manus{font-size:52px}}
+</style>
+</head>
+<body data-pag="hist">
+<div id="topo"></div>
+<main class="w">
+  <div class="bib-cab revela">
+    <h1>A biblioteca <span class="manus">da Maria Clara</span></h1>
+    <p class="lead">Cinco livros, cinco capítulos da nossa história. Escolha um na estante.</p>
+  </div>
+  <div class="estante-real revela" data-estante></div>
+  <p class="er-dica" style="text-align:center">Os livros com título se abrem ao toque.</p>
+  <div style="text-align:center;padding:24px 0 8px"><span class="assin">Cuidar também é perfumar.</span></div>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/dados.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/biblioteca.js"></script>
+</body>
+</html>
