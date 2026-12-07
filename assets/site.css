@@ -1322,3 +1322,6 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 .babado-cima{transform:translateX(calc(var(--rola,0) * 1px))}
 .babado-baixo{transform:translateX(calc(var(--rola,0) * -1px))!important}
 @media (prefers-reduced-motion:reduce){.babado-cima,.babado-baixo{transform:none!important}}
+/* 07/12: títulos dos cards do jardim com duas linhas iguais; os textos começam na mesma altura */
+.jd-peca b{min-height:2.3em;display:flex;align-items:center;justify-content:center;line-height:1.15;text-wrap:balance}
+@media (max-width:860px){.jd-peca b{min-height:0}}
