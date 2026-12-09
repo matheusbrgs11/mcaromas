@@ -22,12 +22,15 @@ const L=[
        'Para o futuro, sonho que a Maria Clara Aromas leve ainda mais conforto, carinho e amor para a vida das pessoas. Na correria do dia a dia, às vezes passamos dias pensando em alguém sem dizer que estamos com saudade. Quero que a nossa marca ajude a resgatar a magia dessas pequenas coisas: ligar só para saber como a pessoa está, escolher um presente porque ele tem a cara dela, dizer “eu te amo” em um dia qualquer.',
        'Se um perfume nosso puder fazer parte de um desses momentos, é assim que eu quero que a Maria Clara Aromas seja lembrada.']}
 ];
-/* ordem da estante: [arquivo da lombada, capítulo (índice em L) ou null, altura relativa, tinta (ouro|tinta)] */
-const E=[['l-orn-1',null,.96],['l-couro-claro-1',0,.9,'ouro'],['l-fino',null,.84],['l-velino-1',1,1,'tinta'],['l-orn-2',null,.96],['l-couro-escuro-2',2,.93,'ouro'],
-  ['l-ripae',null,.99],['l-couro-claro-2',3,.88,'ouro'],['l-orn-3',null,.95],['l-couro-escuro-1',null,.97],['l-velino-2',null,.9],['l-couro-escuro-3',null,.86]];
+/* ordem da estante: [arquivo da lombada, capítulo (índice em L) ou null, altura relativa, tinta (ouro|tinta), aparece no celular]
+   08/12: os quatro livros clicáveis espaçados por igual (posições 2, 5, 8 e 11), com enfeites entre eles e nas pontas;
+   no celular fica um enfeite fino entre cada livro clicável */
+const E=[['l-couro-escuro-3',null,.9],['l-couro-claro-1',0,.9,'ouro'],['l-orn-1',null,.96],['l-fino',null,.84,0,1],
+  ['l-velino-1',1,1,'tinta'],['l-orn-2',null,.94,0,1],['l-ripae',null,.99],['l-couro-escuro-2',2,.93,'ouro'],
+  ['l-velino-2',null,.88,0,1],['l-orn-3',null,.95],['l-couro-claro-2',3,.88,'ouro'],['l-couro-escuro-1',null,.97]];
 const W={'l-orn-1':167,'l-couro-claro-1':172,'l-fino':57,'l-velino-1':148,'l-orn-2':156,'l-couro-escuro-2':241,'l-ripae':207,'l-couro-claro-2':201,'l-orn-3':159,'l-couro-escuro-1':236,'l-velino-2':112,'l-couro-escuro-3':235};
-alvo.innerHTML=`<div class="er-livros">${E.map(([f,c,h,t])=>{const st=`--h:${h};--w:${(W[f]/760).toFixed(4)};background-image:url(img/livros/${f}.webp)`;
-  if(c===null)return `<span class="er-livro er-deco${['l-fino','l-velino-2'].includes(f)?'':' so-pc'}" style="${st}" aria-hidden="true"></span>`;
+alvo.innerHTML=`<div class="er-livros">${E.map(([f,c,h,t,m])=>{const st=`--h:${h};--w:${(W[f]/760).toFixed(4)};background-image:url(img/livros/${f}.webp)`;
+  if(c===null)return `<span class="er-livro er-deco${m?'':' so-pc'}" style="${st}" aria-hidden="true"></span>`;
   const l=L[c];return `<button class="er-livro er-cap er-${t}${f.includes('claro')?' er-escuro':''}" style="${st}" data-i="${c}" aria-label="Abrir o capítulo ${l.n}: ${l.t}"><span class="er-num">${l.n}</span><span class="er-tit">${l.lb}</span></button>`;}).join('')}</div>
   <div class="er-tabua" aria-hidden="true"></div>`;
 const ab=document.createElement('div');ab.className='aberto';ab.id='aberto';ab.setAttribute('role','dialog');ab.setAttribute('aria-modal','true');ab.setAttribute('aria-hidden','true');ab.setAttribute('aria-labelledby','l-tit');
