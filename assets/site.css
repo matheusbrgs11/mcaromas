@@ -1209,7 +1209,7 @@ html[data-girassol=foto] .gs-margem.on{opacity:1;transform:none}
 .env-frente{background:#EEE5D0 url(../img/tex/linho.webp) 40px 30px/320px!important;background-blend-mode:soft-light!important;filter:drop-shadow(0 -1px 1px rgba(80,60,35,.2))}
 .env-frente::after{background:linear-gradient(20deg,rgba(80,60,30,.10),transparent 55%)!important}
 .env-aba::before{background:#E7DCC3 url(../img/tex/linho.webp) 10px 0/320px!important;background-blend-mode:soft-light!important;filter:drop-shadow(0 2px 2px rgba(80,60,35,.25))}
-.env-bordado{position:absolute;left:6%;right:6%;top:47%;bottom:0;background:url(../img/tex/bordado-jardim.webp) 50% 0/100% auto no-repeat;
+.env-bordado{position:absolute;left:6%;right:6%;top:47%;bottom:0;background:url(../img/tex/bordado-girassol.webp) 50% 0/100% auto no-repeat;
   filter:drop-shadow(0 1px .5px rgba(60,45,25,.35));z-index:1}
 .selo-logo{width:104px!important;margin:-64px 0 0 -52px!important;filter:drop-shadow(0 4px 5px rgba(30,25,15,.45))!important}
 .presentear h2 em{display:block}
@@ -1341,3 +1341,10 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 .rosto-tit{font-family:var(--display);font-size:34px;color:#2F2A22;max-width:320px;line-height:1.15}
 .folha-capa .verso::after,.folha-rosto .verso::after{display:none}
 .paginas.abrindo .folha .pag-e{visibility:visible}
+
+/* 08/12: chancela de cera perolada com a logo dourada também no cartão "de nós para você" */
+.news-carta .lacre-n.selo-perola{top:-46px;width:104px;margin-left:-52px;filter:drop-shadow(0 5px 6px rgba(59,42,34,.32))}
+@media (max-width:860px){.news-carta .lacre-n.selo-perola{top:-38px;width:84px;margin-left:-42px}}
+
+/* 08/12: assinatura de quem escreveu cada livro */
+.pag-e .por-l{font-family:var(--manuscrita);font-size:28px;line-height:1.1;color:#7A4A36;margin-top:-6px}

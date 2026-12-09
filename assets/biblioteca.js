@@ -1,27 +1,30 @@
 /* Biblioteca da Maria Clara (06/12, 3ª rodada): estante com lombadas de livros antigos de verdade (fotos), não desenhadas.
-   Cinco livros têm título e abrem um capítulo da marca; os outros são da estante, para ela parecer uma biblioteca real.
+   Quatro livros têm título e abrem um capítulo da marca (textos da Maria Clara e da Maria Fernanda, 08/12); os outros são da estante, para ela parecer uma biblioteca real.
    Usada no início (seção "Por que um girassol") e na página historia.html. */
 (function(){
 const {$,IC}=MC;const alvo=document.querySelector('[data-estante]');if(!alvo)return;
 const L=[
- {n:'I',t:'Como tudo começou',lb:'O começo',c:'#6F4433',l:84,a:350,img:'fundadora',ep:'“O que você sente hoje pode te encontrar de novo amanhã, através do aroma.”',
-  txt:['A Maria Clara Aromas nasce do entendimento de que cada pessoa carrega histórias, memórias e emoções únicas, e de que os aromas têm o poder de acessá-las de forma profunda e verdadeira.',
-       'Cada fragrância é criada pela perfumista fundadora da marca, a Maria Clara. Existe um cuidado genuíno em cada detalhe, da criação do produto à forma como a gente conversa com você.',
-       '[A história do começo: o ano, a cidade e o primeiro aroma criado. A confirmar com a Maria Fernanda.]']},
- {n:'II',t:'Por que um girassol',lb:'O girassol',c:'#A9782F',l:76,a:322,img:'vela-girassol',ep:'“Cada fragrância carrega uma história que só você pode sentir.”',
-  txt:['O girassol é o símbolo da marca e também o nome do nosso aroma mais amado. Ele é associado à luz, à energia e à positividade: sua natureza de sempre buscar o sol é o que a gente quer fazer por você, levar para aquilo que faz sentir bem, acolhida e conectada.',
-       'Mesmo em dias nublados, quando a luz não está visível, os girassóis se voltam uns para os outros em busca de energia. É conexão, apoio e troca. É o que está no centro da Maria Clara Aromas.']},
- {n:'III',t:'A arte da perfumaria',lb:'A perfumaria',c:'#3D4A35',l:92,a:372,img:'linha-flat',ep:'“Não criamos aromas. Criamos presença.”',
-  list:[['100% autorais','Todas as fragrâncias são criadas pela nossa perfumista.'],['25% de concentração','Enquanto o mercado trabalha com cerca de 18%.'],['Essências da França','Todas importadas, de altíssima qualidade.'],['Feito à mão','Natural, artesanal e em pequenos lotes. Tudo o que a gente faz é exclusivo.']]},
- {n:'IV',t:'Cuidar também é perfumar',lb:'A nossa missão',c:'#B5675E',l:72,a:334,img:'sentindo',ep:'“Perfumar é eternizar um instante.”',
-  txt:['Nossa missão é despertar emoções e memórias através de experiências sensoriais, transformando momentos simples em instantes significativos de cuidado, presença e afeto.',
-       'E o nosso sonho é ser referência nacional em experiências sensoriais afetivas: reconhecida por tocar as pessoas através dos aromas e pela excelência em cada detalhe, do produto ao atendimento.']},
- {n:'V',t:'O que a gente acredita',lb:'Os valores',c:'#5B6B47',l:80,a:356,img:'caixa-livro',ep:'“A memória tem perfume.”',
-  list:[['Afeto como essência','Tudo nasce do sentimento. A marca existe para tocar, acolher e criar conexão.'],['Cuidado nos detalhes','Da fragrância à embalagem, cada elemento importa.'],['Memória e significado','Produtos que carregam histórias e despertam lembranças.'],['Elegância natural','Sofisticação sem excesso, beleza com leveza e verdade.'],['Intencionalidade','Nada é feito por acaso. Cada escolha tem propósito.']]}
+ {n:'I',t:'A primeira história',lb:'O começo',por:'Maria Clara',c:'#6F4433',l:84,a:350,img:'fundadora',ep:'“A memória tem perfume.”',
+  txt:['A casa da minha mãe vivia em flor. No jardim, ela cultivava rosas, alecrim e tantas outras plantas perfumadas, e eu cresci entre elas, ajudando a cuidar de cada canteiro. Desde cedo tive o olfato apurado: percebia os aromas à distância, mas gostava mesmo era de me aproximar das flores para descobrir a fragrância única de cada uma.',
+       'Quando minha mãe partiu, ficou um vazio difícil de traduzir em palavras. Em meio à saudade, as lembranças da infância passaram a me visitar com frequência: a casa dela, o jardim e aqueles perfumes que, mesmo depois de tudo, continuavam a me trazer para perto dela.',
+       'Foi assim que nasceu o desejo de criar perfumes: transformar a saudade em algo belo e prestar uma homenagem à minha mãe. Talvez, se ela ainda estivesse aqui, eu tivesse levado mais tempo para encontrar coragem. Depois da sua partida, esse sonho ganhou força e, pouco a pouco, tornou-se a Maria Clara Aromas.',
+       'Hoje, cada fragrância que crio carrega um pouco daquele jardim, para que a sua casa também guarde memórias que merecem ser sentidas.']},
+ {n:'II',t:'De mãe para filha',lb:'Mãe e filha',por:'Maria Fernanda',c:'#B5675E',l:76,a:322,img:'familia',ep:'“O que você sente hoje pode te encontrar de novo amanhã, através do aroma.”',
+  txt:['Quando minha mãe me convidou para ser sua sócia, eu quis estar ao lado dela desde o primeiro passo. Queria viver aquele sonho com ela e ajudar a construir algo capaz de tocar outras pessoas. Hoje compreendo que, naquele convite, havia também um chamado de Deus. Foi ali que encontrei o meu propósito.',
+       'Minha mãe sempre foi minha melhor amiga. Agora, a cada conquista da marca, a parte mais bonita é poder olhar para ela e dizer: “Mãe, nós conseguimos.” Ela e minha avó são as duas mulheres mais importantes da minha vida, e construir algo ao lado de uma para homenagear a outra é uma das maiores alegrias que já vivi.',
+       'Há dias em que eu gostaria muito de contar à minha avó o que floresceu da saudade que sentimos dela. Eu contaria que o sonho da filha dela se tornou também o meu. E que, enquanto minha mãe e eu estivermos criando juntas, a memória dela seguirá viva em cada criação nossa.']},
+ {n:'III',t:'Por que o girassol?',lb:'O girassol',por:'Maria Clara',c:'#A9782F',l:92,a:372,img:'vela-girassol',ep:'“Cada fragrância carrega uma história que só você pode sentir.”',
+  txt:['O girassol sempre foi a minha flor preferida. Costumo dizer que ele tem uma energia própria, capaz de iluminar os dias. Foi durante o luto pela minha mãe que compreendi o quanto essa flor significava para mim. Procuro ser como o girassol: me virar para a luz sempre que ela aparece. E, quando tudo escurece, buscar quem está ao meu lado e pedir força. Pedir ajuda nunca foi fácil para mim, e foi nesse período que aprendi a fazer isso.',
+       'Por isso, o girassol ganhou um lugar especial na Maria Clara Aromas. Eu queria que cada detalhe da marca contasse um pouco da nossa história. Sempre que vejo um girassol em uma de nossas embalagens, lembro da luz que essa flor me trouxe naquele momento e das pessoas que seguraram a minha mão quando mais precisei.',
+       'Que ele leve até a sua casa a mesma luz que ilumina nossos dias.']},
+ {n:'IV',t:'O futuro',lb:'O futuro',por:'Maria Clara',c:'#3D4A35',l:72,a:334,img:'sentindo',ep:'“Perfumar é eternizar um instante.”',
+  txt:['Há uma frase que eu sempre repito: “As pessoas podem esquecer o que você disse e o que você fez, mas nunca vão esquecer como você as fez sentir.” É ela que guia tudo o que fazemos na Maria Clara Aromas. Quando crio um perfume, penso em como eu gostaria que alguém se sentisse ao abrir a porta de casa depois de um dia difícil, ou ao receber um presente e perceber que foi lembrado. É esse carinho que eu desejo que fique na memória.',
+       'Para o futuro, sonho que a Maria Clara Aromas leve ainda mais conforto, carinho e amor para a vida das pessoas. Na correria do dia a dia, às vezes passamos dias pensando em alguém sem dizer que estamos com saudade. Quero que a nossa marca ajude a resgatar a magia dessas pequenas coisas: ligar só para saber como a pessoa está, escolher um presente porque ele tem a cara dela, dizer “eu te amo” em um dia qualquer.',
+       'Se um perfume nosso puder fazer parte de um desses momentos, é assim que eu quero que a Maria Clara Aromas seja lembrada.']}
 ];
 /* ordem da estante: [arquivo da lombada, capítulo (índice em L) ou null, altura relativa, tinta (ouro|tinta)] */
 const E=[['l-orn-1',null,.96],['l-couro-claro-1',0,.9,'ouro'],['l-fino',null,.84],['l-velino-1',1,1,'tinta'],['l-orn-2',null,.96],['l-couro-escuro-2',2,.93,'ouro'],
-  ['l-ripae',null,.99],['l-couro-claro-2',3,.88,'ouro'],['l-orn-3',null,.95],['l-couro-escuro-1',4,.97,'ouro'],['l-velino-2',null,.9],['l-couro-escuro-3',null,.86]];
+  ['l-ripae',null,.99],['l-couro-claro-2',3,.88,'ouro'],['l-orn-3',null,.95],['l-couro-escuro-1',null,.97],['l-velino-2',null,.9],['l-couro-escuro-3',null,.86]];
 const W={'l-orn-1':167,'l-couro-claro-1':172,'l-fino':57,'l-velino-1':148,'l-orn-2':156,'l-couro-escuro-2':241,'l-ripae':207,'l-couro-claro-2':201,'l-orn-3':159,'l-couro-escuro-1':236,'l-velino-2':112,'l-couro-escuro-3':235};
 alvo.innerHTML=`<div class="er-livros">${E.map(([f,c,h,t])=>{const st=`--h:${h};--w:${(W[f]/760).toFixed(4)};background-image:url(img/livros/${f}.webp)`;
   if(c===null)return `<span class="er-livro er-deco${['l-fino','l-velino-2'].includes(f)?'':' so-pc'}" style="${st}" aria-hidden="true"></span>`;
@@ -32,7 +35,7 @@ ab.innerHTML='<div class="fundo-v" id="fundo-v"></div><div class="paginas" id="p
 let atual=0,quem=null,altMax=0;
 function html(i){const l=L[i];
   return `<button class="ic fecha-l" id="fecha-l" aria-label="Fechar o livro">${IC.x}</button>
-   <div class="pag pag-e"><span class="cap">Capítulo ${l.n}</span><h2 id="l-tit">${l.t}</h2><span class="foto-l"><img src="img/amb/${l.img}.webp" alt=""></span><span class="folio">${2*i+1}</span></div>
+   <div class="pag pag-e"><span class="cap">Capítulo ${l.n}</span><h2 id="l-tit">${l.t}</h2>${l.por?`<span class="por-l">Por ${l.por}</span>`:''}<span class="foto-l"><img src="img/amb/${l.img}.webp" alt=""></span><span class="folio">${2*i+1}</span></div>
    <div class="pag pag-d"><p class="epigrafe">${l.ep}</p>
      ${l.txt?l.txt.map((t,k)=>`<p${k===0?' class="capitular"':''}>${t}</p>`).join(''):`<ul>${l.list.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`}
      <div class="nav-l">${i>0?`<button class="link" data-ir="${i-1}">Capítulo ${L[i-1].n}</button>`:'<span></span>'}${i<L.length-1?`<button class="link" data-ir="${i+1}">Capítulo ${L[i+1].n}: ${L[i+1].t}</button>`:`<a class="link" href="loja.html">Conhecer os aromas</a>`}</div><span class="folio">${2*i+2}</span></div>`;}
