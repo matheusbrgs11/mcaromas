@@ -1348,3 +1348,11 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 
 /* 08/12: assinatura de quem escreveu cada livro */
 .pag-e .por-l{font-family:var(--manuscrita);font-size:28px;line-height:1.1;color:#7A4A36;margin-top:-6px}
+
+/* 08/12: em celulares estreitos (até ~360px) a fileira de livros passava da tábua e da tela.
+   A altura da estante passa a acompanhar a largura da tela, e os títulos das lombadas diminuem junto. */
+@media (max-width:860px){.estante-real{--alt:min(240px,calc(76vw - 40px))}}
+/* o rótulo de couro tem moldura de 5px: o título precisa de folga maior que ela, senão as letras (o Ç, o L) encostam no filete dourado */
+.er-ouro .er-tit{line-height:1.15;padding:16px 9px}
+@media (max-width:860px){.er-ouro .er-tit{font-size:12.5px;padding:13px 8px}}
+@media (max-width:380px){.er-ouro .er-tit{font-size:11px;padding:11px 7px}.er-tinta .er-tit{font-size:13.5px;padding:10px 4px}.er-num{font-size:12px}}
