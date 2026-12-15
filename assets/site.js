@@ -199,7 +199,7 @@ function card(id){const p=prod(id);return `<article class="card" data-linha="${p
   <a class="nome" href="${p.url}">${p.nome}</a>
   <span class="notas">${p.l.familia}, ${p.t.tam}</span>
   <span class="preco">${brl(p.preco)}</span><span class="parc">ou ${CFG.parcelas} sem juros</span>
-  <button class="btn btn-p btn-m" data-add="${p.id}">Adicionar à sacola</button></article>`;}
+  <button class="btn btn-p btn-m" data-add="${p.id}">Adicionar</button></article>`;}
 
 window.MC={M,CFG,brl,linha,prod,card,adiciona,abre,aviso,revela,S,total,conta,$,$$,IC};
 })();

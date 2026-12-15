@@ -42,5 +42,5 @@ Para ir ao ar de verdade, o ideal é foto/vídeo próprio (renda da avó, toalha
 
 | Arquivo | Origem | Licença |
 |---|---|---|
-| `bordado-girassol.webp` (envelope bordado) | desenhado ponto a ponto em código (cetim nas pétalas, nó francês no miolo, ponto haste e espinha de peixe) | próprio |
-| `selo-perola.webp` | a chancela `selo-logo.webp`, refeita em cera perolada, com a logo da marca em dourado | domínio público + logo da marca |
+| `bordado-girassol.webp` (envelope bordado) | desenhado ponto a ponto em código, a partir da referência de bordado enviada pela cliente em 15/12 (pontos longos nas pétalas, nó francês no miolo, ponto haste e espinha de peixe) | próprio |
+| `selo-ouro.webp` | chancela de cera dourada redonda, modelada em código a partir da referência da cliente (15/12), com a logo da marca em alto-relevo dourado | próprio + logo da marca |

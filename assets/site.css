@@ -14,7 +14,7 @@
   --noite:#2E211B;        /* bloco escuro (Box Flower, rodapé) */
   --mel:#F2D27E;          /* luz dourada: destaque pontual */
   --mel-claro:#F8E7B5;
-  --verde:#4E6B45;        /* curadoria / WhatsApp */
+  --verde:#72812A;        /* curadoria / WhatsApp */
   --r-card:20px; --r-painel:28px; --r-campo:999px;
   --sombra:0 18px 40px -18px rgba(59,42,34,.28);
   --w:1240px; --gap:56px;
@@ -614,8 +614,8 @@ html[data-girassol=botanico] .gs-margem .sementes{opacity:1}
    Texturas de verdade (renda, crochê e linho fotografados, não desenho), verdes tirados das imagens da cliente,
    fonte do Canva dela, hero em vídeo da altura da tela, envelope em ciclo. Créditos das fotos em img/tex/CREDITOS.md */
 :root{
-  --musgo:#4A4931;        /* oliva da moldura de renda e do The Garden Club que ela mandou */
-  --musgo-esc:#36372C;
+  --musgo:#72812A;        /* oliva da moldura de renda e do The Garden Club que ela mandou */
+  --musgo-esc:#5B6821;
   --salvia:#DEDFCF;       /* sálvia do Honey Moon (#9FA38B), clareado */
   --display:'Kalnia','Libre Baskerville',Georgia,serif;  /* no lugar da The Seasons (paga, do Canva dela) até ela mandar o arquivo */
 }
@@ -1342,9 +1342,9 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 .folha-capa .verso::after,.folha-rosto .verso::after{display:none}
 .paginas.abrindo .folha .pag-e{visibility:visible}
 
-/* 08/12: chancela de cera perolada com a logo dourada também no cartão "de nós para você" */
-.news-carta .lacre-n.selo-perola{top:-46px;width:104px;margin-left:-52px;filter:drop-shadow(0 5px 6px rgba(59,42,34,.32))}
-@media (max-width:860px){.news-carta .lacre-n.selo-perola{top:-38px;width:84px;margin-left:-42px}}
+/* chancela de cera dourada (15/12) também no cartão "de nós para você" */
+.news-carta .lacre-n.selo-cera{top:-58px;width:122px;margin-left:-61px;filter:drop-shadow(0 5px 6px rgba(59,42,34,.32))}
+@media (max-width:860px){.news-carta .lacre-n.selo-cera{top:-46px;width:96px;margin-left:-48px}}
 
 /* 08/12: assinatura de quem escreveu cada livro */
 .pag-e .por-l{font-family:var(--manuscrita);font-size:28px;line-height:1.1;color:#7A4A36;margin-top:-6px}
@@ -1356,3 +1356,76 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 .er-ouro .er-tit{line-height:1.15;padding:16px 9px}
 @media (max-width:860px){.er-ouro .er-tit{font-size:12.5px;padding:13px 8px}}
 @media (max-width:380px){.er-ouro .er-tit{font-size:11px;padding:11px 7px}.er-tinta .er-tit{font-size:13.5px;padding:10px 4px}.er-num{font-size:12px}}
+
+/* 15/12: chancela redonda (referência da cliente) maior no envelope, para a logo ganhar destaque */
+.selo-logo{width:126px!important;margin:-80px 0 0 -63px!important}
+@media (max-width:860px){.selo-logo{width:94px!important;margin:-60px 0 0 -47px!important}}
+
+/* ===== 15/12: versão mobile mais curta (pedido da cliente). Só telas até 860px; o computador não muda. ===== */
+@media (max-width:860px){
+  /* benefícios: ícone ao lado do texto, letras menores, faixa mais baixa */
+  .beneficios2 .w{gap:16px 14px;padding-top:20px;padding-bottom:20px}
+  .beneficios2 .w>div{flex-direction:row;align-items:flex-start;text-align:left;gap:8px}
+  .beneficios2 svg{width:20px;height:20px;margin-top:1px}
+  .beneficios2 b{font-size:14.5px;line-height:1.25;text-wrap:pretty}
+  .beneficios2 p span{font-size:12.5px!important;line-height:1.35;margin-top:2px;text-wrap:pretty}
+
+  /* noivas: menos foto antes do lenço, lenço mais compacto, quadros numa fileira só */
+  .ns-home{padding-top:58vw!important;padding-bottom:44px!important}
+  .ns-home .ns-fundo{height:96vw!important}
+  .ns-home::before{background:linear-gradient(180deg,rgba(46,42,32,0) 32vw,#2E2A20 96vw)!important}
+  .ns-home .w{gap:26px}
+  .ns-home .ns-lenco{border-width:26px}
+  .ns-lenco .manus{font-size:26px}
+  .ns-lenco h2,.ns-lenco h1{font-size:28px}
+  .ns-lenco p{font-size:15.5px;line-height:1.5}
+  .ns-quadros{grid-template-columns:repeat(4,1fr)!important;gap:0 6px!important;max-width:none!important}
+  .ns-quadro:nth-child(n){transform:rotate(0)!important}
+  .ns-quadro:nth-child(odd){transform:rotate(-2deg)!important}
+  .ns-quadro:nth-child(even){transform:translateY(8px) rotate(2deg)!important}
+
+  /* do nosso jardim: foto do campo mais baixa e peças em linha (foto ao lado do texto) */
+  .jd-campo{height:300px}
+  .jd-cab{top:34px}.jd-cab h2{font-size:30px}.jd-cab p{font-size:15px}.jd-manus{font-size:26px}
+  .jd-pecas{gap:22px!important;margin-top:-56px}
+  .jd-peca:first-child .jd-sobre{margin-top:62px!important}
+  .jd-peca{display:grid;grid-template-columns:118px 1fr;column-gap:22px;align-items:center;text-align:left;justify-items:start}
+  .jd-peca .jd-foto{grid-row:1/span 4;width:118px;height:156px}
+  .jd-peca:hover .jd-foto{transform:none}
+  .jd-sobre{margin-top:0!important;font-size:12px}
+  .jd-sobre::after{display:none}
+  .jd-peca b{font-size:21px!important;margin-top:2px;justify-content:flex-start;text-align:left}
+  .jd-peca>span:not(.jd-foto){font-size:14px!important;line-height:1.45;margin:4px 0 0!important;max-width:none}
+  .jd-peca i{font-size:14px!important;min-height:36px;margin-top:2px}
+
+  /* quiz: arcos mais baixos, título e chips menores */
+  .quiz-sec{padding:64px 0!important}
+  .quiz-sec .convite{gap:20px}
+  .quiz-sec .arcos .arco{height:130px!important}
+  .quiz-sec .arcos .arco:nth-child(2){height:160px!important}
+  .quiz-sec .arcos .arco:nth-child(3){height:118px!important}
+  .qz-txt{gap:12px}
+  .qz-txt .manus{font-size:26px}
+  .qz-txt h2{font-size:28px}
+  .qz-txt .lead{font-size:15.5px;line-height:1.5}
+  .qz-q{font-size:15px;margin-top:2px}.qz-q b{font-size:17px}
+  .qz-chips{gap:8px}
+  .qz-chip{min-height:40px;font-size:13.5px;padding:0 13px 0 10px;gap:8px}
+  .qz-chip i{width:14px;height:14px}
+}
+
+/* ===== 15/12 (2): cores e molduras pedidas pela cliente ===== */
+/* caixa "Seu cantinho" no marrom Pantone do Brandbook, em vez do quase-preto */
+.total-cant{background:#6F4433}
+/* arcos sem moldura creme/dourada, como os arcos dos aromas: o destaque é o produto.
+   Sobre foto (peças do jardim em cima do campo) ganham só um contorno claro e leve. */
+.jd-foto,.jd-peca:hover .jd-foto{box-shadow:0 0 0 2px rgba(255,250,240,.85),0 20px 30px -18px rgba(46,33,27,.45)!important}
+.quiz-sec .arcos .arco{box-shadow:0 22px 32px -20px rgba(90,60,20,.45)!important}
+@media (max-width:860px){
+  .jd-peca .jd-foto,.jd-peca:hover .jd-foto{box-shadow:0 14px 22px -14px rgba(46,33,27,.45)!important}
+  .jd-peca:first-child .jd-foto{box-shadow:0 0 0 2px rgba(255,250,240,.85),0 14px 22px -14px rgba(46,33,27,.45)!important}
+}
+.linho-sec .arco{box-shadow:0 22px 34px -22px rgba(46,33,27,.45)!important}
+.lf-sec .arco{box-shadow:0 22px 34px -22px rgba(0,0,0,.45)!important}
+.lf-sec .lf-mini,.lf-mini{box-shadow:0 0 0 2px rgba(255,250,240,.85),0 16px 26px -16px rgba(0,0,0,.5)!important}
+.nv-pecas .servicos .arco{box-shadow:0 22px 34px -20px rgba(46,33,27,.45)!important}

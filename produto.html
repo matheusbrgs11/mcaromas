@@ -47,7 +47,7 @@ $('#pdp').innerHTML=`
       <div class="formatos">${irmaos.map(x=>{const q=prod(x.id);return `<a href="${q.url}" aria-current="${q.id===p.id}"><img src="${q.img}" alt=""><b>${q.t.nome.replace(' de Aromas','')}</b><span class="mute">${brl(q.preco)}</span></a>`}).join('')}</div></div>
     <div class="compra">
       <div class="qtdbox" style="height:56px"><button id="menos" aria-label="Diminuir" style="height:56px">−</button><span id="q">1</span><button id="mais" aria-label="Aumentar" style="height:56px">+</button></div>
-      <button class="btn btn-p" id="comprar">Adicionar<span class="so-pc">&nbsp;à sacola</span> · ${brl(p.preco)}</button>
+      <button class="btn btn-p" id="comprar">Adicionar · ${brl(p.preco)}</button>
     </div>
     <p class="small mute" style="margin-top:-6px">Vai presentear? Na sacola você escolhe a caixa especial e escreve a mensagem do cartão.</p>
     <div><label class="rot" for="cep">Prazo de entrega</label>
