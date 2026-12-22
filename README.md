@@ -6,7 +6,7 @@ Publicado na Vercel: cada envio para a branch `main` atualiza o site.
 
 A Vercel só publica commits de membros do projeto; os do Vinícius entram no ar junto com o próximo commit do Matheus.
 
-Protótipo navegável do novo e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/). Produtos e fotos são reais; sacola, frete, pagamento e pedido são simulados, nada é enviado.
+Protótipo navegável do novo e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/). Produtos e fotos são reais; o pedido, a newsletter e o formulário das noivas abrem o WhatsApp da marca com a mensagem pronta. Ainda não há pagamento nem cálculo de frete no site.
 
 **Versão anterior** (o site com rotas `#/` e o protótipo `/novo`): guardada intacta na branch [`site-matheus`](https://github.com/matheusbrgs11/mcaromas/tree/site-matheus).
 
@@ -28,7 +28,7 @@ python3 serve.py            # http://localhost:5173
 | `quiz.html` | Quiz "Descubra seu aroma" |
 | `cantinho.html` | Monte seu cantinho |
 | `noivas.html` | Noivas e madrinhas |
-| `checkout.html`, `pedido.html` | Finalizar compra e pedido confirmado (simulados) |
+| `checkout.html`, `pedido.html` | Monta o pedido e envia pelo WhatsApp |
 
 ## Estrutura
 
@@ -58,4 +58,5 @@ Estes dados ainda não vieram e por isso não aparecem no site:
 - Noivas: antecedência mínima, quantidade mínima e tempo de resposta
 - Depoimentos reais de clientes, que a Maria Fernanda quer com destaque na página de produto (05/12). Coloque em `depoimentos`, no começo de `assets/dados.js`: `{"texto":"...","nome":"..."}`. A seção aparece sozinha
 - Linhas: ela falou em nove no total (07/12) e o site tem seis
-- Frete e pagamento de verdade: o checkout ainda é simulado
+- Pagamento e frete automáticos (hoje a curadoria combina pelo WhatsApp)
+- Vídeos do Instagram (a seção usa fotos)

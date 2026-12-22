@@ -17,26 +17,21 @@
   <span class="small mute">Compra segura</span>
 </div></header>
 <main class="w" style="padding-top:40px;padding-bottom:64px">
-  <p class="aviso-sim" style="margin-bottom:28px">Este é um protótipo: a compra é simulada e nenhum dado é enviado.</p>
+  <p class="aviso-sim" style="margin-bottom:28px">O pedido é finalizado no WhatsApp: a nossa curadoria confirma o frete, o prazo e o pagamento com você.</p>
   <div class="ck">
     <form id="fck">
       <div class="ck-bloco"><h2>1. Seus dados</h2><p class="small mute" style="margin-top:-8px">Sem cadastro e sem senha.</p>
-        <label>Nome completo<input class="campo" required autocomplete="name" placeholder="Nome da cliente"></label>
-        <div class="ck-g2"><label>WhatsApp<input class="campo" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label><label>E-mail<input class="campo" type="email" autocomplete="email" placeholder="nome@email.com"></label></div>
-        <label>CPF<input class="campo" inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>Nome completo<input class="campo" name="nome" required autocomplete="name" placeholder="Seu nome"></label>
       </div>
       <div class="ck-bloco"><h2>2. Entrega</h2>
-        <div class="ck-g2"><label>CEP<input class="campo" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"></label><span></span></div>
-        <div class="ck-g3"><label>Rua<input class="campo" autocomplete="address-line1"></label><label>Número<input class="campo"></label><label>Complemento<input class="campo"></label></div>
-        <div class="ck-g2"><label>Bairro<input class="campo"></label><label>Cidade / UF<input class="campo"></label></div>
-        <label class="opcao"><input type="radio" name="frete" checked><span class="o-t"><b>PAC</b><span>prazo a combinar</span></span><b>a combinar</b></label>
-        <label class="opcao"><input type="radio" name="frete"><span class="o-t"><b>SEDEX</b><span>prazo a combinar</span></span><b>a combinar</b></label>
+        <div class="ck-g2"><label>CEP<input class="campo" name="cep" required inputmode="numeric" pattern="[0-9]{5}-?[0-9]{3}" maxlength="9" title="São 8 números" autocomplete="postal-code" placeholder="00000-000"></label><label>Cidade / UF<input class="campo" name="cidade" required placeholder="Ituiutaba / MG"></label></div>
+        <p class="small mute">O endereço completo você combina direto na conversa.</p>
       </div>
       <div class="ck-bloco"><h2>3. Pagamento</h2>
-        <label class="opcao"><input type="radio" name="pg" value="pix" checked><span class="o-t"><b>Pix</b><span>aprovado na hora. O QR Code aparece no próximo passo.</span></span></label>
-        <label class="opcao"><input type="radio" name="pg" value="cartao"><span class="o-t"><b>Cartão de crédito</b><span>crédito</span></span></label>
-        <button class="btn btn-p btn-full" style="margin-top:6px">Finalizar pedido</button>
-        <p class="small mute" style="text-align:center">Simulação: nenhum pagamento é feito.</p>
+        <label class="opcao"><input type="radio" name="pg" value="Pix" checked><span class="o-t"><b>Pix</b><span>a curadoria envia a chave na conversa</span></span></label>
+        <label class="opcao"><input type="radio" name="pg" value="Cartão de crédito"><span class="o-t"><b>Cartão de crédito</b><span>a curadoria combina com você na conversa</span></span></label>
+        <button class="btn btn-p btn-full" id="ck-ok" style="margin-top:6px">Enviar pedido pelo WhatsApp</button>
+        <p class="small mute" style="text-align:center">Você revisa a mensagem antes de enviar. Nenhum pagamento é feito aqui no site.</p>
       </div>
     </form>
     <aside class="resumo"><div class="ck-bloco"><h2>Seu pedido</h2><div id="res" style="display:flex;flex-direction:column;gap:14px"></div></div></aside>
@@ -50,9 +45,13 @@ const {S,prod,brl,total,$}=MC;const s=S.get();
 if(!s.itens.length){$('#res').innerHTML='<p class="mute">Sua sacola está vazia.</p><a class="btn btn-p" href="loja.html">Ver produtos</a>';}
 else $('#res').innerHTML=s.itens.map(i=>{const p=prod(i.id);return `<div class="item" style="align-items:center"><img src="${p.img}" alt="" style="width:56px;height:70px;border-radius:12px"><span style="flex:1;line-height:1.35">${p.nome}<span class="small mute" style="display:block">${i.q} × ${brl(p.preco)}</span></span><b>${brl(p.preco*i.q)}</b></div>`}).join('')
  +(s.presente?`<p class="small" style="background:var(--linho);border-radius:14px;padding:10px 14px"><b>Embalagem de presente</b> com cartão escrito à mão${s.msg?`: “${s.msg.replace(/</g,'&lt;')}”`:''}</p>`:'')
- +`<form class="linha-form" onsubmit="event.preventDefault();MC.aviso('Cupom simulado')"><input class="campo" placeholder="Cupom de desconto" style="min-height:48px;font-size:16px"><button class="btn btn-c btn-m">Aplicar</button></form>
- <div style="border-top:1px solid var(--linha);padding-top:14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${brl(total(s))}</span></div><div style="display:flex;justify-content:space-between"><span>Entrega</span><span>a combinar</span></div><div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;margin-top:6px"><span>Total</span><span>${brl(total(s))}</span></div></div>`;
-$('#fck').onsubmit=e=>{e.preventDefault();location.href='pedido.html';};
+ +`<div style="border-top:1px solid var(--linha);padding-top:14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700"><span>Produtos</span><span>${brl(total(s))}</span></div><p class="small mute">Frete confirmado na conversa.</p></div>`;
+if(!s.itens.length)$('#ck-ok').disabled=true;
+$('#fck').onsubmit=e=>{e.preventDefault();if(!s.itens.length)return;const f=new FormData(e.target);
+  MC.zapMsg(['Oi! Quero fazer este pedido:','',...s.itens.map(i=>{const p=prod(i.id);return `${i.q}x ${p.nome} (${p.t.tam}): ${brl(p.preco*i.q)}`}),`Produtos: ${brl(total(s))}`,'',
+    ...(s.presente?['É para presente, com cartão escrito à mão.'+(s.msg?` Mensagem: “${s.msg}”`:''),'']:[]),
+    `Nome: ${f.get('nome')}`,`Entrega: ${f.get('cidade')}, CEP ${f.get('cep')}`,`Pagamento: ${f.get('pg')}`].join('\n'));
+  location.href='pedido.html';};
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* Maria Clara Aromas · motor comum: topo, rodapé, sacola, cards, avisos.
-   Tudo é simulado: nada é enviado a lugar nenhum. A sacola fica no navegador (localStorage). */
+   O pedido e a newsletter abrem o WhatsApp com a mensagem pronta (não há pagamento no site). A sacola fica no navegador (localStorage). */
 (function(){
 /* EM TESTE (05/12): luz de fim de tarde no hero (aprovada) e girassol desenhado nas margens.
    Trocar pela URL, fica guardado: ?luz=dourada|antes  ?girassol=botanico|traco|aquarela|nenhum
@@ -92,7 +92,7 @@ function desenha(){
   if(s.itens.length){const base=prod(s.itens[0].id);const op=['agua','spray','sabonete','difusor','vela'].map(t=>`${t}-${base.linha}`).find(id=>M.produtos.some(p=>p.id===id)&&!s.itens.some(i=>i.id===id));
     if(op){const p=prod(op);sug=`<div class="sugere"><img src="${p.img}" alt=""><div style="flex:1;min-width:0;line-height:1.35"><span class="small mute">Combina com o que você escolheu</span><br><b style="font-weight:600">${p.nome}</b><br><span class="small mute">${brl(p.preco)}</span></div><button class="btn btn-p btn-m" data-add="${p.id}" style="padding:0 18px">Adicionar</button></div>`;}}
   $('#g-corpo').innerHTML=desf+linhas+`<div class="presente"><label class="chk"><input type="checkbox" id="presente" ${s.presente?'checked':''}><span><strong>É para presente?</strong> <span class="small">Caixa especial e cartão escrito à mão</span></span></label>${s.presente?`<label class="small" style="display:flex;flex-direction:column;gap:6px">Mensagem do cartão<textarea class="campo" id="msg" rows="2" placeholder="Ex.: Para você sentir um abraço sempre que chegar em casa.">${s.msg||''}</textarea></label>`:''}</div>`+sug;
-  $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete calculado no próximo passo.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix aprovado na hora</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
+  $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete confirmado pelo WhatsApp.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix ou cartão</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
 }
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
 function fecha(){$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
@@ -201,7 +201,11 @@ function card(id){const p=prod(id);return `<article class="card" data-linha="${p
   <span class="preco">${brl(p.preco)}</span><span class="parc">${CFG.parcelas?`ou ${CFG.parcelas} sem juros`:"no Pix ou no cartão"}</span>
   <button class="btn btn-p btn-m" data-add="${p.id}">Adicionar</button></article>`;}
 
-window.MC={M,CFG,brl,linha,prod,card,adiciona,abre,aviso,revela,S,total,conta,$,$$,IC};
+/* mensagens prontas no WhatsApp: novidades e pedido (22/12) */
+const zapMsg=t=>window.open(CFG.zap+'?text='+encodeURIComponent(t),'_blank','noopener');
+const news=$('#news');if(news)news.addEventListener('submit',e=>{e.preventDefault();zapMsg('Oi! Quero receber os lançamentos e as histórias da Maria Clara Aromas. Meu e-mail: '+$('#em').value.trim());news.reset();});
+
+window.MC={zapMsg,M,CFG,brl,linha,prod,card,adiciona,abre,aviso,revela,S,total,conta,$,$$,IC};
 })();
 
 /* 07/12 · babados do quiz acompanham a rolagem (pedido do Vinícius): até 200px para cada lado */
