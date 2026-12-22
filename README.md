@@ -41,6 +41,21 @@ img/               fotos de produto, ambiente e o girassol desenhado
 
 Testes: `?luz=dourada|antes` e `?girassol=traco|aquarela|nenhum` comparam as variações do hero e do girassol.
 
+## GEO: o "mapa" para IAs e buscadores
+
+`python3 geo.py` gera `robots.txt`, `sitemap.xml` e `llms.txt` e atualiza os dados estruturados dos HTML (trechos entre `<!-- geo -->`). Rode de novo sempre que mudar produto, preço, texto ou domínio. Para trocar o domínio, mude só a linha `BASE`.
+
+Os textos dos livros estão em `assets/biblioteca.js` e em `historia.html`: ao editar um, edite o outro.
+
 ## A confirmar com a marca
 
-Frete grátis a partir de quanto, parcelas, embalagem de presente, preço da Box Flower e do Kit, prazo de troca, CNPJ, depoimentos reais. Valores entre colchetes no site são essas lacunas.
+Estes dados ainda não vieram e por isso não aparecem no site:
+
+- Frete grátis a partir de quanto e número de parcelas (`CFG`, no começo de `assets/site.js`)
+- CNPJ, endereço e horário da loja
+- Prazo e regra de troca, duração do difusor, composição e se os produtos são hipoalergênicos
+- Preço da Box Flower, da embalagem de presente e do Kit
+- Noivas: antecedência mínima, quantidade mínima e tempo de resposta
+- Depoimentos reais de clientes, que a Maria Fernanda quer com destaque na página de produto (05/12). Coloque em `depoimentos`, no começo de `assets/dados.js`: `{"texto":"...","nome":"..."}`. A seção aparece sozinha
+- Linhas: ela falou em nove no total (07/12) e o site tem seis
+- Frete e pagamento de verdade: o checkout ainda é simulado

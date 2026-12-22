@@ -9,9 +9,9 @@
     const v=q.get(k)||localStorage.getItem('mca5-'+k)||pad;localStorage.setItem('mca5-'+k,v);h.dataset[k]=v;}})();
 const M=window.MCA;
 const CFG={
-  freteGratis:300,          // A CONFIRMAR com a cliente (valor provisório para a barra funcionar)
-  parcelas:'[X]x',          // A CONFIRMAR
-  zap:'https://wa.me/5534998669804'
+  freteGratis:null,         // A CONFIRMAR com a cliente. Ex.: 300. Com null, a barra de frete grátis não aparece
+  parcelas:null,            // A CONFIRMAR. Ex.: '3x'. Com null, o site fala só em Pix e cartão
+  zap:'https://wa.me/553496959616' // número enviado pela Maria Fernanda em 11/12
 };
 const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const linha=s=>M.linhas.find(l=>l.slug===s);
@@ -58,9 +58,9 @@ if(rod){rod.outerHTML=`
     <div><img src="img/amb/logo.webp" alt="Maria Clara Aromas" style="height:72px;width:auto"><p style="margin-top:16px;max-width:340px">Perfumaria autoral para casa. Feita à mão, com essência importada da França.</p></div>
     <div><h4>Aromas</h4><ul>${M.linhas.map(l=>`<li><a href="loja.html?a=${l.slug}">${l.nome}</a></li>`).join('')}</ul></div>
     <div><h4>Para você</h4><ul><li><a href="quiz.html">Encontre seu aroma</a></li><li><a href="cantinho.html">Monte seu cantinho</a></li><li><a href="presente.html">Encontre o presente ideal</a></li><li><a href="noivas.html">Noivas e madrinhas</a></li><li><a href="historia.html">Nossa história</a></li><li><a href="index.html#perguntas">Perguntas frequentes</a></li></ul></div>
-    <div><h4>Fale com a gente</h4><ul><li><a href="${CFG.zap}" target="_blank" rel="noopener">WhatsApp da curadoria</a></li><li><a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">Instagram</a></li><li>Atendimento de segunda a sábado [horário]</li></ul></div>
+    <div><h4>Fale com a gente</h4><ul><li><a href="${CFG.zap}" target="_blank" rel="noopener">WhatsApp da curadoria</a></li><li><a href="https://www.instagram.com/mariaclaraaromas/" target="_blank" rel="noopener">Instagram</a></li><li>Atendimento pelo WhatsApp</li></ul></div>
   </div>
-  <div class="base"><span>© 2026 Maria Clara Aromas. CNPJ [a confirmar]</span><span>Pix e cartão. Compra segura.</span></div>
+  <div class="base"><span>© 2026 Maria Clara Aromas</span><span>Pix e cartão. Compra segura.</span></div>
 </div></footer>
 <a class="zap" href="${CFG.zap}" target="_blank" rel="noopener" aria-label="Falar com a curadoria pelo WhatsApp">${IC.zap}</a>`;}
 
@@ -79,8 +79,8 @@ function desenha(){
   const s=S.get(),n=conta(s),q=$('#qtd');
   if(q){q.textContent=n||'';}
   $('#g-n').textContent=n?`(${n})`:'';
-  const tot=total(s),falta=CFG.freteGratis-tot;
-  $('#g-frete').innerHTML=n?`<div class="frete">${falta>0?`Faltam <strong>${brl(falta)}</strong> para o frete grátis`:'<strong>Seu frete é grátis.</strong> Que bom!'}<div class="barra"><i style="width:${Math.min(100,tot/CFG.freteGratis*100)}%"></i></div></div>`:'';
+  const tot=total(s),falta=(CFG.freteGratis||0)-tot;
+  $('#g-frete').innerHTML=n&&CFG.freteGratis?`<div class="frete">${falta>0?`Faltam <strong>${brl(falta)}</strong> para o frete grátis`:'<strong>Seu frete é grátis.</strong> Que bom!'}<div class="barra"><i style="width:${Math.min(100,tot/CFG.freteGratis*100)}%"></i></div></div>`:'';
   if(!n&&!removido){
     $('#g-corpo').innerHTML=`<div class="vazia"><img src="img/amb/vela-girassol.webp" alt="" style="width:140px;height:180px;object-fit:cover;border-radius:999px 999px 18px 18px"><h3>Sua sacola está vazia</h3><p class="mute">Que tal começar pelo aroma que é a sua cara?</p><a class="btn btn-p" href="quiz.html">Encontre seu aroma</a><a class="link" href="loja.html">Ver todos os produtos</a></div>`;
     $('#g-pe').innerHTML='';return;
@@ -91,8 +91,8 @@ function desenha(){
   let sug='';
   if(s.itens.length){const base=prod(s.itens[0].id);const op=['agua','spray','sabonete','difusor','vela'].map(t=>`${t}-${base.linha}`).find(id=>M.produtos.some(p=>p.id===id)&&!s.itens.some(i=>i.id===id));
     if(op){const p=prod(op);sug=`<div class="sugere"><img src="${p.img}" alt=""><div style="flex:1;min-width:0;line-height:1.35"><span class="small mute">Combina com o que você escolheu</span><br><b style="font-weight:600">${p.nome}</b><br><span class="small mute">${brl(p.preco)}</span></div><button class="btn btn-p btn-m" data-add="${p.id}" style="padding:0 18px">Adicionar</button></div>`;}}
-  $('#g-corpo').innerHTML=desf+linhas+`<div class="presente"><label class="chk"><input type="checkbox" id="presente" ${s.presente?'checked':''}><span><strong>É para presente?</strong> <span class="small">Caixa especial e cartão escrito à mão [valor a confirmar]</span></span></label>${s.presente?`<label class="small" style="display:flex;flex-direction:column;gap:6px">Mensagem do cartão<textarea class="campo" id="msg" rows="2" placeholder="Ex.: Para você sentir um abraço sempre que chegar em casa.">${s.msg||''}</textarea></label>`:''}</div>`+sug;
-  $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou em até ${CFG.parcelas} sem juros. Frete calculado no próximo passo.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix aprovado na hora</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
+  $('#g-corpo').innerHTML=desf+linhas+`<div class="presente"><label class="chk"><input type="checkbox" id="presente" ${s.presente?'checked':''}><span><strong>É para presente?</strong> <span class="small">Caixa especial e cartão escrito à mão</span></span></label>${s.presente?`<label class="small" style="display:flex;flex-direction:column;gap:6px">Mensagem do cartão<textarea class="campo" id="msg" rows="2" placeholder="Ex.: Para você sentir um abraço sempre que chegar em casa.">${s.msg||''}</textarea></label>`:''}</div>`+sug;
+  $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete calculado no próximo passo.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix aprovado na hora</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
 }
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
 function fecha(){$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
@@ -198,7 +198,7 @@ function card(id){const p=prod(id);return `<article class="card" data-linha="${p
   <a class="foto" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy"><img class="alt" src="${p.amb}" alt="" loading="lazy"></a>
   <a class="nome" href="${p.url}">${p.nome}</a>
   <span class="notas">${p.l.familia}, ${p.t.tam}</span>
-  <span class="preco">${brl(p.preco)}</span><span class="parc">ou ${CFG.parcelas} sem juros</span>
+  <span class="preco">${brl(p.preco)}</span><span class="parc">${CFG.parcelas?`ou ${CFG.parcelas} sem juros`:"no Pix ou no cartão"}</span>
   <button class="btn btn-p btn-m" data-add="${p.id}">Adicionar</button></article>`;}
 
 window.MC={M,CFG,brl,linha,prod,card,adiciona,abre,aviso,revela,S,total,conta,$,$$,IC};

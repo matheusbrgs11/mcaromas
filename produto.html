@@ -6,7 +6,7 @@
 <title>Produto · Maria Clara Aromas</title>
 <meta name="description" content="Perfumaria autoral para casa, feita à mão com essência importada da França.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-pag="produto">
@@ -27,7 +27,8 @@ const outros=M.produtos.filter(x=>x.tipo===p.tipo&&x.linha!==l.slug).map(x=>x.id
 const sentirTit={girassois:'Como chegar em casa num fim de tarde de sol',elegance:'Como um ambiente que cuida de cada detalhe','cheiro-de-maria':'Como chegar à casa de quem a gente ama',lavanda:'Como o primeiro suspiro depois de um dia longo','alecrim-e-cha-branco':'Como abrir as janelas numa manhã fresca',bamboo:'Como respirar no meio do verde'}[l.slug];
 document.title=`${p.nome} · Maria Clara Aromas`;
 document.querySelector('meta[name=description]').content=`${p.nome}, ${t.tam}. ${l.curto}`;
-document.head.insertAdjacentHTML('beforeend',`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.nome,"image":fotos,"description":l.curto,"brand":{"@type":"Brand","name":"Maria Clara Aromas"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":p.preco.toFixed(2),"availability":"https://schema.org/InStock"}})}<\/script>`);
+document.head.insertAdjacentHTML('beforeend',`<link rel="canonical" href="${location.origin}/produto.html?p=${p.id}">`);
+document.head.insertAdjacentHTML('beforeend',`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.nome,"image":fotos.map(f=>new URL(f,location.href).href),"size":t.tam,"url":`${location.origin}/produto.html?p=${p.id}`,"description":l.curto,"brand":{"@type":"Brand","name":"Maria Clara Aromas"},"offers":{"@type":"Offer","priceCurrency":"BRL","price":p.preco.toFixed(2)}})}<\/script>`);
 
 $('#pdp').innerHTML=`
 <div class="w"><nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a> / <a href="loja.html?t=${p.tipo}">${t.plural}</a> / ${p.nome}</nav></div>
@@ -39,10 +40,9 @@ $('#pdp').innerHTML=`
   <div class="pdp-info">
     <a href="loja.html?a=${l.slug}" class="small" style="color:var(--tinta2)">Linha ${l.nome}</a>
     <h1 style="margin-top:-8px">${p.nome}</h1>
-    <div class="nota-aval"><span class="estrelas" aria-hidden="true">★★★★★</span><a href="#avaliacoes" style="color:var(--tinta2)">[4,9] ([N] avaliações)</a></div>
     <p class="frase">${l.curto}</p>
     <p class="mute" style="margin-top:-6px">${l.familia}. ${l.notas}</p>
-    <div><div class="preco-g">${brl(p.preco)}</div><p class="small mute" style="margin-top:8px">em até ${CFG.parcelas} sem juros ou no Pix</p></div>
+    <div><div class="preco-g">${brl(p.preco)}</div><p class="small mute" style="margin-top:8px">${CFG.parcelas?`em até ${CFG.parcelas} sem juros ou no Pix`:'no Pix ou no cartão'}</p></div>
     <div><span class="rot">Formato: ${t.nome}, ${t.tam}</span>
       <div class="formatos">${irmaos.map(x=>{const q=prod(x.id);return `<a href="${q.url}" aria-current="${q.id===p.id}"><img src="${q.img}" alt=""><b>${q.t.nome.replace(' de Aromas','')}</b><span class="mute">${brl(q.preco)}</span></a>`}).join('')}</div></div>
     <div class="compra">
@@ -53,20 +53,15 @@ $('#pdp').innerHTML=`
     <div><label class="rot" for="cep">Prazo de entrega</label>
       <form class="cep" id="fcep"><input class="campo" id="cep" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" autocomplete="postal-code"><button class="btn btn-c btn-m">Calcular</button></form>
       <p class="cep-res" id="cepres" aria-live="polite"></p></div>
-    <div class="garantias"><div><b>Compra segura</b>seus dados protegidos</div><div><b>Pix na hora</b>ou cartão sem juros</div><div><b>Troca fácil</b>[prazo] dias</div></div>
+    <div class="garantias"><div><b>Compra segura</b>seus dados protegidos</div><div><b>Pix na hora</b>ou no cartão</div><div><b>Feito à mão</b>com essência francesa</div></div>
     <p class="small">Ficou em dúvida sobre o aroma? <a href="${CFG.zap}" target="_blank" rel="noopener">A curadoria te ajuda pelo WhatsApp</a>.</p>
   </div>
 </section>
 
-<section class="depo-faixa" id="avaliacoes"><div class="w">
-  <div class="sec-t revela"><div><h2>Quem já sentiu</h2><div class="aval-resumo" style="margin-top:12px"><b>[4,9]</b><div><span class="estrelas">★★★★★</span><p class="small mute">[N] avaliações de quem comprou</p></div></div></div><button class="btn btn-c btn-m" onclick="MC.aviso('Avaliação simulada: nada foi enviado')">Contar como foi a minha</button></div>
-  <div class="depo revela">
-    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre como o aroma ficou na casa]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
-    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre presente, fixação ou embalagem]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
-    <figure><span class="estrelas">★★★★★</span><blockquote>[Comentário real de cliente sobre quanto tempo o aroma dura]</blockquote><figcaption>[Nome da cliente], compra verificada</figcaption></figure>
-  </div>
-</div></section>
-
+${M.depoimentos.length?`<section class="depo-faixa" id="avaliacoes"><div class="w">
+  <div class="sec-t revela"><div><h2>Quem já sentiu</h2></div></div>
+  <div class="depo revela">${M.depoimentos.map(d=>`<figure><blockquote>${d.texto}</blockquote><figcaption>${d.nome}</figcaption></figure>`).join('')}</div>
+</div></section>`:''}
 
 <section class="sec"><div class="w sentir revela">
   <div class="arco"><img src="${p.amb}" alt="Ambiente com a linha ${l.nome}" loading="lazy"></div>
@@ -83,8 +78,8 @@ $('#pdp').innerHTML=`
     <details open><summary>Notas olfativas</summary><div>${l.familia}. ${l.notas}</div></details>
     <details><summary>Sobre o ${t.nome.toLowerCase()}</summary><div>${t.desc}</div></details>
     <details><summary>Como usar</summary><div><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">${t.uso.map(u=>`<li>${u}</li>`).join('')}</ul></div></details>
-    <details><summary>Composição e cuidados</summary><div>Essência importada da França, com 25% de concentração. Hipoalergênico. [Composição completa a confirmar com a cliente.]</div></details>
-    <details><summary>Entrega e trocas</summary><div>Enviamos para todo o Brasil. Frete grátis acima de R$ [valor]. [Prazo e regra de troca a confirmar com a cliente.]</div></details>
+    <details><summary>Composição e cuidados</summary><div>Essência importada da França, com 25% de concentração. Para saber a composição completa, fale com a nossa curadoria.</div></details>
+    <details><summary>Entrega e trocas</summary><div>Enviamos para todo o Brasil. Para trocas e devoluções, fale com a nossa curadoria pelo WhatsApp.</div></details>
   </div>
   <div class="completa revela" id="completa">
     <h3>Complete o ritual ${l.nome}</h3>
@@ -99,16 +94,16 @@ $('#pdp').innerHTML=`
   <div class="grade revela">${outros.slice(0,4).map(card).join('')}</div>
 </div></section>
 
-<div class="barra-fixa" id="bfixa" aria-hidden="true"><div class="w"><img src="${p.img}" alt=""><div class="bf-n"><b>${p.nome}</b><span class="small mute">${brl(p.preco)}</span></div><button class="btn btn-p" id="bf-add">Adicionar à sacola</button></div></div>`;
+<div class="barra-fixa" id="bfixa" aria-hidden="true"><div class="w"><img src="${p.img}" alt=""><div class="bf-n"><b>${p.nome}</b><span class="small mute">${brl(p.preco)}</span></div><button class="btn btn-p" id="bf-add">Adicionar</button></div></div>`;
 
 // galeria
 $$('.miniaturas button').forEach(b=>b.onclick=()=>{const f=$('#foto');f.style.opacity=0;setTimeout(()=>{f.src=fotos[b.dataset.f];f.style.opacity=1},200);$$('.miniaturas button').forEach(x=>x.setAttribute('aria-current',x===b));});
 // quantidade e compra
 let q=1;const qs=$('#q');$('#mais').onclick=()=>qs.textContent=++q;$('#menos').onclick=()=>qs.textContent=q=Math.max(1,q-1);
 $('#comprar').onclick=()=>adiciona(p.id,q);$('#bf-add').onclick=()=>adiciona(p.id,1);
-// CEP simulado
+// CEP: sem cálculo automático ainda; leva a pergunta pronta para o WhatsApp
 $('#cep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;};
-$('#fcep').onsubmit=e=>{e.preventDefault();const v=$('#cep').value.replace(/\D/g,'');$('#cepres').innerHTML=v.length<8?'Confira o CEP: são 8 números.':'<strong>PAC:</strong> chega em [X] dias úteis, R$ [valor]. <strong>SEDEX:</strong> chega em [X] dias úteis, R$ [valor]. <span class="mute">(simulação)</span>';};
+$('#fcep').onsubmit=e=>{e.preventDefault();const v=$('#cep').value.replace(/\D/g,'');$('#cepres').innerHTML=v.length<8?'Confira o CEP: são 8 números.':`Enviamos para todo o Brasil. <a href="${CFG.zap}?text=${encodeURIComponent('Oi! Qual o frete e o prazo de '+p.nome+' para o CEP '+$('#cep').value+'?')}" target="_blank" rel="noopener">Consulte frete e prazo pelo WhatsApp</a>.`;};
 // ritual
 const ritual=()=>{const sel=$$('#completa input:checked').map(i=>i.value);const tot=sel.reduce((s,x)=>s+prod(x).preco,0);$('#ctxt').textContent=sel.length?`${sel.length} ${sel.length>1?'itens':'item'}:`:'Escolha ao menos um';$('#ctot').textContent=sel.length?brl(tot):'';$('#cadd').disabled=!sel.length;return sel;};
 $('#completa').onchange=ritual;ritual();

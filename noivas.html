@@ -6,8 +6,18 @@
 <title>Noivas e madrinhas · Maria Clara Aromas</title>
 <meta name="description" content="Convites de madrinha, lembranças para convidados e o perfume do grande dia, montados com a curadoria da Maria Clara Aromas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Kalnia:wght@300..500&family=Libre+Baskerville:ital@0;1&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<!-- geo -->
+<link rel="canonical" href="https://mcaromas.vercel.app/noivas.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Maria Clara Aromas">
+<meta property="og:title" content="Noivas e madrinhas · Maria Clara Aromas">
+<meta property="og:description" content="Convites de madrinha, lembranças para convidados e o perfume do grande dia, montados com a curadoria da Maria Clara Aromas.">
+<meta property="og:url" content="https://mcaromas.vercel.app/noivas.html">
+<meta property="og:image" content="https://mcaromas.vercel.app/img/amb/noiva-veu.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mcaromas.vercel.app/#marca","name":"Maria Clara Aromas","url":"https://mcaromas.vercel.app/","logo":"https://mcaromas.vercel.app/img/amb/logo.webp","image":"https://mcaromas.vercel.app/img/amb/hero-girassois.webp","slogan":"Cuidar também é perfumar.","description":"Perfumaria autoral brasileira para casa: difusores, home sprays, sabonetes líquidos, águas perfumadas, velas, Box Flower e presentes feitos à mão, com essências importadas da França.","founder":{"@type":"Person","name":"Maria Clara"},"areaServed":{"@type":"Country","name":"Brasil"},"sameAs":["https://www.instagram.com/mariaclaraaromas/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+55 34 9695-9616","url":"https://wa.me/553496959616","availableLanguage":"pt-BR"}},{"@type":"Service","name":"Convites de madrinha, lembranças e aroma para casamentos","description":"Caixas de convite de madrinha, lembranças perfumadas para convidados e cúpulas de flores, feitas à mão com o aroma escolhido pelo casal.","provider":{"@id":"https://mcaromas.vercel.app/#marca"},"areaServed":"Brasil"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Com quanto tempo de antecedência devo pedir?","acceptedAnswer":{"@type":"Answer","text":"Quanto antes, melhor: cada peça é feita à mão. Conte a data do casamento e a gente confirma o prazo pelo WhatsApp."}},{"@type":"Question","name":"Existe quantidade mínima?","acceptedAnswer":{"@type":"Answer","text":"Depende da peça. Conte quantas madrinhas e convidados vocês terão e a gente te orienta."}},{"@type":"Question","name":"O que posso personalizar?","acceptedAnswer":{"@type":"Answer","text":"O aroma, as cores das fitas e flores, o cartão com o pedido e a caixa."}},{"@type":"Question","name":"Vocês entregam em outras cidades?","acceptedAnswer":{"@type":"Answer","text":"Sim, enviamos para todo o Brasil."}}]}]}</script>
+<!-- /geo -->
 </head>
 <body data-pag="noivas">
 <div id="topo"></div>
@@ -67,22 +77,22 @@
     <p class="lead">Com essas informações a curadoria já chega na conversa com ideias para vocês.</p>
     <span class="assin" style="font-size:40px">Com carinho, Maria Clara Aromas</span>
   </div>
-  <form class="form-n ns-lenco nv-form" onsubmit="event.preventDefault();MC.aviso('Recebido! (simulação: nada foi enviado)');this.reset()">
-    <label class="inteiro">Seu nome<input class="campo" required placeholder="Nome da noiva" autocomplete="name"></label>
-    <label>Data do casamento<input class="campo" type="date"></label>
-    <label>Nº de madrinhas<input class="campo" inputmode="numeric" placeholder="Ex.: 8"></label>
-    <label class="inteiro">O que vocês imaginam?<textarea class="campo" rows="3" placeholder="Ex.: tons de rosa, flores do campo, convite com vela"></textarea></label>
+  <form class="form-n ns-lenco nv-form" id="nv-form">
+    <label class="inteiro">Seu nome<input class="campo" required placeholder="Nome da noiva" autocomplete="name" name="nome"></label>
+    <label>Data do casamento<input class="campo" type="date" name="data"></label>
+    <label>Nº de madrinhas<input class="campo" inputmode="numeric" placeholder="Ex.: 8" name="madrinhas"></label>
+    <label class="inteiro">O que vocês imaginam?<textarea class="campo" rows="3" name="ideia" placeholder="Ex.: tons de rosa, flores do campo, convite com vela"></textarea></label>
     <button class="btn btn-verde inteiro">Continuar no WhatsApp</button>
-    <p class="small mute inteiro" style="text-align:center;margin-top:-4px">A gente responde em até [prazo]. Nenhum dado é enviado neste protótipo.</p>
+    <p class="small mute inteiro" style="text-align:center;margin-top:-4px">Abre o seu WhatsApp com a mensagem pronta. Você revisa antes de enviar.</p>
   </form>
 </div></section>
 
 <section class="sec nv-duvidas"><div class="w">
   <div class="sec-t revela"><h2>Dúvidas das noivas</h2></div>
   <div class="faq revela">
-    <details><summary>Com quanto tempo de antecedência devo pedir?</summary><div>[Prazo mínimo de produção a confirmar com a cliente, por exemplo 4 semanas antes da data.]</div></details>
-    <details><summary>Existe quantidade mínima?</summary><div>[Quantidade mínima a confirmar com a cliente.]</div></details>
-    <details><summary>O que posso personalizar?</summary><div>O aroma, as cores das fitas e flores, o cartão com o pedido e a caixa. [Confirmar a lista com a cliente.]</div></details>
+    <details><summary>Com quanto tempo de antecedência devo pedir?</summary><div>Quanto antes, melhor: cada peça é feita à mão. Conte a data do casamento e a gente confirma o prazo pelo WhatsApp.</div></details>
+    <details><summary>Existe quantidade mínima?</summary><div>Depende da peça. Conte quantas madrinhas e convidados vocês terão e a gente te orienta.</div></details>
+    <details><summary>O que posso personalizar?</summary><div>O aroma, as cores das fitas e flores, o cartão com o pedido e a caixa.</div></details>
     <details><summary>Vocês entregam em outras cidades?</summary><div>Sim, enviamos para todo o Brasil.</div></details>
   </div>
 </div></section>
@@ -90,5 +100,10 @@
 <div id="rodape"></div>
 <script src="assets/dados.js"></script>
 <script src="assets/site.js"></script>
+<script>
+document.getElementById('nv-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=k=>(f.get(k)||'').trim(),d=v('data').split('-').reverse().join('/');
+  const t=['Oi! Quero conversar sobre o meu casamento.',v('nome')&&'Nome: '+v('nome'),d&&'Data: '+d,v('madrinhas')&&'Madrinhas: '+v('madrinhas'),v('ideia')&&'O que imagino: '+v('ideia')].filter(Boolean).join('\n');
+  window.open(MC.CFG.zap+'?text='+encodeURIComponent(t),'_blank','noopener');});
+</script>
 </body>
 </html>

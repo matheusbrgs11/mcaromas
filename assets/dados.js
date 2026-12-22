@@ -1,5 +1,6 @@
 /* gerado a partir do modelo de dados do site do Matheus (assets/app.js): textos e preços */
 window.MCA={
+"depoimentos": [],
 "linhas": [
 {
 "slug": "girassois",

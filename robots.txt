@@ -1,0 +1,21 @@
+# Buscadores e IAs são bem-vindos. Resumo da marca para IAs: https://mcaromas.vercel.app/llms.txt
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /pedido.html
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /checkout.html
+Disallow: /pedido.html
+
+Sitemap: https://mcaromas.vercel.app/sitemap.xml
