@@ -1443,3 +1443,55 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(.12) saturate(1) brightness(.93) contrast(.98)}
 /* Instagram: são fotos, então sai o ícone de vídeo. Volta (tirar esta linha) quando a cliente mandar os vídeos */
 .reels a::after{display:none}
+
+/* ===== 24/12: barra lateral (referência: Spoiler; molduras em arco, redondas em cima e retas embaixo) ===== */
+.topo-e{display:flex;align-items:center;gap:22px;min-width:0}
+.topo .menu{gap:20px;white-space:nowrap}
+.topo .menu a[href="historia.html"]{display:none}
+@media (max-width:1280px){.topo .menu{display:none}}
+.abre-bl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0;border:0;background:none;color:var(--tinta);font-weight:600;font-size:16px;cursor:pointer}
+.abre-bl svg{width:26px;height:26px}
+.bl{position:fixed;z-index:61;top:12px;bottom:12px;left:12px;width:min(480px,calc(100% - 24px));display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:var(--papel);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.bl.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.bl a{color:var(--tinta);text-decoration:none}
+.bl-topo{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 10px}
+.bl-topo img{height:54px;width:auto}
+.bl-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 20px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:var(--linha) transparent}
+.bl-corpo>*{flex:none}
+.bl-linhas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px}
+.bl-linhas a{font-size:14px;line-height:1.25;text-align:center}
+.bl-linhas img,.bl-quiz span{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 3px 3px;margin-bottom:7px;transition:filter .3s}
+.bl-linhas a:hover img{filter:brightness(1.1)}
+.bl-linhas a:hover{text-decoration:underline;text-underline-offset:3px}
+.bl-quiz span{display:flex;align-items:center;justify-content:center;background:var(--mel);font:340 34px/1 var(--display)}
+.bl-faixa{display:flex;height:122px;border-radius:14px;overflow:hidden;background:var(--mel)}
+.bl-faixa>span{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding-left:20px}
+.bl-faixa b{font:340 23px/1.15 var(--display)}
+.bl-faixa i{font-style:normal;font-weight:600;font-size:14px;background:var(--cafe);color:#FFF8EA;border-radius:99px;padding:6px 16px}
+.bl-faixa img{width:50%;height:100%;object-fit:cover;object-position:50% 88%}
+.bl-caixa{background:var(--areia);border-radius:14px;padding:16px}
+.bl-caixa h2{font-size:20px;margin-bottom:12px}
+.bl-caixa nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bl-caixa nav a{font-size:14px;line-height:1.25;text-align:center}
+.bl-caixa nav img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;border-radius:8px;margin-bottom:7px;transition:box-shadow .3s}
+.bl-caixa nav a:hover img{box-shadow:0 0 0 2px var(--mel)}
+.bl .bl-tudo{display:block;margin-top:14px;text-align:right;font-weight:600;font-size:15px;color:var(--cafe)}
+.bl-tudo::after{content:" →"}
+.bl-cartoes{display:grid;gap:8px}
+.bl-cartoes a{display:flex;height:96px;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.35}
+.bl-cartoes a>span{flex:1;align-self:center;padding-left:20px}
+.bl-cartoes b{display:block;font:340 21px/1.25 var(--display)}
+.bl-cartoes img{width:34%;height:100%;object-fit:cover;transition:width .4s var(--ease)}
+.bl-cartoes a:hover img{width:38%}
+.bl .bl-a{background:var(--cafe);color:#FFF8EA}.bl .bl-b{background:var(--musgo-esc);color:#FFF8EA}.bl-c{background:#F1D9C6}.bl-d{background:var(--salvia)}
+.bl .bl-zap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-weight:600;font-size:16px}
+.bl-zap svg{width:22px;color:var(--musgo)}
+@media (max-width:860px){
+  .abre-bl span{display:none}.abre-bl{width:46px;justify-content:center}
+  .bl{top:8px;bottom:8px;left:8px;width:calc(100% - 44px)}
+  .bl-topo{padding:12px 16px 8px}.bl-corpo{padding:6px 16px 16px}
+  .bl-linhas{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .bl-linhas a{flex:0 0 78px}
+  .bl-caixa nav{display:flex;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+  .bl-caixa nav a{flex:0 0 82px}
+}
