@@ -50,16 +50,21 @@ if(topo){topo.outerHTML=`
 <div class="bl" id="painel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="bl-topo"><a href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="" width="103" height="64"></a><button class="ic" id="fecha-menu" aria-label="Fechar menu">${IC.x}</button></div>
   <div class="bl-tela" data-tela="inicio">
-    <nav class="bl-lista" aria-label="Seções"><button data-abre="linhas">Linhas</button><button data-abre="produtos">Produtos</button><a href="presente.html">Presentes</a><a href="noivas.html">Noivas e madrinhas</a><a href="box-flower.html">Box Flower</a><a href="historia.html">Nossa história</a></nav>
-    <a class="bl-foto" href="cantinho.html"><img src="img/amb/linha-girassois.webp" alt=""><span>Monte seu cantinho</span></a>
+    <nav class="bl-quatro" aria-label="Linhas em destaque">${[['girassois','Girassóis','#F6E3AE'],['elegance','Elegance','#DEDFCF'],['cheiro-de-maria','Cheiro de Maria','#F1D9C6'],['lavanda','Lavanda','#E3DAE6']].map(l=>`<a href="loja.html?a=${l[0]}"><span style="background:${l[2]}"><img src="img/produtos/difusor-${l[0]}.webp" alt=""></span>${l[1]}</a>`).join('')}</nav>
+    <button class="bl-tudo" data-abre="linhas">Ver as 9 linhas</button>
+    <a class="bl-faixa" href="cantinho.html"><span class="bl-txt"><b>Monte seu cantinho</b><i>Começar</i></span><span class="bl-fila">${['spray-girassois','sabonete-elegance','vela-elegance','spray-elegance'].map(f=>`<img src="img/produtos/${f}.webp" alt="">`).join('')}</span></a>
+    <section class="bl-caixa"><h2>Produtos</h2>
+      <nav aria-label="Produtos">${[['difusor','Difusor'],['spray','Home spray'],['sabonete','Sabonete'],['vela','Vela']].map(t=>`<a href="loja.html?t=${t[0]}"><span><img src="img/produtos/${t[0]}-elegance.webp" alt=""></span>${t[1]}</a>`).join('')}</nav>
+      <a class="bl-tudo" href="loja.html">Ver todos os produtos</a></section>
+    <nav class="bl-cartoes" aria-label="Seções">${[
+      ['presente.html','Presentes','Prontos para emocionar','cafe','caixa-livro'],
+      ['noivas.html','Noivas e madrinhas','Convites e lembranças','rosa','noiva-veu-cel'],
+      ['box-flower.html','Box Flower','Flores que ficam','linho','box-sala'],
+      ['historia.html','Nossa história','Conheça a Maria Clara','salvia','atelie']].map(c=>`<a href="${c[0]}" class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/amb/${c[4]}.webp" alt=""></span></a>`).join('')}</nav>
   </div>
   <div class="bl-tela" data-tela="linhas" hidden>
     <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Linhas</h2>
     <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
-  </div>
-  <div class="bl-tela" data-tela="produtos" hidden>
-    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Produtos</h2>
-    <nav class="bl-lista" aria-label="Produtos">${Object.entries(M.tipos).map(([k,t])=>`<a href="loja.html?t=${k}">${t.plural}</a>`).join('')}<a href="loja.html">Ver todos</a></nav>
   </div>
 </div>`;}
 
@@ -108,7 +113,7 @@ function desenha(){
   $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete confirmado pelo WhatsApp.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix ou cartão</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
 }
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
-/* a barra mostra uma tela por vez: seções, linhas ou produtos */
+/* a barra tem duas telas: o início e as 9 linhas */
 const telaMenu=n=>$$('.bl-tela').forEach(t=>t.hidden=t.dataset.tela!==n);
 function abreMenu(){const p=$('#painel');telaMenu('inicio');p.classList.add('on');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');$('#veu').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-menu').focus({preventScroll:true}),300);}
 function fecha(){const pn=$('#painel');if(pn&&pn.classList.contains('on')){pn.setAttribute('aria-hidden','true');$('#abre-menu').setAttribute('aria-expanded','false');$('#abre-menu').focus();}$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
