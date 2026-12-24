@@ -50,21 +50,21 @@ if(topo){topo.outerHTML=`
 <div class="bl" id="painel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="bl-topo"><a href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="" width="103" height="64"></a><button class="ic" id="fecha-menu" aria-label="Fechar menu">${IC.x}</button></div>
   <div class="bl-tela" data-tela="inicio">
-    <nav class="bl-quatro" aria-label="Linhas em destaque">${[['girassois','Girassóis','#F6E3AE'],['elegance','Elegance','#DEDFCF'],['cheiro-de-maria','Cheiro de Maria','#F1D9C6'],['lavanda','Lavanda','#E3DAE6']].map(l=>`<a href="loja.html?a=${l[0]}"><span style="background:${l[2]}"><img src="img/produtos/difusor-${l[0]}.webp" alt=""></span>${l[1]}</a>`).join('')}</nav>
-    <button class="bl-tudo" data-abre="linhas">Ver as 9 linhas</button>
-    <a class="bl-faixa" href="cantinho.html"><span class="bl-txt"><b>Monte seu cantinho</b><i>Começar</i></span><span class="bl-fila">${['spray-girassois','sabonete-elegance','vela-elegance','spray-elegance'].map(f=>`<img src="img/produtos/${f}.webp" alt="">`).join('')}</span></a>
-    <section class="bl-caixa"><h2>Produtos</h2>
-      <nav aria-label="Produtos">${[['difusor','Difusor'],['spray','Home spray'],['sabonete','Sabonete'],['vela','Vela']].map(t=>`<a href="loja.html?t=${t[0]}"><span><img src="img/produtos/${t[0]}-elegance.webp" alt=""></span>${t[1]}</a>`).join('')}</nav>
-      <a class="bl-tudo" href="loja.html">Ver todos os produtos</a></section>
+    <nav class="bl-quatro" aria-label="Produtos">${[['difusor','Difusores','difusor-alecrim-e-cha-branco','#DEDFCF','#8E9A6B'],['spray','Home sprays','spray-girassois','#F8E7B5','#E0B440'],['sabonete','Sabonetes','sabonete-cheiro-de-maria','#F1D9C6','#C98B72'],['vela','Velas','vela-lavanda','#E3DAE6','#A48FB0']].map(t=>`<a href="loja.html?t=${t[0]}"><span style="--f:${t[3]};--b:${t[4]}"><img src="img/produtos/${t[2]}.webp" alt=""></span>${t[1]}</a>`).join('')}</nav>
+    <a class="bl-faixa" href="cantinho.html"><span class="bl-txt"><b>Monte seu cantinho</b><i>Começar</i></span><span class="bl-fila">${['spray-girassois','spray-elegance','spray-alecrim-e-cha-branco','spray-lavanda','spray-bamboo'].map(f=>`<img src="img/produtos/${f}.webp" alt="">`).join('')}</span></a>
+    <section class="bl-caixa"><h2>Aromas</h2>
+      <nav aria-label="Aromas em destaque">${[['girassois','Girassóis'],['elegance','Elegance'],['cheiro-de-maria','Cheiro de Maria'],['lavanda','Lavanda']].map(l=>`<a href="loja.html?a=${l[0]}"><span><img src="img/produtos/difusor-${l[0]}.webp" alt=""></span>${l[1]}</a>`).join('')}</nav>
+      <button class="bl-tudo" data-abre="linhas">Ver os 9 aromas</button></section>
     <nav class="bl-cartoes" aria-label="Seções">${[
-      ['presente.html','Presentes','Prontos para emocionar','cafe','caixa-livro'],
-      ['noivas.html','Noivas e madrinhas','Convites e lembranças','rosa','noiva-veu-cel'],
-      ['box-flower.html','Box Flower','Flores que ficam','linho','box-sala'],
+      ['presente.html','Presentes','Prontos para emocionar','noite','caixa-livro'],
+      ['noivas.html','Noivas e madrinhas','Convites e lembranças','cafe','noiva-veu-cel'],
+      ['box-flower.html','Box Flower','Flores que ficam','rosa','box-sala'],
       ['historia.html','Nossa história','Conheça a Maria Clara','salvia','atelie']].map(c=>`<a href="${c[0]}" class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/amb/${c[4]}.webp" alt=""></span></a>`).join('')}</nav>
   </div>
   <div class="bl-tela" data-tela="linhas" hidden>
-    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Linhas</h2>
+    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Aromas</h2>
     <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
+    <a class="bl-tudo" href="loja.html">Ver todos os produtos</a>
   </div>
 </div>`;}
 
