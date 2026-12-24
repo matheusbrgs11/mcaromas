@@ -30,12 +30,16 @@ const IC={
 const pag=document.body.dataset.pag||'';
 const nav=[['loja.html','Aromas','loja'],['presente.html','Presentes','presente'],['noivas.html','Noivas e madrinhas','noivas'],['historia.html','Nossa história','hist']];
 
+/* linhas da barra lateral. As três últimas ainda não têm produto no site: abrem o WhatsApp com a pergunta pronta */
+const LINHAS9=[...M.linhas.map(l=>({nome:l.nome,foto:l.slug==='bamboo'?'linha-flat':l.amb,url:`loja.html?a=${l.slug}`})),
+  ...[['Paixão em Chamas','box-rosas'],['Raízes','familia'],['Xodózinho','bebe']].map(l=>({nome:l[0],foto:l[1],zap:true,url:CFG.zap+'?text='+encodeURIComponent(`Oi! Quero saber mais sobre a linha ${l[0]}.`)}))];
+
 /* topo */
 const topo=$('#topo');
 if(topo){topo.outerHTML=`
 <header class="topo" id="cab"><div class="w">
-  <nav class="menu" aria-label="Principal">${nav.map(n=>`<a href="${n[0]}"${pag===n[2]?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav>
-  <button class="ic so-cel" id="abre-menu" aria-label="Abrir menu">${IC.menu}</button>
+  <div class="topo-e"><button class="abre-bl" id="abre-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="painel">${IC.menu}<span>Menu</span></button>
+  <nav class="menu" aria-label="Principal">${nav.map(n=>`<a href="${n[0]}"${pag===n[2]?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav></div>
   <a class="logo" href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="Maria Clara Aromas" width="103" height="64"></a>
   <div class="acoes">
     <a class="btn btn-mel btn-m so-pc" href="quiz.html">Encontre seu aroma</a>
@@ -43,11 +47,25 @@ if(topo){topo.outerHTML=`
     <button class="ic" id="abre-sacola" aria-label="Abrir sacola">${IC.sacola}<span class="qtd" id="qtd"></span></button>
   </div>
 </div></header>
-<div class="painel" id="painel" role="dialog" aria-label="Menu" aria-hidden="true">
-  <div style="display:flex;justify-content:space-between;align-items:center"><img src="img/amb/logo.webp" alt="" style="height:46px"><button class="ic" id="fecha-menu" aria-label="Fechar menu" style="background:var(--linho)">${IC.x}</button></div>
-  <nav>${nav.map(n=>`<a href="${n[0]}">${n[1]}</a>`).join('')}<a href="cantinho.html">Monte seu cantinho</a></nav>
-  <a class="btn btn-mel btn-full" href="quiz.html" style="margin-top:16px">Encontre seu aroma</a>
-  <a class="btn btn-verde btn-full" href="${CFG.zap}" target="_blank" rel="noopener">Falar com a curadoria</a>
+<div class="bl" id="painel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="bl-topo"><a href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="" width="103" height="64"></a><button class="ic" id="fecha-menu" aria-label="Fechar menu">${IC.x}</button></div>
+  <div class="bl-tela" data-tela="inicio">
+    <nav class="bl-quatro" aria-label="Produtos">${[['difusor','Difusores','difusor-alecrim-e-cha-branco','#DEDFCF','#8E9A6B'],['spray','Home sprays','spray-girassois','#F8E7B5','#E0B440'],['sabonete','Sabonetes','sabonete-cheiro-de-maria','#F1D9C6','#C98B72'],['vela','Velas','vela-lavanda','#E3DAE6','#A48FB0']].map(t=>`<a href="loja.html?t=${t[0]}"><span style="--f:${t[3]};--b:${t[4]}"><img src="img/produtos/${t[2]}.webp" alt=""></span>${t[1]}</a>`).join('')}</nav>
+    <a class="bl-faixa" href="cantinho.html"><span class="bl-txt"><b>Monte seu cantinho</b><i>Começar</i></span><span class="bl-fila">${['spray-girassois','spray-elegance','spray-alecrim-e-cha-branco','spray-lavanda','spray-bamboo'].map(f=>`<img src="img/produtos/${f}.webp" alt="">`).join('')}</span></a>
+    <section class="bl-caixa"><h2>Aromas</h2>
+      <nav aria-label="Aromas em destaque">${[['girassois','Girassóis'],['elegance','Elegance'],['cheiro-de-maria','Cheiro de Maria'],['lavanda','Lavanda']].map(l=>`<a href="loja.html?a=${l[0]}"><span><img src="img/produtos/difusor-${l[0]}.webp" alt=""></span>${l[1]}</a>`).join('')}</nav>
+      <button class="bl-tudo" data-abre="linhas">Ver os 9 aromas</button></section>
+    <nav class="bl-cartoes" aria-label="Seções">${[
+      ['presente.html','Presentes','Prontos para emocionar','noite','caixa-livro'],
+      ['noivas.html','Noivas e madrinhas','Convites e lembranças','cafe','noiva-veu-cel'],
+      ['box-flower.html','Box Flower','Flores que ficam','rosa','box-sala'],
+      ['historia.html','Nossa história','Conheça a Maria Clara','salvia','atelie']].map(c=>`<a href="${c[0]}" class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/amb/${c[4]}.webp" alt=""></span></a>`).join('')}</nav>
+  </div>
+  <div class="bl-tela" data-tela="linhas" hidden>
+    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Aromas</h2>
+    <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
+    <a class="bl-tudo" href="loja.html">Ver todos os produtos</a>
+  </div>
 </div>`;}
 
 /* rodapé */
@@ -95,7 +113,10 @@ function desenha(){
   $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete confirmado pelo WhatsApp.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix ou cartão</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
 }
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
-function fecha(){$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
+/* a barra tem duas telas: o início e as 9 linhas */
+const telaMenu=n=>$$('.bl-tela').forEach(t=>t.hidden=t.dataset.tela!==n);
+function abreMenu(){const p=$('#painel');telaMenu('inicio');p.classList.add('on');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');$('#veu').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-menu').focus({preventScroll:true}),300);}
+function fecha(){const pn=$('#painel');if(pn&&pn.classList.contains('on')){pn.setAttribute('aria-hidden','true');$('#abre-menu').setAttribute('aria-expanded','false');$('#abre-menu').focus();}$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
 function adiciona(id,q=1,abrir=true){const s=S.get();const i=s.itens.find(x=>x.id===id);i?i.q+=q:s.itens.push({id,q});removido=null;S.set(s);
   const b=$('#qtd');if(b){b.classList.add('pulo');setTimeout(()=>b.classList.remove('pulo'),300);}
   if(abrir)abre();}
@@ -104,7 +125,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.id==='abre-sacola'){abre();}
   else if(t.id==='fecha-sacola'||t.id==='continua'||t.id==='fecha-menu'){fecha();}
-  else if(t.id==='abre-menu'){$('#painel').classList.add('on');$('#veu').classList.add('on');}
+  else if(t.id==='abre-menu'){abreMenu();}
+  else if(t.dataset.abre){const de=t.closest('.bl-tela').dataset.tela,n=t.dataset.abre;telaMenu(n);$(n==='inicio'?`[data-tela="inicio"] [data-abre="${de}"]`:`[data-tela="${n}"] .bl-volta`).focus();}
   else if(t.dataset.add){e.preventDefault();adiciona(t.dataset.add);}
   else if(t.dataset.mais||t.dataset.menos){const s=S.get(),id=t.dataset.mais||t.dataset.menos,i=s.itens.find(x=>x.id===id);i.q+=t.dataset.mais?1:-1;if(i.q<1){removido={...i,q:1,pos:s.itens.indexOf(i)};s.itens=s.itens.filter(x=>x!==i);}S.set(s);}
   else if(t.dataset.tira){const s=S.get(),i=s.itens.find(x=>x.id===t.dataset.tira);removido={...i,pos:s.itens.indexOf(i)};s.itens=s.itens.filter(x=>x!==i);S.set(s);}
@@ -113,7 +135,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='presente'){const s=S.get();s.presente=e.target.checked;S.set(s);}});
 document.addEventListener('input',e=>{if(e.target.id==='msg'){const s=S.get();s.msg=e.target.value;localStorage.setItem('mca-sacola',JSON.stringify(s));}});
 $('#veu').addEventListener('click',fecha);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();
+  /* com o menu aberto, o Tab não sai dele */
+  const pn=$('#painel');if(e.key==='Tab'&&pn&&pn.classList.contains('on')){const f=$$('a,button',pn).filter(x=>x.offsetParent),u=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();f[0].focus();}}});
 desenha();
 
 /* topo com linha ao rolar; revelar ao entrar */
