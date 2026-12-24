@@ -49,12 +49,17 @@ if(topo){topo.outerHTML=`
 </div></header>
 <div class="bl" id="painel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="bl-topo"><a href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="" width="103" height="64"></a><button class="ic" id="fecha-menu" aria-label="Fechar menu">${IC.x}</button></div>
-  <div class="bl-corpo">
-    <nav class="bl-linhas" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}<a href="quiz.html" class="bl-quiz"><span aria-hidden="true">?</span>Descubra a sua</a></nav>
-    <a class="bl-faixa" href="cantinho.html"><span><b>Monte seu cantinho</b><i>Começar</i></span><img src="img/amb/linha-girassois.webp" alt=""></a>
-    <section class="bl-caixa"><h2>Produtos</h2><nav aria-label="Produtos">${[['difusor','Difusor','difusor-girassois'],['spray','Home spray','spray-lavanda'],['agua','Água perfumada','agua-cheiro-de-maria'],['vela','Vela','vela-elegance'],['sabonete','Sabonete','sabonete-bamboo']].map(t=>`<a href="loja.html?t=${t[0]}"><img src="img/produtos/${t[2]}.webp" alt="">${t[1]}</a>`).join('')}</nav><a class="bl-tudo" href="loja.html">Ver todos os produtos</a></section>
-    <nav class="bl-cartoes" aria-label="Mais da Maria Clara Aromas">${[['presente.html','Presentes','Prontos para emocionar','kit-presente','a','50% 78%'],['noivas.html','Noivas e madrinhas','Convites e lembranças','cupula','b','50% 50%'],['box-flower.html','Box Flower','Flores que ficam','box-perolas','c','40% 40%'],['historia.html','Nossa história','Conheça a Maria Clara','fundadora','d','50% 20%']].map(c=>`<a class="bl-${c[4]}" href="${c[0]}"><span><b>${c[1]}</b>${c[2]}</span><img src="img/amb/${c[3]}.webp" alt="" style="object-position:${c[5]}"></a>`).join('')}</nav>
-    <a class="bl-zap" href="${CFG.zap}" target="_blank" rel="noopener">${IC.zap}Fale com a curadoria</a>
+  <div class="bl-tela" data-tela="inicio">
+    <nav class="bl-lista" aria-label="Seções"><button data-abre="linhas">Linhas</button><button data-abre="produtos">Produtos</button><a href="presente.html">Presentes</a><a href="noivas.html">Noivas e madrinhas</a><a href="box-flower.html">Box Flower</a><a href="historia.html">Nossa história</a></nav>
+    <a class="bl-foto" href="cantinho.html"><img src="img/amb/linha-girassois.webp" alt=""><span>Monte seu cantinho</span></a>
+  </div>
+  <div class="bl-tela" data-tela="linhas" hidden>
+    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Linhas</h2>
+    <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
+  </div>
+  <div class="bl-tela" data-tela="produtos" hidden>
+    <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Produtos</h2>
+    <nav class="bl-lista" aria-label="Produtos">${Object.entries(M.tipos).map(([k,t])=>`<a href="loja.html?t=${k}">${t.plural}</a>`).join('')}<a href="loja.html">Ver todos</a></nav>
   </div>
 </div>`;}
 
@@ -103,7 +108,9 @@ function desenha(){
   $('#g-pe').innerHTML=n?`<div class="sub"><span>Subtotal</span><b>${brl(tot)}</b></div><p class="small mute" style="margin-top:-6px">No Pix ou no cartão${CFG.parcelas?` em até ${CFG.parcelas} sem juros`:''}. Frete confirmado pelo WhatsApp.</p><a class="btn btn-p btn-full" href="checkout.html">Finalizar compra</a><div class="selos"><span>Compra segura</span><span>Pix ou cartão</span><button class="link small" id="continua" style="color:var(--tinta2)">Continuar comprando</button></div>`:'';
 }
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
-function abreMenu(){const p=$('#painel');p.classList.add('on');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');$('#veu').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-menu').focus({preventScroll:true}),300);}
+/* a barra mostra uma tela por vez: seções, linhas ou produtos */
+const telaMenu=n=>$$('.bl-tela').forEach(t=>t.hidden=t.dataset.tela!==n);
+function abreMenu(){const p=$('#painel');telaMenu('inicio');p.classList.add('on');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');$('#veu').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-menu').focus({preventScroll:true}),300);}
 function fecha(){const pn=$('#painel');if(pn&&pn.classList.contains('on')){pn.setAttribute('aria-hidden','true');$('#abre-menu').setAttribute('aria-expanded','false');$('#abre-menu').focus();}$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
 function adiciona(id,q=1,abrir=true){const s=S.get();const i=s.itens.find(x=>x.id===id);i?i.q+=q:s.itens.push({id,q});removido=null;S.set(s);
   const b=$('#qtd');if(b){b.classList.add('pulo');setTimeout(()=>b.classList.remove('pulo'),300);}
@@ -114,6 +121,7 @@ document.addEventListener('click',e=>{
   if(t.id==='abre-sacola'){abre();}
   else if(t.id==='fecha-sacola'||t.id==='continua'||t.id==='fecha-menu'){fecha();}
   else if(t.id==='abre-menu'){abreMenu();}
+  else if(t.dataset.abre){const de=t.closest('.bl-tela').dataset.tela,n=t.dataset.abre;telaMenu(n);$(n==='inicio'?`[data-tela="inicio"] [data-abre="${de}"]`:`[data-tela="${n}"] .bl-volta`).focus();}
   else if(t.dataset.add){e.preventDefault();adiciona(t.dataset.add);}
   else if(t.dataset.mais||t.dataset.menos){const s=S.get(),id=t.dataset.mais||t.dataset.menos,i=s.itens.find(x=>x.id===id);i.q+=t.dataset.mais?1:-1;if(i.q<1){removido={...i,q:1,pos:s.itens.indexOf(i)};s.itens=s.itens.filter(x=>x!==i);}S.set(s);}
   else if(t.dataset.tira){const s=S.get(),i=s.itens.find(x=>x.id===t.dataset.tira);removido={...i,pos:s.itens.indexOf(i)};s.itens=s.itens.filter(x=>x!==i);S.set(s);}
@@ -124,7 +132,7 @@ document.addEventListener('input',e=>{if(e.target.id==='msg'){const s=S.get();s.
 $('#veu').addEventListener('click',fecha);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();
   /* com o menu aberto, o Tab não sai dele */
-  const pn=$('#painel');if(e.key==='Tab'&&pn&&pn.classList.contains('on')){const f=$$('a,button',pn),u=f[f.length-1];
+  const pn=$('#painel');if(e.key==='Tab'&&pn&&pn.classList.contains('on')){const f=$$('a,button',pn).filter(x=>x.offsetParent),u=f[f.length-1];
     if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();f[0].focus();}}});
 desenha();
 
