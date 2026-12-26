@@ -58,8 +58,8 @@ if(topo){topo.outerHTML=`
       [zapDe('as cúpulas de flores'),'Cúpulas de flores','Rosas sob o vidro','lilas','cupulas'],
       ['box-flower.html','Box Flower','Flores que ficam','rosa','box-sala'],
       ['presente.html','Presentes','Prontos para emocionar','manteiga','caixa-livro'],
-      ['noivas.html','Noivas e madrinhas','Convites e lembranças','petala','noiva-veu-cel'],
       [zapDe('as bandejas'),'Bandejas','Para o lavabo e a sala','kraft','lavabo-lavanda'],
+      ['noivas.html','Noivas e madrinhas','Convites e lembranças','petala','noiva-veu-cel'],
       ['historia.html','Nossa história','Conheça a Maria Clara','salvia','fundadora']].map(c=>{const t=c[0]?['a',`href="${c[0]}"${c[0].startsWith('http')?' target="_blank" rel="noopener"':''}`]:['button','data-abre="linhas"'];
       return `<${t[0]} ${t[1]} class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/menu/c-${c[4]}.webp" alt=""></span></${t[0]}>`;}).join('')}</nav>
   </div>
@@ -246,6 +246,11 @@ if(hs){const cenas=[...hs.querySelectorAll('.h-cena')],pts=[...hs.querySelectorA
   pts.forEach((b,k)=>b.addEventListener('click',()=>vai(k)));
   document.addEventListener('visibilitychange',()=>{const v=cenas[at].querySelector('video');if(v)document.hidden?v.pause():v.play().catch(()=>{});});
   vai(0);}
+
+/* quiz da inicial: os arcos que abrem. Um fica sempre aberto */
+$$('.qa-abre').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('.qa-arco');
+  $$('.qa-arco').forEach(x=>{x.classList.toggle('on',x===a);$('.qa-abre',x).setAttribute('aria-expanded',x===a);});
+  $('.qa-txt a',a).focus({preventScroll:true});}));
 
 /* card de produto (o mesmo em todo o site) */
 function card(id){const p=prod(id);return `<article class="card" data-linha="${p.linha}" data-tipo="${p.tipo}">
