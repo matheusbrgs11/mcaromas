@@ -49,7 +49,7 @@ if(topo){topo.outerHTML=`
     <button class="ic" id="abre-sacola" aria-label="Abrir sacola">${IC.sacola}<span class="qtd" id="qtd"></span></button>
   </div>
 </div></header>
-<div class="bl" id="painel" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+<div class="bl" id="painel" tabindex="-1" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="bl-topo"><a href="index.html" aria-label="Maria Clara Aromas, início"><img src="img/amb/logo.webp" alt="" width="103" height="64"></a><button class="ic" id="fecha-menu" aria-label="Fechar menu">${IC.x}</button></div>
   <div class="bl-tela" data-tela="inicio">
     <nav class="bl-cartoes" aria-label="Seções">${[
@@ -61,11 +61,11 @@ if(topo){topo.outerHTML=`
       ['noivas.html','Noivas e madrinhas','Convites e lembranças','petala','noiva-veu-cel'],
       [zapDe('as bandejas'),'Bandejas','Para o lavabo e a sala','kraft','lavabo-lavanda'],
       ['historia.html','Nossa história','Conheça a Maria Clara','salvia','fundadora']].map(c=>{const t=c[0]?['a',`href="${c[0]}"${c[0].startsWith('http')?' target="_blank" rel="noopener"':''}`]:['button','data-abre="linhas"'];
-      return `<${t[0]} ${t[1]} class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/amb/${c[4]}.webp" alt=""></span></${t[0]}>`;}).join('')}</nav>
+      return `<${t[0]} ${t[1]} class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/menu/c-${c[4]}.webp" alt=""></span></${t[0]}>`;}).join('')}</nav>
   </div>
   <div class="bl-tela" data-tela="linhas" hidden>
     <button class="bl-volta" data-abre="inicio">Voltar</button><h2>Aromas</h2>
-    <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/amb/${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
+    <nav class="bl-arcos" aria-label="Linhas">${LINHAS9.map(l=>`<a href="${l.url}"${l.zap?' target="_blank" rel="noopener"':''}><img src="img/menu/l-${l.foto}.webp" alt="">${l.nome}</a>`).join('')}</nav>
     <a class="bl-tudo" href="loja.html">Ver todos os produtos</a>
   </div>
 </div>`;}
@@ -117,8 +117,35 @@ function desenha(){
 function abre(){$('#gaveta').classList.add('on');$('#veu').classList.add('on');$('#gaveta').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-sacola').focus(),300);}
 /* a barra tem duas telas: o início e as 9 linhas */
 const telaMenu=n=>$$('.bl-tela').forEach(t=>t.hidden=t.dataset.tela!==n);
-function abreMenu(){const p=$('#painel');telaMenu('inicio');p.classList.add('on');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');$('#veu').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#fecha-menu').focus({preventScroll:true}),300);}
-function fecha(){const pn=$('#painel');if(pn&&pn.classList.contains('on')){pn.setAttribute('aria-hidden','true');$('#abre-menu').setAttribute('aria-expanded','false');$('#abre-menu').focus();}$('#gaveta').classList.remove('on');$('#painel')&&$('#painel').classList.remove('on');$('#veu').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';removido=null;desenha();}
+/* enquanto a barra desliza (menos de meio segundo) o vídeo da abertura vira uma foto dele mesmo, já com a cor, a luz e o
+   grão do CSS (.h-cena video, .hero2::before e .h-cena::after). Assim o navegador não recalcula os efeitos a cada quadro.
+   Mudou um desses efeitos no CSS? Mude aqui também. Sem suporte a filter no canvas, fica o vídeo parado. */
+let tMov,graoImg;
+const fotoHero=()=>{const h=$('.hero2'),c=h&&$('.h-cena.on',h),v=c&&$('video',c);if(!v||v.readyState<2||getComputedStyle(c).opacity!=='1')return;
+  if(h.getBoundingClientRect().bottom<=0)return;
+  const cv=document.createElement('canvas'),x=cv.getContext('2d');if(!('filter' in x)||!graoImg||!graoImg.complete||!graoImg.naturalWidth)return;
+  const W=h.clientWidth,H=h.clientHeight,k=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.className='h-foto';x.scale(cv.width/W,cv.height/H);
+  const e=Math.max(W/v.videoWidth,H/v.videoHeight),vw=v.videoWidth*e,vh=v.videoHeight*e;
+  x.filter=getComputedStyle(v).filter;x.drawImage(v,(W-vw)/2,(H-vh)/2,vw,vh);x.filter='none';
+  const g=205*Math.PI/180,sn=Math.sin(g),cs=-Math.cos(g),l=(Math.abs(W*sn)+Math.abs(H*cs))/2,gr=x.createLinearGradient(W/2-sn*l,H/2-cs*l,W/2+sn*l,H/2+cs*l);
+  gr.addColorStop(0,'rgba(255,150,60,.6)');gr.addColorStop(.45,'rgba(255,170,90,.2)');gr.addColorStop(.75,'rgba(255,170,90,0)');
+  x.globalCompositeOperation='soft-light';x.fillStyle=gr;x.fillRect(0,0,W,H);
+  const m=new DOMMatrix(getComputedStyle(c,'::after').transform),t=document.createElement('canvas');t.width=t.height=Math.round(200*k);t.getContext('2d').drawImage(graoImg,0,0,t.width,t.height);
+  const pt=x.createPattern(t,'repeat');pt.setTransform(new DOMMatrix().translate(m.e-W/2,m.f-H/2).scale(200/t.width));
+  x.globalCompositeOperation='overlay';x.globalAlpha=.16;x.fillStyle=pt;x.fillRect(0,0,W,H);
+  v.after(cv);h.classList.add('em-foto');};
+const tiraFoto=()=>{$$('.h-foto').forEach(x=>x.remove());$$('.em-foto').forEach(x=>x.classList.remove('em-foto'));};
+/* tira a foto, espera ela aparecer e só então move a barra (mover): o deslize começa sem tranco */
+let vez=0;
+const desliza=mover=>{const n=++vez,v=$('.h-cena.on video');clearTimeout(tMov);
+  const anda=()=>{if(n!==vez)return;mover();tMov=setTimeout(()=>{tiraFoto();$$('video[data-volta]').forEach(x=>{delete x.dataset.volta;if(x.closest('.h-cena.on')&&!document.hidden)x.play().catch(()=>{});});},460);};
+  if($('.h-foto'))return anda();
+  if(v&&!v.paused){v.pause();v.dataset.volta=1;}
+  fotoHero();if($('.h-foto')&&!document.hidden)requestAnimationFrame(()=>requestAnimationFrame(anda));else anda();};
+{const c=$('.hero2 .h-cena');if(c){const b=getComputedStyle(c,'::after').backgroundImage;if(b.startsWith('url("')){graoImg=new Image();graoImg.src=b.slice(5,-2).replace(/\\(.)/g,'$1');}}}
+function abreMenu(){const p=$('#painel'),sb=innerWidth-document.documentElement.clientWidth;document.body.style.paddingRight=sb?sb+'px':'';telaMenu('inicio');p.setAttribute('aria-hidden','false');$('#abre-menu').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';
+  desliza(()=>{p.classList.add('on');$('#veu').classList.add('on');p.focus({preventScroll:true});});}
+function fecha(){const pn=$('#painel'),menu=pn&&pn.getAttribute('aria-hidden')==='false';if(menu){pn.setAttribute('aria-hidden','true');$('#abre-menu').setAttribute('aria-expanded','false');$('#abre-menu').focus({preventScroll:true});desliza(()=>{pn.classList.remove('on');$('#veu').classList.remove('on');});}else $('#veu').classList.remove('on');$('#gaveta').classList.remove('on');$('#gaveta').setAttribute('aria-hidden','true');document.body.style.overflow='';document.body.style.paddingRight='';removido=null;desenha();}
 function adiciona(id,q=1,abrir=true){const s=S.get();const i=s.itens.find(x=>x.id===id);i?i.q+=q:s.itens.push({id,q});removido=null;S.set(s);
   const b=$('#qtd');if(b){b.classList.add('pulo');setTimeout(()=>b.classList.remove('pulo'),300);}
   if(abrir)abre();}
@@ -140,7 +167,7 @@ $('#veu').addEventListener('click',fecha);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();
   /* com o menu aberto, o Tab não sai dele */
   const pn=$('#painel');if(e.key==='Tab'&&pn&&pn.classList.contains('on')){const f=$$('a,button',pn).filter(x=>x.offsetParent),u=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();f[0].focus();}}});
+    if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement===pn)){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();f[0].focus();}}});
 desenha();
 
 /* topo com linha ao rolar; revelar ao entrar */

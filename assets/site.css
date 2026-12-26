@@ -1451,12 +1451,19 @@ body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(
 @media (max-width:1280px){.topo .menu{display:none}}
 .abre-bl{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0;border:0;background:none;color:var(--tinta);font-weight:600;font-size:16px;cursor:pointer}
 .abre-bl svg{width:26px;height:26px}
-.bl{position:fixed;z-index:61;top:12px;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--kraft) transparent;border-radius:20px;background:var(--papel);transform:translateX(calc(-100% - 24px));visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
-.bl.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+/* o movimento usa só transform e opacity, que a placa de vídeo faz sozinha */
+.bl{position:fixed;z-index:61;top:12px;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:20px;background:var(--papel);contain:layout paint style;will-change:transform;transform:translate3d(calc(-100% - 24px),0,0);visibility:hidden;outline:0;transition:transform .3s cubic-bezier(.4,0,.6,1),visibility 0s .3s}
+.bl::-webkit-scrollbar{display:none}
+.bl.on{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.veu{will-change:opacity}
+/* a foto do vídeo que vale só enquanto a barra desliza (fotoHero, no site.js) */
+.h-foto{position:absolute;inset:0;width:100%;height:100%}
+.hero2.em-foto::before,.hero2.em-foto .h-cena::after,.hero2.em-foto video{visibility:hidden}
 .bl a{color:var(--tinta);text-decoration:none}
 .bl-topo{flex:none;display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px 24px}
 .bl-topo img{height:54px;width:auto}
-.bl-tela{flex:1;display:flex;flex-direction:column;padding:4px 18px 18px;animation:bl-entra .4s var(--ease)}
+.bl-tela{flex:1;display:flex;flex-direction:column;padding:4px 18px 18px}
+.bl-tela[data-tela="linhas"]{animation:bl-entra .3s var(--ease)}
 .bl-tela[hidden]{display:none}
 @keyframes bl-entra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .bl-txt{flex:1;align-self:center;padding:0 6px 0 18px;font:400 14px/1.35 var(--sans)}
