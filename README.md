@@ -4,6 +4,8 @@
 
 Publicado na Vercel: cada envio para a branch `main` atualiza o site.
 
+Teste de publicação feito em 26/12/2026.
+
 A Vercel só publica commits de membros do projeto; os do Vinícius entram no ar junto com o próximo commit do Matheus.
 
 Protótipo navegável do novo e-commerce da [Maria Clara Aromas](https://www.mariaclaraaromas.com/). Produtos e fotos são reais; o pedido, a newsletter e o formulário das noivas abrem o WhatsApp da marca com a mensagem pronta. Ainda não há pagamento nem cálculo de frete no site.
