@@ -50,10 +50,10 @@
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg><p><b>Curadoria com as nossas consultoras</b><span>A gente te ajuda a escolher pelo nosso WhatsApp</span></p></div>
 </div></section>
 
-<!-- 4. Escolher pelo que quer sentir: os arcos filtram a vitrine logo abaixo -->
-<section class="sec" id="aromas" data-gs="dir"><div class="w">
-  <div class="sec-t revela"><div><h2>Escolha pelo que você quer sentir</h2><p>Cada aroma guarda uma sensação. Toque no seu e veja todos os formatos dele.</p></div><a class="btn btn-mel" href="quiz.html">Descubra o seu aroma</a></div>
-  <div class="aromas revela" id="arcos"></div>
+<!-- 4. Descubra o seu aroma: um arco aberto e cinco fechados (26/12, referência da Maria Fernanda). Abrir um arco troca a vitrine logo abaixo -->
+<section class="sec ca-sec" id="aromas" data-gs="dir"><div class="w">
+  <div class="ca-cab revela"><h2>Descubra o seu aroma</h2><div class="ca-nota"><p>Cada aroma guarda uma sensação. <span>Toque em um arco para abrir.</span></p><a class="btn btn-mel" href="quiz.html">Fazer o quiz</a></div></div>
+  <div class="ca-arcos revela" id="arcos"></div>
   <div class="sec-t" style="margin:52px 0 22px"><h3 id="vitrine-t">Os nossos queridinhos</h3><a class="link" href="loja.html">Ver todos os produtos</a></div>
   <div class="grade" id="vitrine"></div>
 </div></section>
@@ -221,15 +221,19 @@
 const {M,card,$}=MC;
 const amados=['difusor-girassois','spray-girassois','sabonete-cheiro-de-maria','difusor-lavanda','difusor-elegance','agua-girassois','vela-cheiro-de-maria','spray-alecrim-e-cha-branco'];
 const arcos=$('#arcos'),vit=$('#vitrine'),tit=$('#vitrine-t');
-arcos.innerHTML=M.linhas.map(l=>`<button class="aroma" aria-pressed="false" data-l="${l.slug}"><span class="arco"><img src="img/amb/${l.amb}.webp" alt="" loading="lazy"></span><span><b>${l.nome}</b><span>${l.sensa}</span></span></button>`).join('');
+const foto={bamboo:'linha-flat'},pos={girassois:'50% 72%','cheiro-de-maria':'50% 78%','alecrim-e-cha-branco':'50% 62%',elegance:'38% 50%',lavanda:'30% 50%',bamboo:'74% 50%'};
+arcos.innerHTML=M.linhas.map((l,i)=>`<article class="ca-arco${i?'':' on'}" data-l="${l.slug}">
+  <img src="img/amb/${foto[l.slug]||l.amb}.webp" alt="" loading="lazy" style="object-position:${pos[l.slug]||'50% 50%'}">
+  <div class="ca-txt" id="ca-${l.slug}"><h3>${l.nome}</h3><p>${l.sensa}</p><ul>${l.sens.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul><a class="ca-btn" href="loja.html?a=${l.slug}">Ver todos os formatos</a></div>
+  <button class="ca-abre" aria-expanded="${!i}" aria-controls="ca-${l.slug}"><span>${l.nome}</span></button></article>`).join('');
 const mostra=ids=>{vit.style.opacity=0;setTimeout(()=>{vit.innerHTML=ids.map(card).join('');vit.style.opacity=1;},220);};
 vit.style.transition='opacity .25s';
 vit.innerHTML=amados.map(card).join('');
-arcos.addEventListener('click',e=>{const b=e.target.closest('.aroma');if(!b)return;
-  const on=b.getAttribute('aria-pressed')==='true';
-  arcos.querySelectorAll('.aroma').forEach(x=>x.setAttribute('aria-pressed','false'));
-  if(on){tit.textContent='Os nossos queridinhos';mostra(amados);return;}
-  b.setAttribute('aria-pressed','true');const l=M.linhas.find(x=>x.slug===b.dataset.l);
+const sec=$('#aromas'),pinta=l=>sec.style.setProperty('--cor',l.cor);pinta(M.linhas[0]);
+arcos.addEventListener('click',e=>{const b=e.target.closest('.ca-abre');if(!b)return;const a=b.closest('.ca-arco');
+  arcos.querySelectorAll('.ca-arco').forEach(x=>{x.classList.toggle('on',x===a);x.querySelector('.ca-abre').setAttribute('aria-expanded',x===a);});
+  a.querySelector('.ca-btn').focus({preventScroll:true});
+  const l=M.linhas.find(x=>x.slug===a.dataset.l);pinta(l);
   tit.textContent=`${l.nome}: ${l.notas.charAt(0).toLowerCase()+l.notas.slice(1)}`;
   mostra(M.produtos.filter(p=>p.linha===l.slug).map(p=>p.id));});
 })();
