@@ -1431,14 +1431,7 @@ body[data-pag="noivas"] .noivas-sec::before{background:radial-gradient(ellipse a
 .nv-pecas .servicos .arco{box-shadow:0 22px 34px -20px rgba(46,33,27,.45)!important}
 
 /* ===== 22/12: o que estava incompleto na lista de 06/12 da Maria Fernanda ===== */
-/* Noivas na inicial: quatro porta-retratos pequenos, enfileirados (no celular já eram) */
-@media (min-width:861px){
-  .ns-home .w{grid-template-columns:minmax(0,430px) minmax(24px,56px) minmax(0,1fr)}
-  .ns-quadros{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 14px!important;max-width:none!important;width:100%}
-  .ns-quadro:nth-child(odd){transform:translateY(-8px) rotate(-1.6deg)!important}
-  .ns-quadro:nth-child(even){transform:translateY(12px) rotate(1.6deg)!important}
-  .ns-quadro:hover{transform:translateY(-6px)!important}
-}
+/* Noivas na inicial: os porta-retratos ficam em 2 x 2, soltos (decidido em 26/12; a versão em fila foi recusada) */
 /* Página de Noivas: a foto desce para o buquê aparecer junto com o véu */
 body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(.12) saturate(1) brightness(.93) contrast(.98)}
 /* Instagram: são fotos, então sai o ícone de vídeo. Volta (tirar esta linha) quando a cliente mandar os vídeos */
