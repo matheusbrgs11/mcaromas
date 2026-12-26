@@ -247,12 +247,6 @@ if(hs){const cenas=[...hs.querySelectorAll('.h-cena')],pts=[...hs.querySelectorA
   document.addEventListener('visibilitychange',()=>{const v=cenas[at].querySelector('video');if(v)document.hidden?v.pause():v.play().catch(()=>{});});
   vai(0);}
 
-/* Noivas: os arcos que abrem. Um fica sempre aberto */
-$$('.ca-abre').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('.ca-arco');
-  $$('.ca-arco').forEach(x=>{x.classList.toggle('on',x===a);$('.ca-abre',x).setAttribute('aria-expanded',x===a);});
-  $('.ca-btn',a).focus({preventScroll:true});}));
-$$('a[data-zap]').forEach(a=>{a.href=zapDe(a.dataset.zap);a.target='_blank';a.rel='noopener';});
-
 /* card de produto (o mesmo em todo o site) */
 function card(id){const p=prod(id);return `<article class="card" data-linha="${p.linha}" data-tipo="${p.tipo}">
   <a class="foto" href="${p.url}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy"><img class="alt" src="${p.amb}" alt="" loading="lazy"></a>
