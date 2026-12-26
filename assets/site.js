@@ -55,12 +55,11 @@ if(topo){topo.outerHTML=`
     <nav class="bl-cartoes" aria-label="Seções">${[
       ['','Aromas','Nove fragrâncias autorais','mel','linha-flat'],
       ['loja.html','Produtos','Difusores, sprays, velas e mais','linho','prateleira'],
-      [zapDe('as bandejas'),'Bandejas','Para o lavabo e a sala','kraft','lavabo-lavanda'],
-      [zapDe('as cúpulas de flores'),'Cúpulas','Rosas sob o vidro','lilas','cupulas'],
-      ['box-flower.html#cores','Flores','Escolha a cor e a caixa','petala','rosas-mao'],
-      ['presente.html','Presentes','Prontos para emocionar','noite','caixa-livro'],
-      ['noivas.html','Noivas e madrinhas','Convites e lembranças','cafe','noiva-veu-cel'],
+      [zapDe('as cúpulas de flores'),'Cúpulas de flores','Rosas sob o vidro','lilas','cupulas'],
       ['box-flower.html','Box Flower','Flores que ficam','rosa','box-sala'],
+      ['presente.html','Presentes','Prontos para emocionar','manteiga','caixa-livro'],
+      ['noivas.html','Noivas e madrinhas','Convites e lembranças','petala','noiva-veu-cel'],
+      [zapDe('as bandejas'),'Bandejas','Para o lavabo e a sala','kraft','lavabo-lavanda'],
       ['historia.html','Nossa história','Conheça a Maria Clara','salvia','fundadora']].map(c=>{const t=c[0]?['a',`href="${c[0]}"${c[0].startsWith('http')?' target="_blank" rel="noopener"':''}`]:['button','data-abre="linhas"'];
       return `<${t[0]} ${t[1]} class="bl-c-${c[3]}"><span class="bl-txt"><b>${c[1]}</b>${c[2]}</span><span class="bl-img f-${c[4]}"><img src="img/amb/${c[4]}.webp" alt=""></span></${t[0]}>`;}).join('')}</nav>
   </div>
