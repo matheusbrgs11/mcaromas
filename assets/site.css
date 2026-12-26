@@ -1444,7 +1444,7 @@ body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(
 /* Instagram: são fotos, então sai o ícone de vídeo. Volta (tirar esta linha) quando a cliente mandar os vídeos */
 .reels a::after{display:none}
 
-/* ===== 24/12: barra lateral (referência: Spoiler): quatro itens por bloco, fundo liso. Molduras em arco, redondas em cima e retas embaixo ===== */
+/* ===== 24/12: barra lateral: nove cartões; "Aromas" abre a tela com as 9 linhas. Molduras em arco, redondas em cima e retas embaixo ===== */
 .topo-e{display:flex;align-items:center;gap:22px;min-width:0}
 .topo .menu{gap:20px;white-space:nowrap}
 .topo .menu a[href="historia.html"]{display:none}
@@ -1459,38 +1459,19 @@ body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(
 .bl-tela{flex:1;display:flex;flex-direction:column;padding:4px 18px 18px;animation:bl-entra .4s var(--ease)}
 .bl-tela[hidden]{display:none}
 @keyframes bl-entra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.bl-quatro,.bl-caixa nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.bl-quatro{gap:16px;padding:0 4px}
-.bl-quatro a,.bl-caixa nav a{font-size:14px;font-weight:600;line-height:1.25;text-align:center}
-.bl-quatro span{display:block;aspect-ratio:1/1.12;margin:5px 5px 12px;border-radius:999px 999px 3px 3px;overflow:hidden;background:var(--f);box-shadow:0 0 0 3px var(--papel),0 0 0 4.5px var(--b)}
-.bl-quatro img{width:100%;height:100%;object-fit:contain;transition:scale .5s var(--ease)}
-.bl-quatro a:hover img{scale:1.06}
-.bl-quatro img,.bl-caixa nav img,.bl-fila img{mix-blend-mode:multiply}
-.bl-quatro a:hover,.bl-tudo:hover{text-decoration:underline;text-underline-offset:4px}
-.bl-faixa{flex:none;display:flex;height:122px;margin:18px 0 14px;border-radius:14px;overflow:hidden;background:var(--mel)}
 .bl-txt{flex:1;align-self:center;padding:0 6px 0 18px;font:400 14px/1.35 var(--sans)}
 .bl-txt b{display:block;font:480 22px/1.2 var(--display)}
-.bl-faixa i{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:99px;background:var(--cafe);color:#FFF8EA;font:600 13px/1.5 var(--sans)}
-.bl-faixa .bl-txt{flex:none;width:158px;position:relative;z-index:1}
-.bl-fila{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:center;margin-right:-22px}
-.bl-fila img{flex:none;height:142px;width:142px;object-fit:contain;margin-left:-94px}
 
-.bl-caixa{flex:none;margin-bottom:14px;padding:16px 14px 6px;border-radius:14px;background:var(--areia);display:flex;flex-direction:column}
-.bl .bl-caixa h2{font:480 20px/1.2 var(--display);color:var(--cafe);margin:0 0 12px}
-.bl-caixa nav{gap:9px;align-items:start}
-.bl-caixa nav a{padding:5px 5px 10px;border-radius:12px;background:#fff}
-.bl-caixa nav span{display:block;aspect-ratio:1/1.25;margin-bottom:7px;border-radius:9px;overflow:hidden;background:#E9DFD0}
-.bl-caixa nav img{width:100%;height:100%;object-fit:contain;transition:scale .5s var(--ease)}
-.bl-caixa nav a:hover img{scale:1.06}
 .bl .bl-tudo{align-self:flex-end;display:flex;align-items:center;min-height:46px;padding:0;border:0;background:none;font:600 14px/1.2 var(--sans);color:var(--cafe);cursor:pointer}
 .bl-tudo::after{content:"→";margin-left:5px}
 .bl-cartoes{display:grid;gap:8px}
-.bl-cartoes a{display:flex;height:126px;border-radius:14px;overflow:hidden}
+.bl-cartoes>*{display:flex;width:100%;height:107px;padding:0;border:0;border-radius:14px;overflow:hidden;color:var(--tinta);text-align:left;cursor:pointer}
+.bl-cartoes>:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bl-img{flex:none;width:25%;overflow:hidden}
 .bl-img img{width:100%;height:100%;object-fit:cover}
 .f-box-sala img{transform:scale(2.5);transform-origin:41% 34%}
-.f-noiva-veu-cel img{object-position:50% 30%}.f-atelie img{object-position:62% 100%}
-.bl .bl-c-noite{background:var(--noite);color:#FFF8EA}.bl .bl-c-cafe{background:var(--cafe);color:#FFF8EA}.bl-c-rosa{background:#F1D9C6}.bl-c-salvia{background:var(--salvia)}
+.f-noiva-veu-cel img{object-position:50% 30%}.f-lavabo-lavanda img{object-position:22% 50%}.f-cupulas img{object-position:50% 62%}.f-rosas-mao img{object-position:60% 100%}.f-fundadora img{object-position:50% 15%}
+.bl .bl-c-noite{background:var(--noite);color:#FFF8EA}.bl .bl-c-cafe{background:var(--cafe);color:#FFF8EA}.bl-c-mel{background:var(--mel)}.bl-c-kraft{background:#DFC29C}.bl-c-lilas{background:#E3DAE6}.bl-c-petala{background:#EDC6B6}.bl-c-linho{background:var(--linho)}.bl-c-rosa{background:#F1D9C6}.bl-c-salvia{background:var(--salvia)}
 #fecha-menu{background:var(--areia);border-radius:50%}
 .bl-volta{align-self:flex-start;display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;cursor:pointer}
 .bl-volta::before{content:"";width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
@@ -1502,6 +1483,4 @@ body[data-pag="noivas"] .ns-topo .ns-fundo{object-position:50% 92%;filter:sepia(
 .bl-volta,.bl h2,.bl-arcos{margin-left:6px;margin-right:6px}
 .bl h2{font-size:28px;margin-top:2px;margin-bottom:16px}
 @media (max-width:860px){.abre-bl span{display:none}.abre-bl{width:46px;justify-content:center}.bl{top:8px;bottom:8px;left:8px;width:calc(100% - 40px)}.bl-tela{padding:2px 12px 12px}.bl-topo{padding:10px 8px 8px 18px}.bl-txt{padding-left:16px;font-size:14px}.bl-txt b{font-size:21px}.bl-arcos{gap:20px 14px}}
-@media (max-width:480px){.bl-quatro{gap:10px;padding:0}.bl-quatro a,.bl-caixa nav a{font-size:13px}.bl-caixa{padding:14px 10px 4px}.bl-caixa nav{gap:6px}.bl-caixa nav a{padding:4px 4px 9px}
-  .bl-fila img:nth-child(4){display:none}.bl-fila img{height:134px;width:134px;margin-left:-92px}.bl-cartoes a{height:112px}}
-@media (max-width:350px){.bl-fila img:nth-child(3){display:none}.bl-quatro a,.bl-caixa nav a{font-size:12px}.bl-quatro{gap:6px}}
+#cores{scroll-margin-top:var(--topo-h,92px)}
